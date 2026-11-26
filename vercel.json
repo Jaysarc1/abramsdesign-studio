@@ -26,6 +26,11 @@
    "permanent": false
   },
   {
+   "source": "/american-aircraftfullsite",
+   "destination": "/american-aircraftfullsite/",
+   "permanent": false
+  },
+  {
    "source": "/handalfullsite",
    "destination": "/handalfullsite/",
    "permanent": false
@@ -82,6 +87,14 @@
   {
    "source": "/americanaircraftsales/:f*",
    "destination": "/mini/americanaircraftsales-live/:f*"
+  },
+  {
+   "source": "/american-aircraftfullsite/",
+   "destination": "/mini/americanaircraftsales/"
+  },
+  {
+   "source": "/american-aircraftfullsite/:f*",
+   "destination": "/mini/americanaircraftsales/:f*"
   },
   {
    "source": "/handalfullsite/",
@@ -176,6 +189,24 @@
   },
   {
    "source": "/americanaircraftsales/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/american-aircraftfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/american-aircraftfullsite/",
    "headers": [
     {
      "key": "X-Robots-Tag",
