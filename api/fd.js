@@ -280,6 +280,7 @@ module.exports = async (req, res) => {
         if (list.length && STAGES.indexOf(s.stage) < STAGES.indexOf('contacted')) s.stage = 'contacted';
         if (e.st && e.st.meeting && STAGES.indexOf(s.stage) < STAGES.indexOf('talking')) s.stage = 'talking';
       }
+      st.imported = day();
       await writeJson(STATE, (st.updated = new Date().toISOString(), st));
       await logDay({ k: 'import_book', n: imported });
       return res.json({ ok: true, imported, found: true, state: st });

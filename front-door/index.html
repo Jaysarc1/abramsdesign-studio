@@ -227,7 +227,7 @@ button.tr:hover{background:var(--tint)}
     <section id="vOutreach" class="wrap" hidden>
       <h1>Outreach</h1>
       <p class="lede">Everyone you've reached, how often, what came of it, the quote and what happens next. Tap a row to open it.</p>
-      <div class="chips" id="oFilter" style="margin-bottom:16px"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:16px"><div class="chips" id="oFilter"></div><button class="btn sm" id="imp" hidden>Bring over the old outreach log</button></div>
       <div class="table" id="oTable"></div>
     </section>
 
@@ -393,7 +393,9 @@ function rDetail(){
 }
 
 /* Outreach */
+$('#imp').onclick=async()=>{try{const j=await api({a:'import_book'});toast(j.found?j.imported+' touches brought over':'No old log found');render()}catch(e){toast('Couldn\u2019t bring it over.')}};
 function rOut(){
+  $('#imp').hidden=!!S.imported;
   const f=['Active','Due now','Quoted','Won','Lost','Everyone'];
   $('#oFilter').innerHTML=f.map(x=>`<button class="chip" aria-pressed="${x===oF}">${x}</button>`).join('');
   $('#oFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{oF=b.textContent;rOut()});
