@@ -69,6 +69,81 @@
    "source": "/destany-impuestos/:f*",
    "destination": "/destany-laplata/",
    "permanent": false
+  },
+  {
+   "source": "/aaa",
+   "destination": "/aaa/",
+   "permanent": false
+  },
+  {
+   "source": "/amrl",
+   "destination": "/amrl/",
+   "permanent": false
+  },
+  {
+   "source": "/boyd",
+   "destination": "/boyd/",
+   "permanent": false
+  },
+  {
+   "source": "/burlington-rockenbach",
+   "destination": "/burlington-rockenbach/",
+   "permanent": false
+  },
+  {
+   "source": "/compson",
+   "destination": "/compson/",
+   "permanent": false
+  },
+  {
+   "source": "/edwards-air",
+   "destination": "/edwards-air/",
+   "permanent": false
+  },
+  {
+   "source": "/embick",
+   "destination": "/embick/",
+   "permanent": false
+  },
+  {
+   "source": "/garrigues",
+   "destination": "/garrigues/",
+   "permanent": false
+  },
+  {
+   "source": "/gisondo",
+   "destination": "/gisondo/",
+   "permanent": false
+  },
+  {
+   "source": "/harolds",
+   "destination": "/harolds/",
+   "permanent": false
+  },
+  {
+   "source": "/marc-julien",
+   "destination": "/marc-julien/",
+   "permanent": false
+  },
+  {
+   "source": "/mark-timothy",
+   "destination": "/mark-timothy/",
+   "permanent": false
+  },
+  {
+   "source": "/smith-moore",
+   "destination": "/smith-moore/",
+   "permanent": false
+  },
+  {
+   "source": "/steiger",
+   "destination": "/steiger/",
+   "permanent": false
+  },
+  {
+   "source": "/uds",
+   "destination": "/uds/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -135,6 +210,126 @@
   {
    "source": "/bohemiafullsite/:f*",
    "destination": "/mini/bohemia/:f*"
+  },
+  {
+   "source": "/aaa/",
+   "destination": "/landings/aaa/"
+  },
+  {
+   "source": "/aaa/:f*",
+   "destination": "/landings/aaa/:f*"
+  },
+  {
+   "source": "/amrl/",
+   "destination": "/landings/amrl/"
+  },
+  {
+   "source": "/amrl/:f*",
+   "destination": "/landings/amrl/:f*"
+  },
+  {
+   "source": "/boyd/",
+   "destination": "/landings/boyd/"
+  },
+  {
+   "source": "/boyd/:f*",
+   "destination": "/landings/boyd/:f*"
+  },
+  {
+   "source": "/burlington-rockenbach/",
+   "destination": "/landings/burlington-rockenbach/"
+  },
+  {
+   "source": "/burlington-rockenbach/:f*",
+   "destination": "/landings/burlington-rockenbach/:f*"
+  },
+  {
+   "source": "/compson/",
+   "destination": "/landings/compson/"
+  },
+  {
+   "source": "/compson/:f*",
+   "destination": "/landings/compson/:f*"
+  },
+  {
+   "source": "/edwards-air/",
+   "destination": "/landings/edwards-air/"
+  },
+  {
+   "source": "/edwards-air/:f*",
+   "destination": "/landings/edwards-air/:f*"
+  },
+  {
+   "source": "/embick/",
+   "destination": "/landings/embick/"
+  },
+  {
+   "source": "/embick/:f*",
+   "destination": "/landings/embick/:f*"
+  },
+  {
+   "source": "/garrigues/",
+   "destination": "/landings/garrigues/"
+  },
+  {
+   "source": "/garrigues/:f*",
+   "destination": "/landings/garrigues/:f*"
+  },
+  {
+   "source": "/gisondo/",
+   "destination": "/landings/gisondo/"
+  },
+  {
+   "source": "/gisondo/:f*",
+   "destination": "/landings/gisondo/:f*"
+  },
+  {
+   "source": "/harolds/",
+   "destination": "/landings/harolds/"
+  },
+  {
+   "source": "/harolds/:f*",
+   "destination": "/landings/harolds/:f*"
+  },
+  {
+   "source": "/marc-julien/",
+   "destination": "/landings/marc-julien/"
+  },
+  {
+   "source": "/marc-julien/:f*",
+   "destination": "/landings/marc-julien/:f*"
+  },
+  {
+   "source": "/mark-timothy/",
+   "destination": "/landings/mark-timothy/"
+  },
+  {
+   "source": "/mark-timothy/:f*",
+   "destination": "/landings/mark-timothy/:f*"
+  },
+  {
+   "source": "/smith-moore/",
+   "destination": "/landings/smith-moore/"
+  },
+  {
+   "source": "/smith-moore/:f*",
+   "destination": "/landings/smith-moore/:f*"
+  },
+  {
+   "source": "/steiger/",
+   "destination": "/landings/steiger/"
+  },
+  {
+   "source": "/steiger/:f*",
+   "destination": "/landings/steiger/:f*"
+  },
+  {
+   "source": "/uds/",
+   "destination": "/landings/uds/"
+  },
+  {
+   "source": "/uds/:f*",
+   "destination": "/landings/uds/:f*"
   },
   {
    "source": "/((?!(?:b|img|play|mini|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
@@ -315,6 +510,285 @@
   },
   {
    "source": "/destany-laplata/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/landings/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aaa/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/amrl/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/boyd/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/burlington-rockenbach/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/compson/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/edwards-air/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/embick/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/garrigues/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/gisondo/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/harolds/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/marc-julien/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/mark-timothy/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/smith-moore/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/steiger/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/uds/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aaa",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/amrl",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/boyd",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/burlington-rockenbach",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/compson",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/edwards-air",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/embick",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/garrigues",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/gisondo",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/harolds",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/marc-julien",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/mark-timothy",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/smith-moore",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/steiger",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/uds",
    "headers": [
     {
      "key": "X-Robots-Tag",
