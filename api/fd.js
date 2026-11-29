@@ -258,14 +258,16 @@ module.exports = async (req, res) => {
       const book = await readJson('sw/book.json', null);
       if (!book) return res.json({ ok: true, imported: 0, found: false });
       const map = {};
-      for (const k of Object.keys(st.sites)) map[k.replace(/-/g, '')] = k;
+      const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      for (const [k, v] of Object.entries(st.sites)) { map[norm(k)] = k; if (v && v.n) map[norm(v.n)] = map[norm(v.n)] || k; }
       let imported = 0;
-      const entries = book.items || book.book || book;
+      const entries = (book.co && typeof book.co === 'object') ? book.co : (book.book || book);
       for (const [bid, e] of Object.entries(entries || {})) {
-        const slug = map[String(bid).replace(/-/g, '')] || (st.sites[bid] ? bid : null);
+        const slug = st.sites[bid] ? bid : map[norm(bid)];
         if (!slug || !e || typeof e !== 'object') continue;
+        const o = (e.o && typeof e.o === 'object') ? e.o : e;
         const list = st.touches[slug] || (st.touches[slug] = []);
-        for (const t of e.touches || []) {
+        for (const t of o.touches || []) {
           if (list.some(x => x.legacy === t.id)) continue;
           const ch = { hand: 'person', linkedin: 'linkedin', email: 'email', dm: 'dm' }[t.ch] || 'other';
           const note = [ (t.items || []).join(', '), t.note || '' ].filter(Boolean).join(': ');
@@ -273,12 +275,12 @@ module.exports = async (req, res) => {
           imported++;
         }
         const s = st.sites[slug];
-        const ct = e.ct || {};
+        const ct = e.ct || o.ct || {};
         if (!s.phone && ct.phone) s.phone = str(ct.phone, 40);
         if (!s.email && ct.email) s.email = str(ct.email, 120);
         if (!s.who && ct.contact) s.who = str(ct.contact, 80);
         if (list.length && STAGES.indexOf(s.stage) < STAGES.indexOf('contacted')) s.stage = 'contacted';
-        if (e.st && e.st.meeting && STAGES.indexOf(s.stage) < STAGES.indexOf('talking')) s.stage = 'talking';
+        if ((o.st || {}).meeting && STAGES.indexOf(s.stage) < STAGES.indexOf('talking')) s.stage = 'talking';
       }
       st.imported = day();
       await writeJson(STATE, (st.updated = new Date().toISOString(), st));

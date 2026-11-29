@@ -395,7 +395,7 @@ function rDetail(){
 /* Outreach */
 $('#imp').onclick=async()=>{try{const j=await api({a:'import_book'});toast(j.found?j.imported+' touches brought over':'No old log found');render()}catch(e){toast('Couldn\u2019t bring it over.')}};
 function rOut(){
-  $('#imp').hidden=!!S.imported;
+  $('#imp').hidden=!!S.imported&&Object.values(S.touches||{}).some(l=>(l||[]).some(t=>t.legacy));
   const f=['Active','Due now','Quoted','Won','Lost','Everyone'];
   $('#oFilter').innerHTML=f.map(x=>`<button class="chip" aria-pressed="${x===oF}">${x}</button>`).join('');
   $('#oFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{oF=b.textContent;rOut()});
