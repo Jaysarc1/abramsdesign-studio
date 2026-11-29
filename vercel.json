@@ -144,6 +144,16 @@
    "source": "/uds",
    "destination": "/uds/",
    "permanent": false
+  },
+  {
+   "source": "/burlington",
+   "destination": "/burlington-rockenbach/",
+   "permanent": false
+  },
+  {
+   "source": "/burlington/",
+   "destination": "/burlington-rockenbach/",
+   "permanent": false
   }
  ],
  "rewrites": [
