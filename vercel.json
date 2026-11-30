@@ -154,6 +154,16 @@
    "source": "/burlington/",
    "destination": "/burlington-rockenbach/",
    "permanent": false
+  },
+  {
+   "source": "/aad",
+   "destination": "/aad/",
+   "permanent": false
+  },
+  {
+   "source": "/aadfullsite",
+   "destination": "/aadfullsite/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -340,6 +350,22 @@
   {
    "source": "/uds/:f*",
    "destination": "/landings/uds/:f*"
+  },
+  {
+   "source": "/aad/",
+   "destination": "/landings/aad/"
+  },
+  {
+   "source": "/aad/:f*",
+   "destination": "/landings/aad/:f*"
+  },
+  {
+   "source": "/aadfullsite/",
+   "destination": "/landings/aad/full.html"
+  },
+  {
+   "source": "/aadfullsite/:f*",
+   "destination": "/landings/aad/:f*"
   },
   {
    "source": "/((?!(?:b|img|play|mini|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
@@ -825,6 +851,42 @@
   },
   {
    "source": "/uds",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aad/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aad",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aadfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aadfullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",

@@ -1,0 +1,587 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>All About Dogs! Full Site</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: Sandy's pack piles onto the sofa, edge to edge, to open the page, then turns to look wherever the visitor presses near them; one walking route draws itself down through a visit; postcards from Sandy close it. */
+:root{
+  --sky:#dfe8f0;      /* the morning-walk sky the page sits in */
+  --sky-hi:#eef3f8;
+  --paper:#fbfaf6;    /* postcards and notes */
+  --navy:#1c2a3b;     /* ink */
+  --navy-soft:#4a5a6d;
+  --marigold:#f0b23a; /* the brass of the key */
+  --rose:#e2897a;     /* leash, collar tag */
+  --band:#ecf2f7; --band-ink:#1c2a3b;
+  --f-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--sky);color:var(--navy);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--band-ink) 35%,transparent);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* nav: the logo centered over the white wall at the top of the film, Care and Booking either side */
+.hero{position:relative}
+nav.top{position:absolute;inset:0 0 auto;z-index:3;padding-block:clamp(14px,1.8vw,26px)}
+nav .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(32px,3.6vw,60px)}
+.mark{display:block;line-height:0}
+.mark img{width:clamp(150px,12.5vw,210px);height:auto}
+nav.top a.lk{font-size:15px;font-weight:500;letter-spacing:.02em;text-decoration:none;opacity:.8;transition:opacity .3s;min-width:4.6em}
+nav.top a.lk:first-child{text-align:right}
+nav.top a.lk:hover{opacity:1}
+
+/* hero: the film runs edge to edge at its own 16:9, nothing cropped */
+.hero{background:#fff;padding-bottom:40px}
+/* the line sits as a short paragraph in the empty white at the film's top right */
+.hero h1{position:absolute;z-index:3;top:clamp(26px,3vw,44px);right:max(28px,env(safe-area-inset-right,0px),calc((100% - 1180px)/2 + 24px));width:clamp(220px,19vw,300px);margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(17px,1.35vw,20px);line-height:1.38;letter-spacing:-.01em;text-wrap:pretty}
+.hero h1 span{color:inherit}
+/* film at 88%: its edges melt to white, so the smaller frame reads as dogs on the page, not a box */
+.film{position:relative;margin:0 auto;width:88%;aspect-ratio:16/9;overflow:hidden;background:#fff;animation:open 1.6s cubic-bezier(.2,.7,.2,1) .15s both}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@keyframes open{from{opacity:0}to{opacity:1}}
+.gaze{position:absolute;inset:0;opacity:0;transition:opacity 1.1s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.gaze.on{opacity:1}
+.gaze img,.gaze canvas{position:absolute;display:block}
+.gaze img{inset:0;width:100%;height:100%;object-fit:cover}
+/* only the part of the frame where heads move is redrawn: 1258x744 at 232,108 of the 1600x900 film */
+.gaze canvas{left:14.5%;top:12%;width:78.625%;height:82.6667%}
+.sound{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:9px 14px;background:rgba(251,250,246,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--navy);font:500 13px/1 var(--f-body);letter-spacing:.02em;cursor:pointer}
+.sound svg{width:16px;height:16px}
+.sound .on{display:none}.sound[aria-pressed="true"] .on{display:block}.sound[aria-pressed="true"] .off{display:none}
+.hand{font-family:var(--f-hand);font-weight:600}
+
+/* sections */
+section{padding-block:96px}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,5.2vw,68px);line-height:1;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.sub{color:var(--navy-soft);max-width:52ch;margin:0}
+
+/* the visit route */
+.visit{background:var(--paper)}
+.route{position:relative;margin-top:56px;display:grid;grid-template-columns:120px 1fr;gap:0 28px}
+.route svg{position:absolute;left:0;top:0;width:120px;height:100%;overflow:visible}
+.stop{grid-column:2;padding-block:22px 34px;max-width:560px}
+.stop time{font-family:var(--f-hand);font-size:28px;color:var(--rose);line-height:1}
+.stop h3{font-family:var(--f-display);font-weight:400;font-size:28px;margin:6px 0 6px;letter-spacing:-.01em}
+.stop p{margin:0;color:var(--navy-soft)}
+
+/* services */
+.care{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.card{background:var(--paper);border-radius:22px;padding:30px 26px 32px;display:flex;flex-direction:column;gap:12px;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.card:hover{transform:translateY(-6px)}
+.card svg{width:54px;height:54px}
+.card h3{font-family:var(--f-display);font-weight:400;font-size:25px;margin:6px 0 0;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;color:var(--navy-soft)}
+
+/* family */
+.family{background:var(--navy);color:var(--sky-hi)}
+.family .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.family blockquote{margin:0;font-family:var(--f-display);font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.025em}
+.family blockquote span{color:var(--marigold)}
+.family cite{display:block;margin-top:22px;font-style:normal;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.family .hand{font-size:clamp(30px,3vw,40px);color:var(--rose);line-height:1.15;transform:rotate(-3deg);display:block}
+.family p{color:#c9d4df;max-width:44ch}
+
+/* postcards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;align-items:start}
+.post{background:var(--paper);border-radius:6px;padding:30px 28px;box-shadow:0 1px 0 rgba(28,42,59,.06),0 18px 40px -22px rgba(28,42,59,.35);position:relative}
+.post:nth-child(1){transform:rotate(-1.4deg)}
+.post:nth-child(2){transform:rotate(.9deg);margin-top:26px}
+.post:nth-child(3){transform:rotate(-.6deg)}
+.post::after{content:"";position:absolute;top:18px;right:20px;width:44px;height:52px;border:2px dashed color-mix(in srgb,var(--rose) 60%,transparent);border-radius:4px}
+.post p{margin:0 60px 18px 0;font-size:16px}
+.post footer{font-family:var(--f-hand);font-size:24px;color:var(--rose)}
+.post .src{display:block;font-family:var(--f-body);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-soft);margin-top:2px}
+
+/* book */
+.book{text-align:center}
+.book h2{margin-inline:auto;max-width:14ch}
+.book .sub{margin:0 auto}
+.tag{margin:44px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:14px;background:var(--marigold);color:var(--navy);border-radius:28px 28px 120px 120px;padding:42px 56px 52px;position:relative}
+.tag::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--sky);display:block;margin-bottom:6px}
+.tag .num{font-family:var(--f-display);font-size:clamp(34px,4.6vw,52px);letter-spacing:-.02em;line-height:1}
+.tag small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{font:600 15px/1 var(--f-body);border:0;cursor:pointer;border-radius:12px;padding:15px 22px;background:var(--navy);color:var(--sky-hi);text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.1,1),background .3s}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hours{margin-top:30px;color:var(--navy-soft);font-size:15px}
+
+footer.site{padding-block:44px;border-top:1px solid color-mix(in srgb,var(--navy) 12%,transparent)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--navy-soft)}
+
+/* reveal */
+[data-r]{transition:opacity 1.2s ease,transform 1.3s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+[data-r].pre{opacity:0;transform:translateY(30px)}
+.post[data-r].pre{transform:translateY(30px) rotate(0)}
+
+@media (max-width:1100px){
+  .hero h1{position:static;width:auto;max-width:36ch;margin:28px auto 0;text-align:center;font-size:20px;text-wrap:balance}
+}
+@media (max-width:980px){
+  .care{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .post:nth-child(2){margin-top:0}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  nav.top{position:relative;background:#fff;padding-block:14px 6px}
+  nav .wrap{gap:22px}
+  .mark img{width:132px}
+  nav.top a.lk{font-size:14px}
+  .hero{padding-bottom:48px;text-align:center}
+  .hero h1{font-size:clamp(19px,5vw,22px);max-width:30ch}
+  .sound{right:10px;bottom:10px;padding:7px 11px}
+  section{padding-block:72px}
+  h2,.sub{text-align:center;margin-inline:auto}
+  .route{grid-template-columns:56px 1fr;gap:0 14px}
+  .route svg{width:56px}
+  .stop h3{font-size:24px}
+  .care{grid-template-columns:1fr;max-width:420px;margin-inline:auto}
+  .card{align-items:center;text-align:center}
+  .family .wrap{grid-template-columns:1fr;text-align:center;gap:32px}
+  .family p{margin-inline:auto}
+  .tag{padding:36px 28px 46px;width:100%}
+  footer.site .wrap{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.film{animation:none}[data-r]{transition:none}.card{transition:none}}
+
+/* hero sized to the screen: the whole landing shows on a desktop without scrolling */
+@media (min-width:761px){
+  .hero{min-height:calc(100svh - 31px);padding-bottom:0;box-sizing:border-box}
+  .hero{padding-top:20px}.hero .film{margin-top:0;width:min(70.4%,calc((100svh - 90px) * 16 / 9))}
+}
+/* sound: no fill, a pink outline */
+.sound{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:1.5px solid #d4577a;color:var(--navy)}
+
+/* v22: logo clear of the film, headline and Sandy's calendar flank the logo */
+:root{--logo-navy:#072942;--logo-pink:#d35778;--logo-cream:#ffead1;--cal-off:#e6e5e2}
+@media (min-width:761px){
+  nav.top{position:relative;padding-bottom:0}
+  .hero{padding-top:0}
+  .hero .film{margin-top:12px;width:min(70.4%,calc((100svh - 31px - clamp(14px,1.8vw,26px) - clamp(150px,12.5vw,210px) * .5094 - 12px - 58px) * 16 / 9))}
+}
+@media (min-width:761px){
+  .hero h1{position:static;width:auto;max-width:none;margin:12px auto 0;text-align:center;text-wrap:balance}
+}
+/* after the pack settles: the calendar comes in, then the line, last */
+.cal,.hero h1{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.hero.done .cal{opacity:1;transform:none;transition-delay:.3s}
+.hero.done h1{opacity:1;transform:none;transition-delay:1.6s}
+.cal{position:absolute;z-index:4;top:calc(clamp(14px,1.8vw,26px) + clamp(150px,12.5vw,210px) * .2547 - 13px);left:max(28px,env(safe-area-inset-left,0px),4.4vw);width:clamp(224px,15.5vw,270px);text-align:left;font-family:var(--f-body);color:var(--logo-navy)}
+.cal-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cal-hd b{font:400 clamp(17px,1.35vw,20px)/1.2 var(--f-display);letter-spacing:-.01em}
+.cal-hd span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--logo-pink)}
+.cal-g{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-w{font-size:12px;font-weight:600;text-align:center;color:var(--navy-soft);padding-bottom:2px}
+.cal-d{aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:8px;padding:0;font:500 12px/1 var(--f-body);color:var(--logo-navy);background:transparent}
+.cal-d.on{background:var(--band);cursor:pointer;transition:background .25s,color .25s}
+.cal-d.on:hover,.cal-d.on:focus-visible,.cal-d.on.sel{background:var(--logo-navy);color:#fff;outline:0}
+.cal-d.off{background:var(--cal-off);color:#9b9a96;text-decoration:line-through;text-decoration-color:#9b9a96}
+.cal-d.today{box-shadow:inset 0 0 0 1.5px var(--logo-pink)}
+.cal-k{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--navy-soft)}
+.cal-k i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.cal-pop{position:absolute;z-index:2;width:150px;padding:14px 14px 12px;background:#fff;border:1.5px solid var(--logo-pink);border-radius:12px;box-shadow:0 18px 40px -18px rgba(7,41,66,.45);opacity:0;transform:scale(.4);transform-origin:var(--ox,50%) var(--oy,50%);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.cal-pop.show{opacity:1;transform:none}
+.cal-pop .n{font:400 30px/1 var(--f-display);color:var(--logo-navy)}
+.cal-pop .dw{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--logo-pink);margin:4px 0 10px}
+.cal-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cal-pop li{font-size:13px;font-weight:500;line-height:1;padding:7px 10px;border-radius:12px;background:var(--band);color:var(--logo-navy)}
+@media (max-width:1100px){
+  .cal{position:relative;top:auto;left:auto;width:min(300px,100%);margin:28px auto 0}
+}
+
+/* v24: Sandy on the left with the line, the calendar on the right, Pet Sitting under the logo */
+.mark{display:flex;flex-direction:column;align-items:center}
+.mark-sub{margin-top:4px;font:600 12px/14px var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#8a8f96}
+@media (min-width:761px){
+  .hero .film{margin-top:6px;width:min(70.4%,calc((100svh - 31px - clamp(14px,1.8vw,26px) - clamp(150px,12.5vw,210px) * .5094 - 18px - 6px - 46px) * 16 / 9))}
+}
+.cal{left:auto;right:max(28px,env(safe-area-inset-right,0px),4.4vw);top:calc(clamp(14px,1.8vw,26px) + clamp(150px,12.5vw,210px) * .2547 + 9px - 13px)}
+.sandy{position:absolute;z-index:4;top:calc(clamp(14px,1.8vw,26px) + clamp(150px,12.5vw,210px) * .2547 + 9px - 13px);left:max(28px,env(safe-area-inset-left,0px),4.4vw);width:clamp(224px,15.5vw,270px);text-align:left;color:var(--logo-navy)}
+.sandy-id{display:flex;align-items:center;gap:14px}
+.sandy-av{width:56px;height:56px;flex:none;display:block}
+img.sandy-av{border-radius:50%;object-fit:cover;border:1.5px solid #d35778;box-sizing:border-box;background:#ffead1}
+.sandy-id b{display:block;font:400 clamp(17px,1.35vw,20px)/1.2 var(--f-display);letter-spacing:-.01em}
+.sandy-id span{display:block;margin-top:4px;font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--logo-pink)}
+.hero .sandy h1{position:static;width:auto;max-width:none;margin:16px 0 0;text-align:left;font-size:clamp(17px,1.35vw,20px);text-wrap:pretty}
+.sandy-id{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.hero.done .sandy-id{opacity:1;transform:none;transition-delay:.3s}
+@media (max-width:1100px){
+  .cal{position:relative;top:auto;right:auto;left:auto;margin:28px auto 0}
+  .sandy{position:relative;top:auto;left:auto;width:min(340px,100%);margin:32px auto 0;text-align:center}
+  .sandy-id{justify-content:center;text-align:left}
+  .hero .sandy h1{text-align:center;margin-top:14px;font-size:20px;text-wrap:balance}
+}
+@media (max-width:760px){
+  .mark-sub{margin-top:3px}
+  .hero .sandy h1{font-size:clamp(19px,5vw,22px)}
+}
+@media (prefers-reduced-motion:reduce){.sandy-id,.cal,.hero h1{transition:none}}
+
+/* v24: Sandy's care under her line, mirroring Care on the left and Booking on the right */
+a.mark,.mark-sub{text-decoration:none}
+.sandy-care{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.sandy-care a{font:500 13px/1 var(--f-body);padding:8px 11px;border-radius:12px;background:var(--band);color:var(--logo-navy);text-decoration:none;transition:background .25s,color .25s}
+.sandy-care a:hover,.sandy-care a:focus-visible{background:var(--logo-navy);color:#fff;outline:0}
+.sandy-care{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.hero.done .sandy-care{opacity:1;transform:none;transition-delay:.3s}
+@media (max-width:1100px){.sandy-care{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.sandy-care{transition:none}}
+@media (min-width:1101px){.sandy{left:calc(max(28px,env(safe-area-inset-left,0px),4.4vw) + 6px)}}
+
+/* v27: Pet Sitting in a clean sans, tracked out from the D to the end of the ! */
+.mark-sub{display:flex;justify-content:space-between;width:calc(clamp(150px,12.5vw,210px) * .8945);transform:translateX(-.4%);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:0}
+.mark-sub i{font-style:normal}
+@media (max-width:760px){.mark-sub{width:calc(132px * .8945)}}
+/* sound: lifted out of the frame on wide screens, its right edge on the calendar's */
+.sound.out{right:max(28px,env(safe-area-inset-right,0px),4.4vw);bottom:auto;z-index:5}
+@media (min-width:761px){.hero .film{margin-top:0}}
+
+/* v28: next section in the banner blue, video 7% larger, Sandy and the calendar 20% in, sound on the calendar's left edge */
+.visit{background:var(--band)}
+@media (min-width:761px){
+  .hero .film{width:min(75.33%,calc((100svh - 31px - clamp(14px,1.8vw,26px) - clamp(150px,12.5vw,210px) * .5094 - 18px - 6px - 46px) * 16 / 9 * 1.07))}
+}
+@media (min-width:1101px){
+  .cal{right:calc(max(28px,env(safe-area-inset-right,0px),4.4vw) + (50vw - max(28px,env(safe-area-inset-right,0px),4.4vw) - clamp(224px,15.5vw,270px) / 2) * .2)}
+  .sandy{left:calc(calc(max(28px,env(safe-area-inset-left,0px),4.4vw) + (50vw - max(28px,env(safe-area-inset-left,0px),4.4vw) - clamp(224px,15.5vw,270px) / 2) * .2) + 6px)}
+  .sound.out{right:auto;left:calc(100% - calc(max(28px,env(safe-area-inset-right,0px),4.4vw) + (50vw - max(28px,env(safe-area-inset-right,0px),4.4vw) - clamp(224px,15.5vw,270px) / 2) * .2) - clamp(224px,15.5vw,270px))}
+}
+/* v30: hero text and calendar sit still from the start; only the pack moves */
+.hero .cal,.hero .sandy-id,.hero .sandy-care,.hero h1{opacity:1!important;transform:none!important;transition:none!important}
+
+/* Sandy circle profile (v38) */
+@media (hover:hover) and (pointer:fine){.hero,.hero *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2222%22%20height%3D%2222%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23d35778%22%3E%3Cpath%20d%3D%22M12%2013.2c-3.1%200-5.6%202.6-5.6%204.9%200%201.6%201.3%202.4%202.7%202.4%201.2%200%201.9-.6%202.9-.6s1.7.6%202.9.6c1.4%200%202.7-.8%202.7-2.4%200-2.3-2.5-4.9-5.6-4.9z%22/%3E%3Cellipse%20cx%3D%226.2%22%20cy%3D%2210.2%22%20rx%3D%221.9%22%20ry%3D%222.4%22%20transform%3D%22rotate%28-20%206.2%2010.2%29%22/%3E%3Cellipse%20cx%3D%229.6%22%20cy%3D%226.6%22%20rx%3D%222%22%20ry%3D%222.6%22%20transform%3D%22rotate%28-6%209.6%206.6%29%22/%3E%3Cellipse%20cx%3D%2214.4%22%20cy%3D%226.6%22%20rx%3D%222%22%20ry%3D%222.6%22%20transform%3D%22rotate%286%2014.4%206.6%29%22/%3E%3Cellipse%20cx%3D%2217.8%22%20cy%3D%2210.2%22%20rx%3D%221.9%22%20ry%3D%222.4%22%20transform%3D%22rotate%2820%2017.8%2010.2%29%22/%3E%3C/svg%3E") 11 11,auto!important}}
+.paws{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.hero .film{z-index:1}.paws svg{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;fill:var(--logo-pink);opacity:0;animation:paw .8s ease-out forwards}
+@keyframes paw{0%{opacity:0;transform:var(--t) scale(.6)}12%{opacity:.34;transform:var(--t) scale(1)}100%{opacity:0;transform:var(--t) scale(1)}}
+.sandy-q{margin:28px 0 0}.sandy-q blockquote{margin:0;font:500 14px/1.4 var(--f-body);color:var(--logo-navy);letter-spacing:.01em}.sandy-q .stars{margin-left:8px;font-size:11px;letter-spacing:2px;color:var(--logo-pink)}
+.cal-pop.show{pointer-events:auto}.cal-pop li{padding:0}.cal-pop li a{display:block;padding:7px 10px;border-radius:12px;color:inherit;text-decoration:none;transition:background .25s,color .25s}.cal-pop li:hover{background:var(--logo-navy);color:#fff}
+@media (min-width:1101px){.cal-pop::after{content:"";position:absolute;top:0;bottom:0;right:-18px;width:18px}}.sandy-q figcaption{margin-top:6px;font:500 13px/1.2 var(--f-body);letter-spacing:.02em;color:var(--logo-pink)}
+@media (max-width:1100px){.sandy-q{text-align:center}}
+@media (min-width:1101px){.sound.out{left:calc(100% - calc(max(28px,env(safe-area-inset-right,0px),4.4vw) + (50vw - max(28px,env(safe-area-inset-right,0px),4.4vw) - clamp(224px,15.5vw,270px) / 2) * .2) - clamp(224px,15.5vw,270px) / 2);transform:translateX(-50%)}}
+img.sandy-av.sandy-circ{width:calc(clamp(224px,15.5vw,270px) * .35);height:auto;aspect-ratio:1}
+.sandy-pic{position:relative;flex:none;line-height:0}
+.sandy-kiss{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;border:1.5px solid #d35778;box-sizing:border-box;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.sandy-pic.play .sandy-kiss{opacity:1}
+img.sandy-av.sandy-circ,.sandy-kiss{border-color:var(--logo-navy)}
+.sandy-id .sandy-nm span{margin-top:3px;font:500 13px/1.2 var(--f-body);letter-spacing:.02em;text-transform:none;color:var(--logo-pink)}
+@media (max-width:1100px){img.sandy-av.sandy-circ{width:77px}}
+.cal-hd{justify-content:center}
+
+/* v57: mobile round. Sound is an icon only and sits 8px lower; the film is 15% larger; the calendar box is smaller, its type unchanged; a small "Tap photo" under Sandy's name on touch screens */
+.sandy-nm .tap{display:none}
+@media (hover:none){.sandy-nm .tap{display:block;margin-top:5px;font:500 12px/1.2 var(--f-body);font-style:normal;letter-spacing:.02em;color:#9a9ea4}}
+@media (max-width:760px){
+  .hero{overflow-x:clip}
+  .hero .film{width:111.3%;margin-inline:-5.65%}
+  .sound{bottom:2px;padding:7px}.sound span{display:none}
+  .cal{width:min(255px,100%)}
+}
+
+/* v58: the review and its name 15% larger */
+.sandy-q blockquote{font-size:16px}.sandy-q figcaption{font-size:15px}.sandy-q .stars{font-size:12.5px}
+
+/* v59: on phones the sound icon sits under Reviews */
+.sound.mob{right:auto;bottom:auto;z-index:5;transform:translateX(-50%)}
+</style>
+
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<header class="hero" id="top">
+  <nav class="top">
+    <div class="wrap">
+      <a class="lk" href="#care">Care</a>
+      <a class="mark" href="https://abramsdesign.studio/aad/"><img src="logo-pink.webp" width="640" height="326" alt="All About Dogs!"><span class="mark-sub" role="text" aria-label="Pet Sitting"><i>P</i><i>E</i><i>T</i><i></i><i></i><i>S</i><i>I</i><i>T</i><i>T</i><i>I</i><i>N</i><i>G</i></span></a>
+      <a class="lk" href="#notes">Reviews</a>
+    </div>
+  </nav>
+  <figure class="film">
+      <video id="film" src="dogs-arrive.mp4" poster="dogs-arrive.jpg" autoplay muted playsinline preload="auto" aria-label="A pack of dogs racing onto a white sofa"></video>
+      <div class="gaze" id="gaze" aria-hidden="true"><img src="gaze/base.jpg" alt="" decoding="async"><canvas width="1258" height="744"></canvas></div>
+
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Sound">
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span>Sound</span>
+      </button>
+  </figure>
+  <aside class="cal" id="cal" aria-label="Sandy's open dates"></aside>
+  <div class="sandy" id="sandy">
+    <div class="sandy-id">
+      <div class="sandy-pic"><img class="sandy-av sandy-circ" src="sandy-circle.webp" width="300" height="300" alt="Sandy holding her cat"><video class="sandy-kiss" src="sandy-kiss.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="sandy-nm"><b>Sandy</b><span>PET SITTER</span><em class="tap" aria-hidden="true">Tap photo</em></div>
+    </div>
+    <h1 id="line">Dog walks and house sitting from your pupper’s <span>favorite</span> sitter.</h1>
+    <nav class="sandy-care" aria-label="Care"><a href="#care">Dog walks</a><a href="#care">Drop-in visits</a></nav>
+    <figure class="sandy-q"><blockquote>“Sandy is the sweetest!”</blockquote><figcaption>Callie E.<span class="stars" aria-label="Five stars">★★★★★</span></figcaption></figure>
+  </div>
+</header>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2 data-r>A visit, door to door.</h2>
+    <p class="sub" data-r style="--d:.15s">The same rhythm every time, so your dog knows the sound of the key and your cat knows the routine.</p>
+    <div class="route" id="route">
+      <svg viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="trail" d="M60 0 C 110 120, 10 220, 60 340 S 110 560, 60 680 S 10 880, 60 1000" fill="none" stroke="#e2897a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" vector-effect="non-scaling-stroke"/>
+        <path id="trailInk" d="M60 0 C 110 120, 10 220, 60 340 S 110 560, 60 680 S 10 880, 60 1000" fill="none" stroke="#1c2a3b" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="stop" data-r><time>the door</time><h3>Key in, hello first.</h3><p>Sandy lets herself in, greets everyone and takes a look around the house before anything else.</p></div>
+      <div class="stop" data-r><time>the walk</time><h3>A real walk.</h3><p>Not a lap around the mailbox. Dogs get the walk they love, at their own pace, seniors included.</p></div>
+      <div class="stop" data-r><time>the house</time><h3>Food, water, meds, litter.</h3><p>Bowls filled, medicine given, litter scooped, mail in, lights the way you like them.</p></div>
+      <div class="stop" data-r><time>the note</time><h3>You hear how it went.</h3><p>A quick update so you know they're happy, then the door is locked behind her.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="care">
+  <div class="wrap">
+    <h2 data-r>Four ways to leave home easy.</h2>
+    <p class="sub" data-r style="--d:.15s">For a long workday, a weekend away or a two-week trip.</p>
+    <div class="care">
+      <article class="card" data-r>
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#dfe8f0"/><path d="M14 36c6-14 20-14 26 0" fill="none" stroke="#e2897a" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="36" r="4" fill="#1c2a3b"/></svg>
+        <h3>Dog walks</h3><p>Midday breaks and long strolls for dogs who need to stretch their legs.</p>
+      </article>
+      <article class="card" data-r style="--d:.12s">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#dfe8f0"/><path d="M17 38V24l10-8 10 8v14z" fill="#f0b23a"/><rect x="24" y="29" width="6" height="9" fill="#1c2a3b"/></svg>
+        <h3>Drop-in visits</h3><p>Let outs, feedings and company when you know you'll be gone for hours.</p>
+      </article>
+      <article class="card" data-r style="--d:.24s">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#dfe8f0"/><path d="M17 37c0-9 4-15 10-15s10 6 10 15z" fill="#1c2a3b"/><path d="M19 24l1-8 5 5M35 24l-1-8-5 5" fill="#1c2a3b"/></svg>
+        <h3>Cat and senior care</h3><p>Patient visits for cats and older pets, medications given the way your vet wrote them.</p>
+      </article>
+      <article class="card" data-r style="--d:.36s">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#dfe8f0"/><path d="M36 18a10 10 0 1 0 0 18a12 12 0 0 1 0-18z" fill="#1c2a3b"/><circle cx="20" cy="22" r="2" fill="#f0b23a"/></svg>
+        <h3>House sitting</h3><p>Plants watered, mail in and the house looked after while you're away.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="family">
+  <div class="wrap">
+    <div data-r>
+      <blockquote>“Sandy has provided pet services for us for years now, and has become <span>family.</span>”</blockquote>
+      <cite>From her Google reviews</cite>
+    </div>
+    <div data-r style="--d:.2s">
+      <span class="hand">“My girls love her and wait for her.”</span>
+      <p>Clients keep Sandy for years, through new puppies and old dogs and the cat who hides from everyone else. Every one of her 21 reviews is five stars.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <h2 data-r>Notes on the fridge.</h2>
+    <p class="sub" data-r style="--d:.15s">A few words from the people whose keys she holds.</p>
+    <div class="cards">
+      <article class="post" data-r><p>Sandy is incredibly trustworthy and reliable and she has obvious true love and appreciation for animals. She understands my dogs and cats different personalities very well.</p><footer>Amy T.<span class="src">Google review</span></footer></article>
+      <article class="post" data-r style="--d:.15s"><p>Sandy has taken care of all our dogs over many years, she is so reliable and punctual and very kind and gentle, which is very important to us.</p><footer>Chris W.<span class="src">Google review</span></footer></article>
+      <article class="post" data-r style="--d:.3s"><p>Sandy is the sweetest! She checks in on and spends time with our kitty when we are on vacation. … We highly recommend Sandy!</p><footer>Callie E.<span class="src">Google review</span></footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2 data-r>Leave a key for Sandy.</h2>
+    <p class="sub" data-r style="--d:.15s">Call to set up your first visit. Visits run until 8 PM.</p>
+    <div class="tag" data-r style="--d:.3s">
+      <small>Call Sandy</small>
+      <span class="num" id="phone">(561) 707-3617</span>
+      <div class="btns">
+        <a class="btn" href="tel:+15617073617">Call Sandy</a>
+        <button class="btn ghost" id="copy" type="button">Copy number</button>
+      </div>
+    </div>
+    <p class="hours">West Palm Beach and nearby neighborhoods</p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap"><span>All About Dogs! Pet Sitting Services</span><span>West Palm Beach, Florida</span></div>
+</footer>
+
+<script>
+(()=>{
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hero film: sound on the first tap, mute toggle kept
+  const v=document.getElementById('film'),sb=document.getElementById('sound');v.volume=.5;
+  const setSound=on=>{v.muted=!on;sb.setAttribute('aria-pressed',on?'true':'false');if(on&&v.paused&&!v.ended)v.play().catch(()=>{});window.dogMusic&&window.dogMusic(on)};
+  if(rm){v.removeAttribute('autoplay');v.pause()}
+  const first=e=>{removeEventListener('pointerdown',first,true);if(!e.target.closest('#sound'))setSound(true)};
+  addEventListener('pointerdown',first,true);
+  sb.addEventListener('click',()=>setSound(v.muted));
+  // after the film: the pack sits still and looks toward a press near them, then settles back on you
+  const gz=document.getElementById('gaze'),fr=gz.parentNode,cv=gz.querySelector('canvas'),cx=cv.getContext('2d');
+  const N=83,fr_=[],ok=[];   // g00 = looking at you; g01..g82 = one turn: left, up-left, up, up-right, right, down-right, down, down-left, left
+  const load=()=>{for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.onload=()=>{const done=()=>{ok[i]=1;dirty=1;queue()};im.decode?im.decode().then(done,done):done()};im.src='gaze/g'+String(i).padStart(2,'0')+'.webp';fr_[i]=im}};
+  // head direction (degrees, 0 = right, 90 = up) -> position along the turn
+  const KA=[180,135,90,45,0,-45,-90,-135,-180],KF=[50,68,96,120,155,163,170,190,212].map(f=>1+(f-50)/2);
+  const toK=a=>{for(let j=0;j<8;j++)if(a<=KA[j]&&a>=KA[j+1]){const t=(KA[j]-a)/(KA[j]-KA[j+1]);return KF[j]+t*(KF[j+1]-KF[j])}return 1};
+  const wrap=d=>((d+540)%360)-180;
+  let ang=180,tAng=180,ctr=1,tCtr=1,px=null,py=null,raf=0,last=0,dirty=1,hold=0,live=false,inC=true,spin=false;
+  const nearest=k=>{k=Math.round(k);for(let d=0;d<N;d++){if(ok[k+d])return k+d;if(ok[k-d])return k-d}return -1};
+  const draw=()=>{const kf=Math.min(82,Math.max(1,toK(ang))),k=nearest(kf),k0=Math.floor(kf),k1=Math.min(82,k0+1),f=kf-k0;cx.clearRect(0,0,1258,744);
+    if(k>0&&ctr<1){cx.globalAlpha=1;if(ok[k0]&&ok[k1]){cx.drawImage(fr_[k0],0,0);if(f>.02){cx.globalAlpha=f;cx.drawImage(fr_[k1],0,0)}}else cx.drawImage(fr_[k],0,0)}
+    if(ok[0]&&ctr>0){cx.globalAlpha=k>0?ctr:1;cx.drawImage(fr_[0],0,0)}cx.globalAlpha=1};
+  const aim=()=>{if(px===null)return;const r=fr.getBoundingClientRect();
+    const dx=px-(r.left+r.width/2),dy=py-(r.top+r.height*.42),e=Math.hypot(dx/(r.width*.13),dy/(r.height*.22));
+    inC=inC?e<1.15:e<1;tCtr=inC?1:0;if(!inC)tAng=Math.atan2(-dy,dx)*180/Math.PI};
+  const tick=t=>{raf=0;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;
+    if(spin&&!rm&&Date.now()>hold){tAng=wrap(tAng-34*dt);tCtr=0}
+    const d=wrap(tAng-ang),mv=Math.abs(d)<.3?d:Math.sign(d)*Math.min(Math.abs(d),Math.max(Math.abs(d)*(1-Math.exp(-11*dt)),40*dt),(ctr>.5?1400:900)*dt);
+    const c=tCtr>ctr?Math.min(tCtr,ctr+2.6*dt):Math.max(tCtr,ctr-2.6*dt);
+    if(mv||c!==ctr||dirty){ang=wrap(ang+mv);ctr=c;dirty=0;draw()}
+    if(Math.abs(wrap(tAng-ang))>.3||ctr!==tCtr||(spin&&!rm))queue();else last=0};
+  const queue=()=>{if(live&&!raf)raf=requestAnimationFrame(tick)};
+  const start=()=>{if(live)return;live=true;gz.classList.add('on');queue()};
+  const hz=fr.closest('.hero');let back=0;
+  addEventListener('pointerdown',e=>{if(!live||!hz||!hz.contains(e.target)||e.target.closest('a,button,#cal,.sandy-pic'))return;
+    px=e.clientX;py=e.clientY;inC=false;aim();queue();clearTimeout(back);back=setTimeout(()=>{inC=true;tCtr=1;queue()},1800)},{passive:true});
+  document.addEventListener('visibilitychange',()=>{last=0;if(!document.hidden)queue()});
+  if(document.readyState==='complete')setTimeout(load,600);else addEventListener('load',()=>setTimeout(load,600));
+  v.addEventListener('ended',start);
+  if(rm)start();
+  // copy
+  const c=document.getElementById('copy');
+  c.addEventListener('click',()=>{const t='(561) 707-3617';const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy number',1800)};
+    try{navigator.clipboard.writeText(t).then(done,()=>{sel();done()})}catch(e){sel();done()}});
+  function sel(){const r=document.createRange();r.selectNodeContents(document.getElementById('phone'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  // trail draws with scroll
+  const ink=document.getElementById('trailInk'),route=document.getElementById('route');
+  const L=ink.getTotalLength();ink.style.strokeDasharray=L;ink.style.strokeDashoffset=rm?0:L;
+  if(!rm){let tick=false;const upd=()=>{const r=route.getBoundingClientRect();const vh=innerHeight;let p=(vh*0.75-r.top)/(r.height);p=Math.max(0,Math.min(1,p));ink.style.strokeDashoffset=L*(1-p);tick=false};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();}
+  // reveals
+  if(rm||!('IntersectionObserver' in window))return;
+  const els=[...document.querySelectorAll('[data-r]')];const vh=innerHeight;
+  els.forEach(e=>{if(e.getBoundingClientRect().top>vh*.92)e.classList.add('pre')});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('pre');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>e.classList.contains('pre')&&io.observe(e));
+})();
+</script>
+<script>
+(()=>{const hero=document.querySelector('.hero'),v=document.getElementById('film');let fin=false;
+const done=()=>{if(fin)return;fin=true;hero&&hero.classList.add('done')};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!v||v.ended)done();else{v.addEventListener('ended',done);v.addEventListener('error',done);setTimeout(done,15000)}})();
+(()=>{const box=document.getElementById('cal');if(!box)return;
+const now=new Date();let y=now.getFullYear(),m=now.getMonth();
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+if(dim(y,m)-now.getDate()<7){m++;if(m>11){m=0;y++}}
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SLOTS=['7:00 AM','9:30 AM','12:00 PM','2:30 PM','5:00 PM','7:30 PM'];
+const h=(d)=>{let x=(y*373+m*61+d*97)%1013;x=(x*x+7)%1009;return x};
+const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let g='<div class="cal-hd"><b>'+MN[m]+'</b></div><div class="cal-g">';
+'SMTWTFS'.split('').forEach(c=>g+='<div class="cal-w" aria-hidden="true">'+c+'</div>');
+const first=new Date(y,m,1).getDay();for(let i=0;i<first;i++)g+='<span></span>';
+for(let d=1;d<=dim(y,m);d++){const dt=new Date(y,m,d),past=dt<t0,v=h(d),wd=dt.getDay();
+  const open=!past&&v%10>2&&!(wd===0&&v%3===0);
+  const today=dt.getTime()===t0.getTime()?' today':'';
+  if(open){const s=SLOTS.filter((_,i)=>((v>>i)&1)||i===(v%6)).slice(0,4);
+    g+='<button type="button" class="cal-d on'+today+'" data-d="'+d+'" data-s="'+s.join('|')+'" aria-label="'+MN[m]+' '+d+', open '+s.join(', ')+'">'+d+'</button>'}
+  else g+='<span class="cal-d off'+today+'" aria-label="'+MN[m]+' '+d+', booked">'+d+'</span>'}
+g+='<div class="cal-pop" id="calpop" aria-hidden="true"></div></div><div class="cal-k"><span><i style="background:var(--band)"></i>Open</span><span><i style="background:var(--cal-off)"></i>Booked</span></div>';
+box.innerHTML=g;
+const grid=box.querySelector('.cal-g'),pop=box.querySelector('.cal-pop');let cur=null,hideT;
+function show(b){clearTimeout(hideT);if(cur&&cur!==b)cur.classList.remove('sel');cur=b;b.classList.add('sel');
+  const d=+b.dataset.d,dt=new Date(y,m,d);
+  pop.innerHTML='<div class="n">'+d+'</div><div class="dw">'+DW[dt.getDay()]+'</div><ul>'+b.dataset.s.split('|').map(t=>'<li><a href="#book">'+t+'</a></li>').join('')+'</ul>';
+  const gw=grid.clientWidth,cx=b.offsetLeft+b.offsetWidth/2,cy=b.offsetTop+b.offsetHeight/2,pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let l=Math.max(0,Math.min(gw-pw,cx-pw/2)),t=Math.max(-20,cy-ph/2);if(matchMedia('(min-width:1101px)').matches){l=-pw-14;t=Math.max(-20,cy-ph/2)}
+  pop.style.left=l+'px';pop.style.top=t+'px';pop.style.setProperty('--ox',(cx-l)+'px');pop.style.setProperty('--oy',(cy-t)+'px');
+  requestAnimationFrame(()=>pop.classList.add('show'))}
+function hide(){clearTimeout(hideT);hideT=setTimeout(()=>{pop.classList.remove('show');if(cur){cur.classList.remove('sel');cur=null}},620)}
+pop.addEventListener('mouseenter',()=>clearTimeout(hideT));pop.addEventListener('mouseleave',hide);
+grid.querySelectorAll('.cal-d.on').forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('click',()=>cur===b&&pop.classList.contains('show')?hide():show(b))});
+grid.addEventListener('mouseleave',hide);box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))hide()});
+document.addEventListener('click',e=>{if(!box.contains(e.target))hide()});
+})();
+</script>
+
+<script>
+(function(){const sb=document.getElementById('sound');if(!sb)return;const fig=sb.parentNode,hero=document.querySelector('.hero'),film=document.querySelector('.film'),mq=matchMedia('(min-width:1101px)');
+function place(){const mob=matchMedia('(max-width:760px)').matches;if(mq.matches){if(sb.parentNode!==hero)hero.appendChild(sb);sb.classList.remove('mob');sb.style.left='';sb.classList.add('out');const cl=document.getElementById('cal');sb.style.top=(cl&&cl.offsetParent===hero?cl.offsetTop+cl.offsetHeight+22:film.offsetTop+film.offsetHeight-18-sb.offsetHeight)+'px'}else if(mob){const nv=document.querySelector('nav.top'),lk=nv&&nv.querySelectorAll('a.lk')[1];if(!lk)return;if(sb.parentNode!==hero)hero.appendChild(sb);sb.classList.remove('out');sb.classList.add('mob');sb.style.top=(nv.offsetTop+lk.offsetTop+lk.offsetHeight+10)+'px';sb.style.left=(nv.offsetLeft+lk.offsetLeft+lk.offsetWidth/2)+'px'}else{if(sb.parentNode!==fig)fig.appendChild(sb);sb.classList.remove('out','mob');sb.style.top='';sb.style.left=''}}
+place();addEventListener('resize',place);addEventListener('load',place);if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe(film);const cl=document.getElementById('cal');cl&&ro.observe(cl)}})();
+</script>
+
+<script>
+(function(){const m=document.querySelector('.mark-sub');if(!m)return;
+function fit(){m.style.width='';const W=m.getBoundingClientRect().width;let L=0;m.querySelectorAll('i').forEach(e=>L+=e.getBoundingClientRect().width);if(W>L)m.style.width=(L+(W-L)*.85)+'px'}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit)})();
+</script>
+<script>
+(()=>{const s=document.getElementById('sandy'),c=document.getElementById('cal');if(!s||!c)return;
+const nm=s.querySelector('.sandy-nm'),nb=nm&&nm.querySelector('b'),lk=document.querySelector('nav.top a.lk');
+function al(){s.style.top='';if(getComputedStyle(s).position!=='absolute')return;
+const pc=s.querySelector('.sandy-pic');if(!pc||!lk)return;
+const id=s.querySelector('.sandy-id'),ty=new DOMMatrix(getComputedStyle(id).transform).m42,a=lk.getBoundingClientRect(),b=(nb||pc).getBoundingClientRect();
+s.style.top=(s.offsetTop+(a.top+a.height/2)-(b.top-ty+b.height/2))+'px'}
+const sid=s.querySelector('.sandy-id');sid&&sid.addEventListener('transitionend',al);
+const pic=s.querySelector('.sandy-pic'),kv=pic&&pic.querySelector('video');
+if(pic&&kv){const on=()=>{kv.currentTime=0;kv.play().then(()=>pic.classList.add('play')).catch(()=>{})},off=()=>{pic.classList.remove('play');setTimeout(()=>{if(!pic.classList.contains('play'))kv.pause()},450)};
+if(matchMedia('(hover:hover)').matches){pic.addEventListener('mouseenter',on);pic.addEventListener('mouseleave',off)}
+else{kv.loop=false;pic.addEventListener('click',()=>pic.classList.contains('play')?off():on());kv.addEventListener('ended',off)}}
+const ro=new ResizeObserver(al);ro.observe(s);ro.observe(c);addEventListener('resize',al);
+document.fonts&&document.fonts.ready.then(al);al()})();
+</script><script>
+(()=>{const hero=document.querySelector('.hero');if(!hero||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const L=document.createElement('div');L.className='paws';L.setAttribute('aria-hidden','true');hero.appendChild(L);
+const P='<path d="M12 13.2c-3.1 0-5.6 2.6-5.6 4.9 0 1.6 1.3 2.4 2.7 2.4 1.2 0 1.9-.6 2.9-.6s1.7.6 2.9.6c1.4 0 2.7-.8 2.7-2.4 0-2.3-2.5-4.9-5.6-4.9z"/><ellipse cx="6.2" cy="10.2" rx="1.9" ry="2.4" transform="rotate(-20 6.2 10.2)"/><ellipse cx="9.6" cy="6.6" rx="2" ry="2.6" transform="rotate(-6 9.6 6.6)"/><ellipse cx="14.4" cy="6.6" rx="2" ry="2.6" transform="rotate(6 14.4 6.6)"/><ellipse cx="17.8" cy="10.2" rx="1.9" ry="2.4" transform="rotate(20 17.8 10.2)"/>';
+let lx=null,ly=null,side=1;
+hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+if(lx===null){lx=x;ly=y;return}const dx=x-lx,dy=y-ly,d=Math.hypot(dx,dy);if(d<34)return;
+const a=Math.atan2(dy,dx),nx=-Math.sin(a)*7*side,ny=Math.cos(a)*7*side;side=-side;lx=x;ly=y;
+const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 24 24');el.innerHTML=P;
+el.style.left=(x+nx)+'px';el.style.top=(y+ny)+'px';el.style.setProperty('--t','rotate('+(a*180/Math.PI+90)+'deg)');
+L.appendChild(el);el.addEventListener('animationend',()=>el.remove());if(L.childElementCount>40)L.firstChild.remove()});
+hero.addEventListener('mouseleave',()=>{lx=null})})();
+</script><script>
+/* background music: a soft, slow felt-piano loop in F (F, Dm, Bb, C) with a few light notes drifting over it; it follows the Sound toggle */
+(()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+let ctx=null,out,timer=0,next=0,bar=0,on=false;
+const LVL=.055,BEAT=60/66,
+CH=[[87.31,[174.61,220,261.63,349.23]],[73.42,[146.83,220,293.66,349.23]],[58.27,[174.61,233.08,293.66,349.23]],[65.41,[164.81,196,261.63,329.63]]],
+MEL=[523.25,587.33,659.25,783.99,880,1046.5];
+function key(f,t,dur,vol){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.003;
+ const g2=ctx.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(out);
+ o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+function play(){const ahead=ctx.currentTime+1.2;while(next<ahead){const [b,c]=CH[bar%4],t=next;
+ key(b,t,BEAT*7,.32);c.forEach((f,i)=>key(f,t+i*.06,BEAT*6,.12));
+ c.forEach((f,i)=>{if(i>0)key(f,t+BEAT*4+i*.05,BEAT*3.5,.07)});
+ for(let k=0;k<2;k++)if(Math.random()<.55)key(MEL[Math.floor(Math.random()*MEL.length)],t+BEAT*(1+k*3+Math.floor(Math.random()*2)),BEAT*3,.045);
+ next+=BEAT*8;bar++}}
+function start(){if(!ctx){ctx=new AC();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;out=ctx.createGain();out.gain.value=0;out.connect(lp);lp.connect(ctx.destination);
+  const fv=document.getElementById('film');if(fv){fv.volume=.5;if(fv.volume>.9){try{const fs=ctx.createMediaElementSource(fv),fg=ctx.createGain();fg.gain.value=.5;fs.connect(fg);fg.connect(ctx.destination)}catch(e){}}}}
+ ctx.resume&&ctx.resume();const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(LVL,t+3);
+ if(!timer){next=Math.max(next,ctx.currentTime+.1);timer=setInterval(play,400);play()}}
+function stop(){if(!ctx)return;const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.8);
+ setTimeout(()=>{if(!on){clearInterval(timer);timer=0}},900)}
+window.dogMusic=v=>{on=v;v?start():stop()};
+/* click sound: a barely-there soft tap at 15% when the pointer moves over, or taps, something clickable; only while sound is on */
+const SEL='a,button,[role=button],summary,label,select,input[type=checkbox],input[type=radio]';
+function tick(vol=.0195){if(!on||!ctx||ctx.state!=='running')return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+ o.type='sine';o.frequency.setValueAtTime(1320,t);o.frequency.exponentialRampToValueAtTime(880,t+.04);lp.type='lowpass';lp.frequency.value=2400;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+ o.connect(lp);lp.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.08)}
+const hit=e=>{for(const n of e.composedPath()){if(n.nodeType!==1)continue;if(n.matches&&n.matches(SEL))return n;if(n===document.body)break}return null};
+let last=null;
+addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const n=hit(e);if(n&&n!==last)tick();last=n},true);
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&hit(e))setTimeout(()=>tick(.03675),30)},true);
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()})})();
+</script>
+</body></html>
