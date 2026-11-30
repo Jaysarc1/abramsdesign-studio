@@ -348,6 +348,11 @@ const dogOf=id=>DOGS.find(d=>d.id===id)||DOGS[0];
 /* ---------- images ---------- */
 const IMG={};
 DOGS.forEach(d=>{const im=new Image();im.src='pack/'+d.id+'.webp';IMG[d.id]=im});
+/* walk frames: one side-view loop per dog, from fal walk takes */
+const WALK={golden:{n:38,w:253,h:144,c:8,cx:.543,k:1},shepherd:{n:58,w:220,h:144,c:8,cx:.579,k:1.06},dalmatian:{n:33,w:266,h:144,c:8,cx:.54,k:1.04},frenchie2:{n:33,w:204,h:144,c:8,cx:.535,k:.76},terrier:{n:33,w:250,h:144,c:8,cx:.515,k:.9},pom:{n:37,w:194,h:144,c:8,cx:.496,k:.62},mix:{n:45,w:253,h:144,c:8,cx:.525,k:1.02},frenchie:{n:28,w:226,h:144,c:8,cx:.536,k:.76}};
+Object.keys(WALK).forEach(id=>{const im=new Image();im.src='walk/'+id+'.webp';WALK[id].img=im});
+const WALKERS=DOGS.filter(d=>WALK[d.id]);
+if(!WALK[S.dog])S.dog=WALKERS[0].id;
 const SANDY=new Image();SANDY.src='sandy-circle.webp';
 
 /* ---------- sound ---------- */
@@ -560,7 +565,7 @@ function tend(k){
 }
 function renderPack(){
   const wrap=$('dogs');wrap.innerHTML='';
-  DOGS.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='dog'+(d.id===S.dog?' sel':'');
+  WALKERS.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='dog'+(d.id===S.dog?' sel':'');
     const dots=n=>'<span class="dots">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
     b.innerHTML='<img src="pack/'+d.id+'.webp" alt=""><b>'+d.name+'</b><span class="note">'+d.note+'</span><span class="traits"><div>Pace'+dots(d.pace)+'</div><div>Nose'+dots(d.nose)+'</div><div>Focus'+dots(d.focus)+'</div></span><span class="pick">'+(d.id===S.dog?'Walking':'Pick')+'</span>';
     b.addEventListener('click',()=>{audio();sfx('tick');S.dog=d.id;save();renderPack();renderHome();newRoute()});wrap.appendChild(b)});
@@ -787,6 +792,7 @@ function drawEvent(g,e){
   if(e.state===1){const pw=at(e.s),[la,lb]=W2S(pw.x,pw.y);const lx=e.type==='squirrel'?a:la+(a-la)*.5,ly=Math.min(b,lb)-(e.type==='puddle'?R+26:R+30);
     const v=dogSpeed(),dt=(e.s-G.s)/v,hot=Math.abs(dt)<windowFor(e).g;label(g,lx,ly,LABEL[e.type],hot)}
 }
+const WF={p:0,t:0,face:1};
 function drawDog(g){
   const p=at(G.s);let [x,y]=W2S(p.x,p.y);
   const walking=G.mode==='walk'&&G.v>20;
@@ -803,7 +809,17 @@ function drawDog(g){
   G.bursts.forEach(bu=>{if(bu.kind==='ring'){const k=ease(bu.t/1.2);g.globalAlpha=1-k;g.strokeStyle=bu.perfect?'#f0b23a':'#d35778';g.lineWidth=3;g.beginPath();g.arc(x,y+bob,r+11+k*44,0,7);g.stroke();g.globalAlpha=1}
     if(bu.kind==='hearts'||bu.kind==='sparkle'){for(let i=0;i<5;i++){const k=bu.t/1.2,ang=-1.57+(i-2)*.42,dist=r+10+k*48;const hx=x+Math.cos(ang)*dist,hy=y+bob+Math.sin(ang)*dist-k*10;g.globalAlpha=1-k;
       if(bu.kind==='hearts'){g.fillStyle='#d35778';heart(g,hx,hy,7+i%2*2)}else{g.fillStyle=i%2?'#f0b23a':'#8db4d4';g.beginPath();g.arc(hx,hy,3+i%2,0,7);g.fill()}g.globalAlpha=1}}});
-  badge(g,IMG[S.dog],x,y+bob,r,COLLARS[S.collar][1],true);
+  const wk=WALK[S.dog];
+  if(wk&&wk.img.complete&&wk.img.naturalWidth){
+    const q=at(G.s+8),[qx]=W2S(q.x,q.y);if(Math.abs(qx-x)>.6)WF.face=qx<x?-1:1;
+    const tnow=G.t,dtt=Math.max(0,Math.min(.1,tnow-WF.t));WF.t=tnow;
+    if(walking&&!rm)WF.p=(WF.p+dtt*24*clamp(G.v/dogSpeed(),.4,1.6))%wk.n;else WF.p=0;
+    const fi=Math.floor(WF.p),h=r*2.55*wk.k,w=h*wk.w/wk.h,lift=G.hop>0?Math.sin(G.hop/.5*Math.PI)*16:0,fy=y+r*.95;
+    g.save();g.fillStyle='rgba(28,42,59,.2)';g.beginPath();g.ellipse(x,fy,w*.4,h*.075,0,0,7);g.fill();
+    g.strokeStyle=COLLARS[S.collar][1];g.lineWidth=3;g.beginPath();g.ellipse(x,fy,w*.46,h*.1,0,0,7);g.stroke();
+    g.translate(x,fy-lift);g.scale(WF.face,1);
+    g.drawImage(wk.img,(fi%wk.c)*wk.w,Math.floor(fi/wk.c)*wk.h,wk.w,wk.h,-w*wk.cx,-h,w,h);g.restore();
+  }else badge(g,IMG[S.dog],x,y+bob,r,COLLARS[S.collar][1],true);
   if(G.mud>0){g.save();g.globalAlpha=Math.min(1,G.mud/1.5)*.85;g.fillStyle='#8a6a4a';[[-.5,.55,.22],[.35,.62,.18],[.62,.2,.14],[-.7,.05,.12]].forEach(([u,v,w])=>{g.beginPath();g.arc(x+u*r,y+bob+v*r,w*r,0,7);g.fill()});g.restore()}
 }
 function heart(g,x,y,s){g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x-s*1.1,y-s*.3,x-s*.5,y-s*1.05,x,y-s*.45);g.bezierCurveTo(x+s*.5,y-s*1.05,x+s*1.1,y-s*.3,x,y+s*.35);g.fill()}
