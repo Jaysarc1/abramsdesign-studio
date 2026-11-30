@@ -8,14 +8,15 @@
 <!--
 LAYOUT
 One full-bleed map (a West Palm neighborhood seen from above, the Intracoastal to the east) under a DOM layer for type.
-- Credit band fixed on top. HUD under it: her logo on the left padding edge, walk stats and the sound button on the right.
+- Credit band fixed on top. HUD under it: a collapsible sidebar on the left padding edge (her logo, then sound), walk stats on the right.
+  The sidebar folds into one 44px button in the same top-left spot; open on desktop, folded on phones.
 - Home and report cards: a 28rem panel on the right padding edge on desktop, the pup standing on the map to its left.
   On phones the panel sits centred at the bottom, the pup on the open map above it.
 - While walking, the pup holds the centre of the screen, a little below the middle, so the route ahead has room.
 - The pack: a full-screen navy sheet, four equal columns (two on phones), collars in one row underneath.
 PURPOSE
 A game for All About Dogs! Pet Sitting. A visitor picks a pup from Sandy's pack, looks after it, then walks it
-around the block: tap as the ring closes to sniff, stay, say hi and hop. The route draws itself like Sandy's walk
+around the block: tap as the ring closes to sniff, stay, sit at the curb, go potty, say hi and hop. The route draws itself like Sandy's walk
 tracker, and the walk ends in a report card with one link back: "Book Sandy".
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +51,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offse
 
 /* HUD */
 .hud{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + var(--bandh) + 18px);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;z-index:8;pointer-events:none}
-.mark{pointer-events:auto;display:block;line-height:0;filter:drop-shadow(0 6px 14px rgb(7 41 66/.14))}
-.mark img{height:clamp(46px,6.2vw,64px);width:auto}
+.side{pointer-events:auto;position:relative;width:224px;min-height:44px}
+.sideIn{background:rgb(251 250 246/.9);-webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1);border:1px solid rgb(7 41 66/.09);border-radius:22px;box-shadow:0 30px 60px -36px rgb(7 41 66/.5);padding:18px 20px 22px;display:grid;gap:18px;transform-origin:22px 22px;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s linear 0s}
+.side.shut .sideIn{opacity:0;transform:scale(.6);visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.mark{display:block;line-height:0;padding-right:40px}
+.mark img{height:52px;width:auto;max-width:100%}
+.sv{display:grid;gap:16px;padding-top:18px;border-top:1px solid rgb(7 41 66/.1)}
+.svh{display:flex;justify-content:space-between;align-items:center}
+.fold{position:absolute;z-index:2;left:176px;top:28px;width:32px;height:32px;border-radius:12px;display:grid;place-items:center;color:var(--navy);border:1px solid transparent;background:transparent;transition:left .55s var(--ease),top .55s var(--ease),width .45s var(--ease),height .45s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.fold:hover{background:rgb(7 41 66/.06)}
+.fold svg{width:18px;height:18px;transition:transform .55s var(--ease)}
+.side.shut .fold{left:0;top:0;width:44px;height:44px;background:rgb(251 250 246/.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgb(7 41 66/.1);box-shadow:0 14px 28px -16px rgb(7 41 66/.5)}
+.side.shut .fold svg{transform:rotate(180deg)}
+body.insheet .side{visibility:hidden}
 .right{display:flex;align-items:flex-start;gap:18px;pointer-events:auto}
 .stats{display:none;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
 body.walking .stats{display:flex}
@@ -62,14 +74,10 @@ body.walking .stats{display:flex}
 .paws{display:flex;gap:6px}
 .paws svg{width:15px;height:15px;fill:var(--pink);transition:opacity .4s,transform .4s var(--ease)}
 .paws svg.off{opacity:.2;transform:scale(.8)}
-.snd{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #d4577a;color:#d4577a;background:rgb(251 250 246/.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,transform .3s var(--ease)}
+.snd{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #d4577a;color:#d4577a;background:rgb(251 250 246/.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,transform .3s var(--ease)}
 .snd:hover{background:#fff;transform:translateY(-1px)}
-.snd svg{width:19px;height:19px}
+.snd svg{width:17px;height:17px}
 .snd .x{display:none}.snd.off .x{display:inline}.snd.off .w{display:none}
-body.insheet .snd{background:transparent;border-color:rgb(255 234 209/.5);color:var(--cream)}
-.vol{position:relative}
-.vp{position:absolute;right:0;top:56px;width:240px;padding:20px;display:grid;gap:18px;background:rgb(251 250 246/.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(7 41 66/.1);border-radius:16px;box-shadow:0 26px 50px -26px rgb(7 41 66/.45)}
-.vp[hidden]{display:none}
 .vr{display:grid;gap:10px;cursor:pointer}
 .vl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .vl b{font-weight:600;opacity:.55;font-variant-numeric:tabular-nums}
@@ -79,8 +87,6 @@ body.insheet .snd{background:transparent;border-color:rgb(255 234 209/.5);color:
 .vr input::-moz-range-track{height:3px;border-radius:3px;background:rgb(7 41 66/.14)}
 .vr input::-moz-range-progress{height:3px;border-radius:3px;background:var(--pink)}
 .vr input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--pink)}
-.ulink{justify-self:start;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:currentColor;transition:color .25s}
-.ulink:hover{color:var(--pink)}
 
 /* cards */
 .card{position:fixed;z-index:6;right:max(var(--side),env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + var(--bandh) + clamp(96px,13vh,140px));width:min(28rem,calc(100% - 2*var(--side)));max-height:calc(100% - var(--bandh) - clamp(96px,13vh,140px) - 24px);overflow:auto;scrollbar-width:none;
@@ -151,7 +157,6 @@ body.insheet .snd{background:transparent;border-color:rgb(255 234 209/.5);color:
 .sheet .in{padding-top:clamp(96px,13vh,132px);padding-bottom:64px}
 .back{position:fixed;z-index:9;left:max(var(--side),env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + var(--bandh) + 18px);display:none;align-items:center;gap:12px;color:var(--cream);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 body.insheet .back{display:inline-flex}
-body.insheet .mark{visibility:hidden}
 .back i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgb(255 234 209/.45);transition:background .3s,border-color .3s}
 .back svg{width:18px;height:18px;transition:transform .35s var(--ease)}
 .back:hover i{background:rgb(255 234 209/.08);border-color:var(--pink-hi)}
@@ -217,21 +222,25 @@ body.insheet .mark{visibility:hidden}
 <canvas id="map" aria-label="The walk"></canvas>
 
 <header class="hud pad">
-  <a class="mark" href="/aadfullsite/" aria-label="All About Dogs! Pet Sitting"><img src="logo-pink.webp" alt="All About Dogs!"></a>
+  <aside class="side" id="side">
+    <button class="fold" id="fold" type="button" aria-label="Fold the sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></button>
+    <div class="sideIn">
+      <a class="mark" href="/aadfullsite/" aria-label="All About Dogs! Pet Sitting"><img src="logo-pink.webp" alt="All About Dogs!"></a>
+      <div class="sv">
+        <div class="svh"><span class="lbl">Sound</span>
+          <button class="snd" id="snd" type="button" aria-label="Mute" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><g class="w"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="x"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>
+          </button>
+        </div>
+        <label class="vr"><span class="vl">Music <b id="vMusicV">60</b></span><input type="range" id="vMusic" min="0" max="100" value="60"></label>
+        <label class="vr"><span class="vl">Effects <b id="vFxV">80</b></span><input type="range" id="vFx" min="0" max="100" value="80"></label>
+      </div>
+    </div>
+  </aside>
   <div class="right">
     <div class="stats" aria-live="polite">
       <div class="dist" id="hDist">0.00<small>mi</small></div>
       <div class="row"><span>Sniffs <b id="hSniff">0</b></span><span class="paws" id="hPaws"></span></div>
-    </div>
-    <div class="vol">
-      <button class="snd" id="snd" type="button" aria-label="Sound" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><g class="w"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="x"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>
-      </button>
-      <div class="vp" id="vp" hidden>
-        <label class="vr"><span class="vl">Music <b id="vMusicV">60</b></span><input type="range" id="vMusic" min="0" max="100" value="60"></label>
-        <label class="vr"><span class="vl">Effects <b id="vFxV">80</b></span><input type="range" id="vFx" min="0" max="100" value="80"></label>
-        <button class="ulink" id="vMute" type="button">Mute all</button>
-      </div>
     </div>
   </div>
 </header>
@@ -522,16 +531,20 @@ function buildRoute(sd){
   const L=(P.length-1)*ST;
   // moments along the way
   const ev=[],tr=[];let s=640;
-  const kinds=['sniff','sniff','squirrel','hi','sniff','puddle','squirrel','sniff','hi','puddle'];
+  const kinds=['sniff','squirrel','stop','potty','hi','sniff','puddle','stop','squirrel','sniff','hi','potty','stop','puddle'];let si=Math.floor(rnd()*3);
+  // a sit at the curb before each crossing
+  const sits=[];{let acc2=0;for(let i=1;i<pts.length-1;i++){acc2+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);const cs=acc2-RAD-70;if(cs>520&&cs<L-360)sits.push(cs)}}
   let ki=0;
   while(s<L-320){
     let k=kinds[ki++%kinds.length];const side=rnd()<.5?-1:1;
-    const e={s,type:k,side,state:0,sub:k==='sniff'?['hydrant','palm','mailbox'][Math.floor(rnd()*3)]:k==='hi'?DOGS[Math.floor(rnd()*DOGS.length)].id:null,t:0,res:null};
+    if(sits.some(c=>Math.abs(c-s)<230)){s+=240;continue}
+    const e={s,type:k,side,state:0,sub:k==='stop'?['petshop','cafe','vet'][si++%3]:k==='sniff'?['hydrant','palm','mailbox'][Math.floor(rnd()*3)]:k==='hi'?DOGS[Math.floor(rnd()*DOGS.length)].id:null,t:0,res:null};
     ev.push(e);
     const gap=380+rnd()*220;
     for(let q=s+110;q<s+gap-90;q+=95)if(rnd()<.5)tr.push({s:q,got:false,t:0});
     s+=gap;
   }
+  sits.forEach(c=>ev.push({s:c,type:'sit',side:1,state:0,sub:null,t:0,res:null}));ev.sort((a,b)=>a.s-b.s);
   ev.forEach(e=>{if(e.type==='hi'&&e.sub===S.dog)e.sub=DOGS[(DOGS.findIndex(d=>d.id===e.sub)+3)%DOGS.length].id});
   route={P,L,ST,ev,tr,corners:pts};
 }
@@ -540,7 +553,7 @@ function at(s){const r=route,f=clamp(s/r.ST,0,r.P.length-1.001),i=Math.floor(f),
   return{x,y,tx:dx/l,ty:dy/l,nx:-dy/l,ny:dx/l}}
 
 /* ---------- game state ---------- */
-const G={mode:'home',s:0,v:0,t:0,cam:{x:0,y:0},sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,lungeSide:1,slow:0,hop:0,mud:0,shake:0,pops:[],bursts:[],active:null,started:0,endT:0};
+const G={mode:'home',sit:0,potty:0,held:0,s:0,v:0,t:0,cam:{x:0,y:0},sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,lungeSide:1,slow:0,hop:0,mud:0,shake:0,pops:[],bursts:[],active:null,started:0,endT:0};
 function dogSpeed(){const d=dogOf(S.dog);return 128*(.86+d.pace*.055)}
 
 /* ---------- UI ---------- */
@@ -584,7 +597,7 @@ let routeSeed=Math.floor(Math.random()*1e6)+7;
 function newRoute(){routeSeed=(routeSeed*48271)%2147483647||11;buildRoute(routeSeed);G.s=0;const p=at(0);G.cam.x=p.x;G.cam.y=p.y}
 function startWalk(){
   audio();sfx('tick');newRoute();
-  Object.assign(G,{mode:'walk',s:0,v:0,sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,slow:0,hop:0,mud:0,shake:0,pops:[],active:null,started:performance.now()});
+  Object.assign(G,{mode:'walk',sit:0,potty:0,held:0,s:0,v:0,sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,slow:0,hop:0,mud:0,shake:0,pops:[],active:null,started:performance.now()});
   document.body.classList.add('walking');show('home',false);show('end',false);
   $('hSniff').textContent='0';renderPaws($('hPaws'),3,3);
   setTimeout(()=>call("Let's go!",1100),250);
@@ -596,7 +609,7 @@ function finish(early){
   const hit=G.perf+G.good,ratio=G.total?hit/G.total:0;
   const mood=clamp(Math.round(1+ratio*3.2+(G.perf/(G.total||1))*1.2-(3-G.paws)*.4),1,5);
   const condAvg=(S.cond.water+S.cond.food+S.cond.brush+S.cond.love)/4;
-  let pts=G.earned+(early?0:60);pts=Math.round(pts*(.7+.3*condAvg));
+  const accident=!early&&G.held>0&&G.potty===0;let pts=G.earned+(early?0:60)-(accident?25:0);pts=Math.round(pts*(.7+.3*condAvg));
   const r0=rankOf(S.pts);S.pts+=pts;const r1=rankOf(S.pts);
   S.cond.water=clamp(S.cond.water-.42,0,1);S.cond.food=clamp(S.cond.food-.26,0,1);S.cond.brush=clamp(S.cond.brush-(G.mud?.5:.18)-(3-G.paws)*.08,0,1);S.cond.love=clamp(S.cond.love+.08,0,1);
   save();
@@ -604,7 +617,7 @@ function finish(early){
   $('eTitle').textContent=early?'Home early':'Walk report';
   $('eDist').innerHTML=dist.toFixed(2)+'<small>miles</small>';
   const lines=early?[cap(d.short)+' had other ideas.','A squirrel won this round.']:mood>=5?[cap(d.short)+' had the best day.','Ten out of ten. Tail never stopped.']:mood>=4?['Good walk, happy pup.','Sniffed it all, missed nothing.']:mood>=3?['A solid loop.','Plenty of sniffs left out there.']:['Home, a little frazzled.','Tomorrow we try that again.'];
-  $('eSum').textContent=lines[Math.floor(Math.random()*lines.length)];
+  $('eSum').textContent=accident?'Held it all walk. Accident on the rug.':lines[Math.floor(Math.random()*lines.length)];
   $('eTime').textContent=mins+' min';$('eSniff').textContent=G.sniffs;$('eHi').textContent=G.hi;$('eTreat').textContent=G.treats;
   renderPaws($('eMood'),mood,5);
   $('ePts').textContent='+'+pts;
@@ -618,8 +631,8 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function goHome(){G.mode='home';show('end',false);show('home',true);renderHome();newRoute()}
 
 /* ---------- the tap ---------- */
-const LABEL={sniff:'Sniff',squirrel:'Stay',hi:'Say hi',puddle:'Hop'};
-function windowFor(e){const d=dogOf(S.dog),tr=e.type==='sniff'||e.type==='hi'?d.nose:d.focus,b=1+(tr-3)*.11;return{p:.085*b,g:.2*b}}
+const LABEL={sniff:'Sniff',squirrel:'Stay',hi:'Say hi',puddle:'Hop',sit:'Sit',potty:'Potty',stop:'Treat'};
+function windowFor(e){const d=dogOf(S.dog),tr=e.type==='sniff'||e.type==='hi'||e.type==='potty'||e.type==='stop'?d.nose:d.focus,b=1+(tr-3)*.11;return{p:.085*b,g:.2*b}}
 function tap(){
   if(G.mode!=='walk')return;
   const e=G.active;if(!e){return}
@@ -636,10 +649,16 @@ function resolve(e,how){
     if(e.type==='hi'){G.hi++;sfx('hi');G.bursts.push({kind:'hearts',t:0});call(how==='perfect'?'Best friends':'Hello there',800)}
     if(e.type==='squirrel'){sfx('stay');call(how==='perfect'?'Good stay':'Stay. Stay.',800)}
     if(e.type==='puddle'){G.hop=.001;sfx('hop');call(how==='perfect'?'Clean hop':'Close one',800)}
+    if(e.type==='sit'){G.sit=.001;sfx('stay');call(how==='perfect'?'Perfect sit':'Good sit',800)}
+    if(e.type==='potty'){G.potty++;sfx('sniff');call(how==='perfect'?'Good potty':'Good job',800)}
+    if(e.type==='stop'){G.treats++;sfx('treat');G.bursts.push({kind:'sparkle',t:0});call({petshop:'Free sample',cafe:'Pup cup',vet:'Treat from the vet'}[e.sub],900)}
   }else{
     G.miss++;
     if(e.type==='squirrel'){G.paws--;G.lunge=.001;G.lungeSide=e.side;G.slow=1.1;G.shake=.4;sfx('tug');call('Squirrel!',900)}
     else if(e.type==='puddle'){G.paws--;G.mud=5;G.shake=.25;sfx('splash');call('Splash',900)}
+    else if(e.type==='sit'){G.slow=.5;call('Ran the curb',900)}
+    else if(e.type==='potty'){G.held++;call('Held it in',900)}
+    else if(e.type==='stop')call('Walked right by',900);
     else call(e.type==='sniff'?'Sniffed right past it':'Maybe next time',900);
     renderPaws($('hPaws'),Math.max(0,G.paws),3);
     if(G.paws<=0)setTimeout(()=>finish(true),700);
@@ -652,6 +671,7 @@ function update(dt){
   G.t+=dt;
   if(G.mode==='walk'){
     const base=dogSpeed();let target=base;if(G.slow>0){G.slow-=dt;target*=.35}
+    if(G.sit>0){G.sit+=dt;target=G.sit<.85?0:target;if(G.sit>1.1)G.sit=0}
     G.v=lerp(G.v,target,1-Math.exp(-dt*3));G.s+=G.v*dt;
     if(G.lunge>0){G.lunge+=dt;if(G.lunge>.9)G.lunge=0}
     if(G.hop>0){G.hop+=dt;if(G.hop>.5)G.hop=0}
@@ -700,6 +720,19 @@ function draw(){
   g.fillStyle='rgba(255,255,255,.55)';
   for(let by=by0;by<=by1;by++)for(let bx=bx0;bx<=bx1;bx++){const X=bx*BS,Y=by*BS;if(X>WATER-SW)continue;
     for(let i=-3;i<=3;i++){const [a,b]=W2S(X+i*9-3,Y-SW/2-14);g.fillRect(a,b,6*Z,10*Z);const [c,d]=W2S(X+i*9-3,Y+SW/2+4);g.fillRect(c,d,6*Z,10*Z)}}
+  // street life: telephone poles and their wires on the north curb, hydrants at corners, squirrels on the lawns
+  {const I=BS-SW,ps=Math.max(4,9*Z),xe=WATER-SW;
+    for(let by=by0;by<=by1;by++){const Y=by*BS+SW/2+5;const [,wy]=W2S(0,Y);if(wy<-20||wy>H+20)continue;
+      const xs=[];for(let bx=bx0;bx<=bx1;bx++){const X0=bx*BS+SW/2;if(X0>=xe)continue;[.16,.5,.84].forEach(f=>xs.push(X0+I*f))}
+      g.strokeStyle='rgba(28,42,59,.12)';g.lineWidth=Math.max(1,1.3*Z);[-1.35,1.35].forEach(o=>{g.beginPath();xs.forEach((X,i)=>{const [a,b]=W2S(X+o*9+10,Y+14);i?g.quadraticCurveTo(...W2S(X+o*9+10-I*.17,Y+20),a,b):g.moveTo(a,b)});g.stroke()});
+      g.strokeStyle='rgba(42,52,64,.55)';g.lineWidth=Math.max(.8,1*Z);[-1.35,1.35].forEach(o=>{g.beginPath();xs.forEach((X,i)=>{const [a,b]=W2S(X+o*9,Y);i?g.quadraticCurveTo(...W2S(X+o*9-I*.17,Y+5),a,b):g.moveTo(a,b)});g.stroke()});
+      xs.forEach(X=>{const [a,b]=W2S(X,Y);if(a>-20&&a<W+20)pole(g,a,b,ps)})}
+    for(let by=by0;by<=by1;by++)for(let bx=bx0;bx<=bx1;bx++){const X0=bx*BS+SW/2,Y0=by*BS+SW/2;if(X0>=xe-10)continue;
+      const h=hash(bx,by,41);if(h<.55){const cx2=h<.28?X0+8:X0+I-8,cy2=Y0+I-8;const [a,b]=W2S(cx2,cy2);if(a>-20&&a<W+20&&b>-20&&b<H+20)hydrant(g,a,b,Math.max(3,6.5*Z))}
+      const hs=hash(bx,by,43);if(hs<.42&&!rm){const per=5+hs*6,ph=((G.t+hs*40)%per)/per,run=clamp((ph-.55)/.18,0,1),k=run*run*(3-2*run),dir=Math.floor((G.t+hs*40)/per)%2;
+        const ax=X0+40+hash(bx,by,44)*(I-120),ay=Y0+40+hash(bx,by,45)*(I-120),bx2=ax+60+hash(bx,by,46)*40,by2=ay+(hash(bx,by,47)-.5)*70;
+        const t2=dir?1-k:k,qx=ax+(bx2-ax)*t2,qy=ay+(by2-ay)*t2,ang=Math.atan2((by2-ay)*(dir?-1:1),(bx2-ax)*(dir?-1:1));
+        const [a,b]=W2S(qx,qy);if(a>-20&&a<W+20&&b>-20&&b<H+20)squirrel(g,a,b,Math.max(4,8*Z),ang,run>0&&run<1?G.t:0)}}}
   // the Intracoastal
   {const [wx]=W2S(WATER,0);if(wx<W+10){g.fillStyle='#f5f2ea';g.fillRect(wx-10*Z,0,12*Z,H);g.fillStyle='#b8d4e7';g.fillRect(wx,0,W-wx+30,H);
     g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=Math.max(1,1.6*Z);
@@ -757,6 +790,25 @@ function pin(g,x,y,kind){
   g.restore();
 }
 function hydrant(g,x,y,s){g.fillStyle='rgba(28,42,59,.18)';g.beginPath();g.arc(x+3,y+4,s,0,7);g.fill();g.fillStyle='#f0b23a';g.beginPath();g.arc(x,y,s,0,7);g.fill();g.fillStyle='#d49512';g.fillRect(x-s*1.45,y-s*.32,s*2.9,s*.64);g.beginPath();g.arc(x,y,s*.55,0,7);g.fill();g.fillStyle='#f7cf72';g.beginPath();g.arc(x-s*.18,y-s*.18,s*.25,0,7);g.fill()}
+function pole(g,x,y,s){g.fillStyle='rgba(28,42,59,.16)';g.fillRect(x-s*1.7+s*.5,y-s*.25+s*.7,s*3.4,s*.5);g.beginPath();g.arc(x+s*.5,y+s*.7,s*.62,0,7);g.fill();
+  g.fillStyle='#6f5b48';g.fillRect(x-s*1.7,y-s*.25,s*3.4,s*.5);g.fillStyle='#8a735c';g.beginPath();g.arc(x,y,s*.62,0,7);g.fill();g.fillStyle='#a58d73';g.beginPath();g.arc(x-s*.15,y-s*.15,s*.24,0,7);g.fill();
+  g.fillStyle='#c9d3dc';[-1.35,1.35].forEach(o=>{g.beginPath();g.arc(x+o*s,y,s*.2,0,7);g.fill()})}
+const STORES={petshop:['Pet shop','#cddbe7','#8db4d4'],cafe:['Pup cups','#f3dcbf','#f0b23a'],vet:['Vet','#e6efe2','#7fa86b']};
+function store(g,x,y,z,kind,rot){const [nm,body,acc]=STORES[kind];const w=96*z,h=62*z;g.save();g.translate(x,y);g.rotate(rot);
+  g.fillStyle='rgba(28,42,59,.14)';g.fillRect(-w/2+5*z,-h/2+6*z,w,h);g.fillStyle=body;g.fillRect(-w/2,-h/2,w,h);g.strokeStyle='rgba(28,42,59,.16)';g.lineWidth=1;g.strokeRect(-w/2+.5,-h/2+.5,w-1,h-1);
+  g.fillStyle='rgba(255,255,255,.35)';g.fillRect(-w/2+8*z,-h/2+8*z,w-16*z,h*.42);
+  const st=8,aw=w/st;for(let i=0;i<st;i++){g.fillStyle=i%2?'#fbfaf6':'#d35778';g.fillRect(-w/2+i*aw,h/2-2*z,aw,12*z)}
+  g.fillStyle='rgba(28,42,59,.12)';g.fillRect(-w/2,h/2+10*z,w,2*z);
+  const r=Math.max(8,13*z),cy=-h*.06;g.fillStyle='#fff';g.beginPath();g.arc(0,cy,r,0,7);g.fill();g.strokeStyle=acc;g.lineWidth=Math.max(1.5,2.4*z);g.stroke();
+  g.fillStyle=acc;g.strokeStyle=acc;
+  if(kind==='vet'){const k=r*.52;g.fillRect(-k*.32,cy-k,k*.64,2*k);g.fillRect(-k,cy-k*.32,2*k,k*.64)}
+  else if(kind==='cafe'){g.save();g.translate(0,cy);boneShape(g,r*1.1);g.fill();g.restore()}else{g.save();g.translate(0,cy);drawPaw(g,0,0,r*.95,0,acc);g.restore()}
+  g.restore();
+  g.save();g.font='600 12px "Schibsted Grotesk", Arial, sans-serif';if(g.letterSpacing!==undefined)g.letterSpacing='1.2px';const t=nm.toUpperCase(),tw=g.measureText(t).width+20,ty=y+Math.max(h,w)*.62+8;
+  g.fillStyle='rgba(251,250,246,.94)';rr(g,x-tw/2,ty-11,tw,22,11);g.fill();g.strokeStyle='rgba(7,41,66,.12)';g.lineWidth=1;g.stroke();g.fillStyle='#072942';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x+(g.letterSpacing!==undefined?.6:0),ty+.5);g.restore()}
+function grass(g,x,y,s,sv){g.save();g.translate(x,y);g.fillStyle='rgba(28,42,59,.1)';g.beginPath();g.ellipse(2,3,s*1.25,s*.95,0,0,7);g.fill();
+  g.fillStyle='#a9c98f';g.beginPath();g.ellipse(0,0,s*1.25,s*.95,sv*3,0,7);g.fill();g.strokeStyle='#7fa86b';g.lineWidth=Math.max(1,s*.12);g.lineCap='round';
+  for(let i=0;i<7;i++){const a=i/7*6.28+sv*4,r=s*(.25+((i*37)%5)/9);g.beginPath();g.moveTo(Math.cos(a)*r,Math.sin(a)*r);g.lineTo(Math.cos(a)*r+s*.12,Math.sin(a)*r-s*.38);g.stroke()}g.restore()}
 function mailbox(g,x,y,s){g.fillStyle='rgba(28,42,59,.18)';rr(g,x-s*.55+3,y-s+4,s*1.1,s*2,s*.5);g.fill();g.fillStyle='#072942';rr(g,x-s*.55,y-s,s*1.1,s*2,s*.5);g.fill();g.fillStyle='#d35778';g.fillRect(x+s*.55,y-s*.8,s*.5,s*.8)}
 function squirrel(g,x,y,s,rot,t){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='rgba(28,42,59,.16)';g.beginPath();g.ellipse(3,4,s*.9,s*.5,0,0,7);g.fill();
   g.fillStyle='#9b7653';g.beginPath();g.ellipse(-s*1.05,Math.sin(t*14)*s*.15,s*.75,s*.5,0,0,7);g.fill();g.fillStyle='#b58b63';g.beginPath();g.ellipse(-s*1.05,Math.sin(t*14)*s*.15,s*.48,s*.3,0,0,7);g.fill();
@@ -775,12 +827,15 @@ function label(g,x,y,txt,hot){g.save();g.font='600 12px "Schibsted Grotesk", Ari
   g.fillStyle=hot?'#d35778':'#072942';rr(g,x-w/2,y-h/2,w,h,12);g.fill();g.fillStyle=hot?'#fff':'#ffead1';g.textAlign='center';g.textBaseline='middle';
   if(g.letterSpacing!==undefined)g.letterSpacing='1.6px';g.fillText(txt.toUpperCase(),x+(g.letterSpacing!==undefined?.8:0),y+.5);g.restore()}
 function drawEvent(g,e){
-  const p=at(e.s),off=e.type==='puddle'?0:44,ex=p.x+p.nx*off*e.side,ey=p.y+p.ny*off*e.side;
+  const p=at(e.s),off=e.type==='puddle'||e.type==='sit'?0:e.type==='stop'?78:44,ex=p.x+p.nx*off*e.side,ey=p.y+p.ny*off*e.side;
   let [a,b]=W2S(ex,ey);if(a<-80||a>W+80||b<-80||b>H+80)return;
   const s=Math.max(.55,Z*1.25);
   if(e.type==='sniff'){if(e.sub==='hydrant')hydrant(g,a,b,9*s);else if(e.sub==='mailbox')mailbox(g,a,b,9*s);else palm(g,a,b,24*s,(e.s%100)/100);
     if(e.state===2&&(e.res==='perfect'||e.res==='good')&&e.t<1.2){g.globalAlpha=1-e.t/1.2;for(let i=0;i<3;i++){const k=(e.t*1.4+i*.25)%1;g.strokeStyle='#d35778';g.lineWidth=1.5;g.beginPath();g.arc(a,b,(10+k*26)*s,-2.4,-.7);g.stroke()}g.globalAlpha=1}}
   if(e.type==='puddle'){puddle(g,a,b,20*s,(e.s%97)/97)}
+  if(e.type==='sit'){const k=Math.max(5,13*Z),ang=Math.atan2(p.ty,p.tx);g.save();g.translate(a,b);g.rotate(ang);g.globalAlpha=e.state===2?.35:.9;g.fillStyle='#d35778';for(let i=-3;i<=3;i++){g.beginPath();g.arc(0,i*k*.62,Math.max(1.4,2.6*Z),0,7);g.fill()}g.restore();g.globalAlpha=1}
+  if(e.type==='potty')grass(g,a,b,13*s,(e.s%89)/89);
+  if(e.type==='stop')store(g,a,b,Z,e.sub,Math.atan2(-p.ny*e.side,-p.nx*e.side)-Math.PI/2);
   if(e.type==='hi'){const bob=Math.sin(G.t*5+e.s)*2;badge(g,IMG[e.sub],a,b+bob,R*.78,'#e2897a',false)}
   if(e.type==='squirrel'){
     const d=e.s-G.s,lead=dogSpeed()*1.25;let prog;
@@ -838,18 +893,20 @@ $('again').addEventListener('click',()=>{goHome();setTimeout(startWalk,60)});
 $('toHome').addEventListener('click',()=>{sfx('tick');goHome()});
 $('toPack').addEventListener('click',()=>{sfx('tick');openPack(true)});
 $('back').addEventListener('click',()=>{sfx('tick');openPack(false)});
-// sound panel
-const snd=$('snd'),vp=$('vp');
-function syncSnd(){snd.classList.toggle('off',S.muted||(S.music===0&&S.fx===0));$('vMute').textContent=S.muted?'Unmute':'Mute all';
+// sound, in the sidebar
+const snd=$('snd');
+function syncSnd(){const off=S.muted||(S.music===0&&S.fx===0);snd.classList.toggle('off',off);snd.setAttribute('aria-pressed',String(!!S.muted));snd.setAttribute('aria-label',S.muted?'Unmute':'Mute');
   [['vMusic','vMusicV',S.music],['vFx','vFxV',S.fx]].forEach(([i,o,v])=>{$(i).value=Math.round(v*100);$(o).textContent=Math.round(v*100);$(i).style.setProperty('--v',Math.round(v*100)+'%')});setVol()}
-snd.addEventListener('click',e=>{e.stopPropagation();audio();const open=vp.hidden;vp.hidden=!open;snd.setAttribute('aria-expanded',String(open))});
-document.addEventListener('pointerdown',e=>{if(!vp.hidden&&!e.target.closest('.vol')){vp.hidden=true;snd.setAttribute('aria-expanded','false')}});
+snd.addEventListener('click',e=>{e.stopPropagation();audio();S.muted=!S.muted;syncSnd();save()});
 $('vMusic').addEventListener('input',e=>{S.music=e.target.value/100;S.muted=false;syncSnd();save()});
 $('vFx').addEventListener('input',e=>{S.fx=e.target.value/100;S.muted=false;syncSnd();save()});
-$('vMute').addEventListener('click',()=>{S.muted=!S.muted;syncSnd();save()});
+// the sidebar folds into one button; open on desktop, folded on phones, then it remembers
+const side=$('side'),fold=$('fold');
+function syncSide(){const shut=S.side===undefined?innerWidth<760:!S.side;side.classList.toggle('shut',shut);fold.setAttribute('aria-expanded',String(!shut));fold.setAttribute('aria-label',shut?'Open the sidebar':'Fold the sidebar')}
+fold.addEventListener('click',e=>{e.stopPropagation();sfx('tick');S.side=side.classList.contains('shut');syncSide();save()});
 
 window.addEventListener('resize',resize);
-resize();newRoute();renderHome();syncSnd();
+resize();newRoute();renderHome();syncSnd();syncSide();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{});
 requestAnimationFrame(frame);
 })();
