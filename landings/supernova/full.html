@@ -1,0 +1,675 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Supernova's Grooming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Figtree:wght@400;500;600;700&family=Martian+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: a centered sky. The hero is a constellation that draws itself into a pup; everything below orbits one column with wide, soft panels. */
+:root{
+  --sky:#FFFFFF;          /* white ground below the night hero */
+  --cloud:#F1F2FF;        /* panels, a breath of periwinkle on white */
+  --haze:#DDE0FF;         /* soft rules, chips */
+  --ink:#1E1A4D;          /* deep indigo text */
+  --ink-soft:#57548A;
+  --nova:#F2475F;         /* the burst, the one loud color */
+  --nova-ink:#FFFFFF;
+  --sun:#F6B53A;          /* star glints */
+  --line:rgba(30,26,77,.28);
+  --band:#E1E3FF; --band-ink:#1E1A4D;
+  --display:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --credit:"Martian Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sky:#100E33; --cloud:#1B1848; --haze:#2C2968; --ink:#F3F2FF; --ink-soft:#B8B6E4;
+  --nova:#FF6E82; --nova-ink:#1B0610; --sun:#FFD072; --line:rgba(243,242,255,.32);
+  --band:#252262; --band-ink:#F3F2FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sky:#100E33; --cloud:#1B1848; --haze:#2C2968; --ink:#F3F2FF; --ink-soft:#B8B6E4;
+  --nova:#FF6E82; --nova-ink:#1B0610; --sun:#FFD072; --line:rgba(243,242,255,.32);
+  --band:#252262; --band-ink:#F3F2FF; color-scheme:dark}
+
+/* the landing is the night sky; everything after it is daylight white */
+.night{--sky:#0E0C2E; --cloud:#1B1848; --haze:#2C2968; --ink:#F3F2FF; --ink-soft:#B8B6E4;
+  --nova:#FF6E82; --nova-ink:#1B0610; --sun:#FFD072; --line:rgba(243,242,255,.32);
+  background:radial-gradient(120% 80% at 50% 28%,#1F1B5C 0%,#0E0C2E 62%);color:var(--ink);color-scheme:dark}
+.night + main{padding-top:clamp(28px,3.5vw,48px)}
+/* while the night hero is under it, the band is a lighter tint of the night, not a light strip */
+:root.at-night{--band:#252262;--band-ink:#F3F2FF}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--band)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--nova);outline-offset:3px;border-radius:6px}
+
+/* credit band, shared across the studio's concepts */
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--band-ink) 35%,transparent);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+
+/* header */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-block:22px}
+.top nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--ink-soft)}
+.top nav a:hover{color:var(--ink)}
+.top .right{justify-self:end}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-stretch:85%;font-size:24px;letter-spacing:-.02em;line-height:1}
+.logo svg{display:block}
+.logo span{font-weight:300;font-stretch:100%;letter-spacing:-.025em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:15px 24px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.btn-nova{background:var(--nova);color:var(--nova-ink);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--nova) 70%,transparent)}
+.btn-nova:hover{transform:translateY(-2px)}
+.btn-soft{background:var(--cloud);color:var(--ink);border-color:var(--haze)}
+.btn-soft:hover{border-color:var(--ink-soft)}
+.top .btn{padding:11px 18px;font-size:15px}
+
+/* hero */
+.hero{text-align:center;padding-block:8px 72px}
+.sky{position:relative;height:clamp(420px,44vw,540px);max-width:860px;margin:0 auto}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1{font-family:var(--display);font-weight:800;font-stretch:78%;font-size:clamp(52px,9vw,124px);line-height:.88;letter-spacing:-.035em;margin:6px 0 0;text-wrap:balance}
+h1 .lt{font-weight:300;font-stretch:100%;letter-spacing:-.03em}
+h1 .nv{color:var(--nova)}
+.lede{max-width:40ch;text-wrap:balance;margin:26px auto 0;font-size:clamp(17px,1.6vw,20px);color:var(--ink-soft)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-weight:600;font-size:15px;color:var(--ink-soft)}
+.rating .st{display:inline-flex;gap:3px}
+
+/* the 365 line */
+.orbit{background:var(--cloud);border-radius:28px;padding:clamp(36px,5vw,64px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.big{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:clamp(120px,17vw,230px);line-height:.8;letter-spacing:-.05em;color:var(--nova);font-variant-numeric:tabular-nums}
+.orbit h2{margin-bottom:14px}
+.orbit p{margin:0;color:var(--ink-soft);max-width:46ch}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:24px;max-width:470px}
+.week span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;border-radius:12px;background:var(--sky);font-size:13px;font-weight:700;line-height:1.1}
+.week span small{font-size:12px;font-weight:500;color:var(--ink-soft)}
+.week span.today{background:var(--nova);color:var(--nova-ink)}
+.week span.today small{color:var(--nova-ink)}
+
+section{padding-block:clamp(52px,6vw,88px)}
+h2{font-family:var(--display);font-weight:750;font-stretch:82%;font-size:clamp(34px,4.6vw,60px);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.center{text-align:center;max-width:680px;margin:0 auto 52px}
+.center p{color:var(--ink-soft);margin:16px auto 0;max-width:48ch}
+
+/* services as a two-column chart of stars */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.item{background:var(--cloud);border-radius:22px;padding:30px 30px 32px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start}
+.item svg{display:block;margin-top:4px}
+.item h3{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:25px;letter-spacing:-.015em;line-height:1.1;margin:0 0 6px}
+.item p{margin:0;color:var(--ink-soft);font-size:16px}
+.item .who{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink)}
+.item .who em{font-style:normal;color:var(--nova)}
+
+/* voices */
+.voices{overflow:hidden;padding-block:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:drift 70s linear infinite}
+.voices:hover .track{animation-play-state:paused}
+@keyframes drift{to{transform:translateX(-50%)}}
+.v{width:min(78vw,400px);background:var(--cloud);border-radius:22px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.v blockquote{margin:0;font-family:var(--display);font-weight:500;font-stretch:92%;font-size:24px;line-height:1.22;letter-spacing:-.012em}
+.v figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.v figcaption b{color:var(--ink)}
+
+
+/* three reviews open around the pup once the shooting star lands */
+.night{position:relative}
+.orbitals{position:absolute;inset:0;pointer-events:none;z-index:2;display:none}
+.night.wide .orbitals{display:block}
+.night > header,.night > .hero{position:relative;z-index:1}
+.night > header{z-index:2}
+.rv{position:absolute;width:0;height:0}
+.rv .rs{position:absolute;left:-12px;top:-12px;width:24px;height:24px;fill:var(--sun);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--sun) 70%,transparent));transform:scale(0);opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.35),opacity .6s ease}
+.rv .rc{position:absolute;top:-16px;width:var(--cw,250px);margin:0;padding:15px 18px 14px;border-radius:16px;background:rgba(27,24,72,.62);border:1px solid rgba(243,242,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity 1.1s ease .45s,transform 1.3s cubic-bezier(.16,.84,.2,1) .45s}
+.rv.l .rc{right:26px;text-align:right;transform:translateX(14px)}
+.rv.r .rc{left:26px;text-align:left;transform:translateX(-14px)}
+.rv.l .rc .five{margin-left:auto}
+.rv.on .rs{transform:scale(1);opacity:1;animation:twinkle2 4.4s ease-in-out 1.4s infinite}
+.rv.on .rc{opacity:1;transform:none}
+.rv.on.done .rc{opacity:0;transition:opacity .8s ease,transform .9s ease}
+@keyframes twinkle2{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}
+.five{display:block;width:84px;height:15px;fill:var(--sun);margin-bottom:8px}
+.rc blockquote,.sd blockquote{margin:0;font-family:var(--display);font-weight:500;font-stretch:92%;font-size:17px;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.rc figcaption,.sd figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+/* phones and narrow screens: one slot under the pup, starting on the rating and turning through the three */
+.said{display:grid;max-width:340px;margin:4px auto 0;justify-items:center;align-items:center}
+.said .sd{grid-area:1/1;margin:0;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.2,1);display:flex;flex-direction:column;align-items:center}
+.said .sd.on{opacity:1;transform:none}
+.said .sd p{margin:0;font-weight:600;font-size:15px;color:var(--ink-soft)}
+.said .five{margin-inline:auto}
+.night.wide .said{display:none}
+@media (prefers-reduced-motion:reduce){.rv .rs,.rv .rc,.said .sd{transition:none}.rv.on .rs{animation:none}}
+
+.top nav a[href="#voices"]{margin-right:-20px}
+.navrev{position:relative;display:inline-flex;align-items:center;padding:6px;margin:-6px;cursor:pointer;outline-offset:2px}
+.navrev .pop{position:absolute;top:calc(100% + 12px);left:-18px;width:290px;padding:15px 18px 14px;border-radius:16px;background:rgba(27,24,72,.86);border:1px solid rgba(243,242,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,.84,.2,1),visibility 0s linear .6s;z-index:5;text-align:left;cursor:default}
+.navrev.open .pop{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.16,.84,.2,1)}
+.navrev .pop figure{margin:0;transition:opacity .45s ease}
+.navrev .pop figure.out{opacity:0}
+.navstar{display:inline-block;vertical-align:-1px;transition:transform .5s cubic-bezier(.2,.9,.25,1.35);fill:var(--sun);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--sun) 60%,transparent))}
+.field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (min-width:761px){.lede{max-width:none;white-space:nowrap}}
+.navrev.open .navstar{transform:scale(1.35) rotate(45deg)}
+h1 .hs{position:relative;display:inline-block}
+h1 .hst{position:absolute;width:.3em;height:.3em;left:calc(50% - .15em);top:-.02em;fill:var(--sun);cursor:pointer;filter:drop-shadow(0 0 .08em color-mix(in srgb,var(--sun) 80%,transparent));animation:hst 4.8s ease-in-out infinite}
+@keyframes hst{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.72) rotate(22deg)}}
+@media (prefers-reduced-motion:reduce){h1 .hst{animation:none}}
+.brand{justify-self:center;display:flex;align-items:center;gap:10px;position:relative}
+.logostar{position:relative;display:block;cursor:pointer;padding:6px;margin:-6px;outline-offset:2px}
+.logostar svg{display:block;transition:transform .5s cubic-bezier(.2,.9,.25,1.35)}
+.logostar.open svg{transform:scale(1.25) rotate(45deg)}
+.cpop{position:absolute;top:calc(100% + 12px);left:50%;width:250px;padding:15px 18px 14px;border-radius:16px;background:rgba(27,24,72,.86);border:1px solid rgba(243,242,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,.84,.2,1),visibility 0s linear .6s;z-index:5;cursor:default;font-family:var(--body)}
+.logostar.open .cpop{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .5s ease,transform .6s cubic-bezier(.16,.84,.2,1)}
+.cp-phone{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-bottom:4px}
+.cp-phone:hover{color:var(--nova)}
+.cp-line{font-size:14px;font-weight:500;color:var(--ink-soft);line-height:1.4}
+/* every yellow star opens a review on hover */
+.tip{position:fixed;left:0;top:0;width:280px;padding:15px 18px 14px;border-radius:16px;background:rgba(27,24,72,.86);border:1px solid rgba(243,242,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:70;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .55s cubic-bezier(.16,.84,.2,1)}
+.tip.on{opacity:1;transform:none}
+.tip figure{margin:0;transition:opacity .45s ease}
+.tip figure.out{opacity:0}
+.rv.on .rs{pointer-events:auto;cursor:pointer}
+.spark{cursor:pointer}
+/* sound toggle */
+.snd{position:fixed;right:max(20px,env(safe-area-inset-right,0px));top:calc(var(--bandh,34px) + 14px);z-index:65;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(243,242,255,.16);background:rgba(27,24,72,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F3F2FF;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,.84,.2,1)}
+.snd.show{opacity:1;transform:none}
+@media (max-width:560px){.snd{right:max(14px,env(safe-area-inset-right,0px));top:calc(var(--bandh,34px) + 10px)}}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .spk{fill:currentColor;stroke:none}
+.snd .x{display:none}
+.snd[aria-pressed="true"] .wv{display:none}
+.snd[aria-pressed="true"] .x{display:inline}
+.snd:hover{border-color:color-mix(in srgb,var(--sun) 60%,transparent)}
+/* care notes */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.note{border-top:2px solid var(--ink);padding-top:22px}
+.note h3{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:24px;letter-spacing:-.015em;margin:0 0 8px;line-height:1.1}
+.note p{margin:0;color:var(--ink-soft);font-size:16px}
+
+/* visit */
+.visit{background:var(--ink);color:var(--sky);border-radius:32px;padding:clamp(40px,6vw,80px);text-align:center;position:relative;overflow:hidden}
+.visit h2{color:var(--sky)}
+.visit p{color:color-mix(in srgb,var(--sky) 76%,var(--ink));max-width:44ch;margin:18px auto 0}
+.phone{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(44px,7vw,92px);letter-spacing:-.03em;line-height:1;margin:32px 0 28px;user-select:all;font-variant-numeric:tabular-nums}
+.visit .btn-soft{background:transparent;color:var(--sky);border-color:color-mix(in srgb,var(--sky) 35%,var(--ink))}
+.copy-note{min-height:20px;margin-top:14px;font-size:14px;font-weight:700;color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.chip{border:1.5px solid color-mix(in srgb,var(--sky) 30%,var(--ink));border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
+.visit .spark{position:absolute;opacity:.9}
+
+footer{padding-block:44px 60px;text-align:center;font-size:14px;color:var(--ink-soft)}
+
+/* reveal: content rests visible; it only drifts up into place */
+.rise{transition:transform 1.5s cubic-bezier(.16,.84,.2,1),opacity 1.5s ease}
+.rise.pre{transform:translateY(40px) scale(.985);opacity:.3}
+@media (prefers-reduced-motion:reduce){.rise,.rise.pre{transition:none;transform:none;opacity:1}.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.track .dup{display:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .top{grid-template-columns:auto 1fr;}
+  .top nav.left{display:none}
+  .brand{justify-self:start}
+  .orbit{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .orbit p{margin-inline:auto}
+  .week{margin-inline:auto;width:100%}
+  .menu{grid-template-columns:1fr}
+  .notes{grid-template-columns:1fr;text-align:center}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top{padding-block:14px}
+  .top{grid-template-columns:1fr;justify-items:center}
+  .top .right{display:none}
+  .brand{justify-self:center}.logo{font-size:23px}
+  .sky{height:420px}
+  .ctas .btn{flex:1 1 100%}
+  .item{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 22px}
+  .week{gap:5px}
+  .week span{height:52px;font-size:12px}
+  .v blockquote{font-size:21px}
+  section{padding-block:48px}
+  .hero{padding-bottom:56px}
+}
+</style>
+
+<script>document.documentElement.classList.add("at-night")</script>
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<div class="night" id="top">
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<div class="orbitals" id="orbitals" aria-hidden="true"></div>
+<header class="wrap top">
+  <nav class="left" aria-label="Sections">
+    <a href="#care">Grooming</a>
+    <a href="#voices">Reviews</a><span class="navrev" id="navrev" tabindex="0" aria-label="Show reviews"><svg class="navstar" width="13" height="13" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg><span class="pop" id="pop" aria-live="polite"></span></span>
+  </nav>
+  <div class="brand">
+    <span class="logostar" id="logostar" tabindex="0" aria-label="Contact Sasha"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--nova)"/></svg><span class="cpop" id="cpop"><a class="cp-phone" href="tel:+15615240019">561-524-0019</a><span class="cp-line">Turtle Cove, West Palm Beach</span><span class="cp-line">Open 9 to 6, seven days</span></span></span>
+    <a class="logo" href="https://abramsdesign.studio/supernova/" aria-label="Supernova's Grooming and Pet Sitting 365, home">
+        Supernova's <span>Grooming</span>
+  </a>
+  </div>
+</header>
+
+  <div class="wrap hero">
+    <div class="sky"><canvas id="sky" role="img" aria-label="A constellation in the shape of a doodle’s face, wearing a bowtie"></canvas></div>
+    <div class="said" id="said" aria-hidden="true">
+      <figure class="sd on"><svg class="five" viewBox="0 0 92 16" aria-hidden="true"><path transform="translate(0 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(19 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(38 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(57 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(76 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg><blockquote>She has the sweetest disposition with the fur babies!</blockquote><figcaption>Sydney C.</figcaption></figure>
+      <figure class="sd"><svg class="five" viewBox="0 0 92 16" aria-hidden="true"><path transform="translate(0 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(19 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(38 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(57 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(76 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg><blockquote>My pups came home happy &amp; stress free.</blockquote><figcaption>Larkin C.</figcaption></figure>
+      <figure class="sd"><svg class="five" viewBox="0 0 92 16" aria-hidden="true"><path transform="translate(0 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(19 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(38 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(57 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/><path transform="translate(76 0) scale(.615)" d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg><blockquote>It&rsquo;s clear she cares about doing a great job.</blockquote><figcaption>Amanda W.</figcaption></figure>
+    </div>
+    <h1 class="rise"><span class="lt">Pet sitting by</span> <span class="nv">Sash<span class="hs">a<svg class="hst" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg></span></span></h1>
+    <p class="lede rise">Treated like her own &ndash; sending them home calm, cut and clean.</p>
+  </div>
+
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="orbit rise">
+      <div class="big" aria-hidden="true">365</div>
+      <div>
+        <h2>It's in the name. Open every day of the week.</h2>
+        <p>Grooming and sitting from 9 in the morning to 6 at night, Saturday and Sunday included, so a weekend trip or a Monday groom both fit.</p>
+        <div class="week" id="week" aria-label="Open 9 AM to 6 PM, seven days a week">
+          <span data-d="1">Mon<small>9–6</small></span><span data-d="2">Tue<small>9–6</small></span><span data-d="3">Wed<small>9–6</small></span><span data-d="4">Thu<small>9–6</small></span><span data-d="5">Fri<small>9–6</small></span><span data-d="6">Sat<small>9–6</small></span><span data-d="0">Sun<small>9–6</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="care">
+    <div class="wrap">
+      <div class="center rise">
+        <h2>Dogs, cats, and the cuts they come in for.</h2>
+        <p>Everything here comes straight from what owners asked for and wrote about afterward.</p>
+      </div>
+      <div class="menu">
+        <article class="item rise">
+          <svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--nova)"/></svg>
+          <div><h3>The full groom</h3><p>Bath, blow dry, haircut and styling, finished with a nail trim.</p><span class="who">Two pups at once? <em>Larkin C.</em> brought both boys.</span></div>
+        </article>
+        <article class="item rise">
+          <svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--sun)"/></svg>
+          <div><h3>Teddy bear cuts</h3><p>The soft, rounded doodle look, done on a Bernedoodle for one owner.</p><span class="who">Turned out adorable, says <em>Amanda W.</em></span></div>
+        </article>
+        <article class="item rise">
+          <svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--sun)"/></svg>
+          <div><h3>Cats, lion cut and all</h3><p>Big coats welcome. Lion cuts and baths for cats who carry a lot of hair.</p><span class="who">A Siberian named Lambo, for <em>Sydney C.</em></span></div>
+        </article>
+        <article class="item rise">
+          <svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--nova)"/></svg>
+          <div><h3>Pet sitting at home</h3><p>Dog sitting in your own home while you are away, the other half of the name.</p><span class="who">Booked any day, <em>weekends too.</em></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" style="padding-top:0">
+    <div class="wrap center rise">
+      <h2>Twenty-four reviews. Not one under five stars.</h2>
+    </div>
+    <div class="voices" aria-label="Reviews from Google">
+      <div class="track">
+        <figure class="v"><blockquote>She has the sweetest disposition with the fur babies!</blockquote><figcaption><b>Sydney C.</b><span>Cat grooming</span></figcaption></figure>
+        <figure class="v"><blockquote>My pups came home happy &amp; stress free.</blockquote><figcaption><b>Larkin C.</b><span>Two full grooms</span></figcaption></figure>
+        <figure class="v"><blockquote>She had excellent communication throughout the process, was incredibly kind.</blockquote><figcaption><b>Amanda W.</b><span>Teddy bear cut</span></figcaption></figure>
+        <figure class="v"><blockquote>I wanted a lion cut done on him and I can tell he feels so much better!</blockquote><figcaption><b>Sydney C.</b><span>Lion cut</span></figcaption></figure>
+        <figure class="v"><blockquote>She kept me informed throughout their grooms.</blockquote><figcaption><b>Larkin C.</b><span>Updates</span></figcaption></figure>
+        <figure class="v"><blockquote>It's clear she cares about doing a great job.</blockquote><figcaption><b>Amanda W.</b><span>Returning customer</span></figcaption></figure>
+        <figure class="v dup" aria-hidden="true"><blockquote>She has the sweetest disposition with the fur babies!</blockquote><figcaption><b>Sydney C.</b><span>Cat grooming</span></figcaption></figure>
+        <figure class="v dup" aria-hidden="true"><blockquote>My pups came home happy &amp; stress free.</blockquote><figcaption><b>Larkin C.</b><span>Two full grooms</span></figcaption></figure>
+        <figure class="v dup" aria-hidden="true"><blockquote>She had excellent communication throughout the process, was incredibly kind.</blockquote><figcaption><b>Amanda W.</b><span>Teddy bear cut</span></figcaption></figure>
+        <figure class="v dup" aria-hidden="true"><blockquote>I wanted a lion cut done on him and I can tell he feels so much better!</blockquote><figcaption><b>Sydney C.</b><span>Lion cut</span></figcaption></figure>
+        <figure class="v dup" aria-hidden="true"><blockquote>She kept me informed throughout their grooms.</blockquote><figcaption><b>Larkin C.</b><span>Updates</span></figcaption></figure>
+        <figure class="v dup" aria-hidden="true"><blockquote>It's clear she cares about doing a great job.</blockquote><figcaption><b>Amanda W.</b><span>Returning customer</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="notes">
+        <div class="note rise"><h3>You hear from her</h3><p>Updates while your pet is in her care, so you are never left wondering how it is going.</p></div>
+        <div class="note rise"><h3>Gentle hands</h3><p>Owners mention gentle grooming and pets who come home happy and stress free.</p></div>
+        <div class="note rise"><h3>Priced fairly</h3><p>Reviewers who rated the price on Google called it great or reasonable.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="visit rise">
+        <svg class="spark" width="34" height="34" viewBox="0 0 26 26" style="top:36px;left:8%" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--sun)"/></svg>
+        <svg class="spark" width="20" height="20" viewBox="0 0 26 26" style="bottom:48px;right:10%" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--nova)"/></svg>
+        <h2>Book a groom or a sit with Sasha.</h2>
+        <p>Call to pick a day. She works out of Turtle Cove in West Palm Beach.</p>
+        <div class="phone" id="phone">561-524-0019</div>
+        <div class="ctas" style="margin-top:0">
+          <a class="btn btn-nova" href="tel:+15615240019">Call Sasha</a>
+          <button class="btn btn-soft" type="button" id="copy">Copy number</button>
+        </div>
+        <div class="copy-note" id="copy-note" aria-live="polite"></div>
+        <div class="chips"><span class="chip">Open 9 to 6, seven days</span><span class="chip">Dogs and cats</span><span class="chip">Wheelchair accessible</span><span class="chip">LGBTQ+ friendly</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<button class="snd" id="snd" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+
+<footer class="wrap">Supernova's Grooming &amp; Pet Sitting 365 · West Palm Beach, Florida</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n){return getComputedStyle(cv).getPropertyValue(n).trim();}
+  var cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+  /* the first constellation: a front-facing pup with floppy ears, in a unit box */
+  var E=[[9,0],[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,2],[8,6],[16,10],[10,17],[18,11],[11,19],[17,12],[18,12],[12,13],[13,14],[13,15],[20,21],[21,22],[22,20],[20,23],[23,24],[24,20]];
+  /* the stars were placed on his photo (pixels), then the photo was taken away: only the stars draw him.
+     K turns those pixels into the unit box; his eye midpoint (317,104) lands on (.50,.46) */
+  var K=.00253;
+  function u(x,y){return [.5+(x-317)*K,.46+(y-104)*K];}
+  /* the first constellation, made into a happy face: 0-9 head and floppy ears, 10-11 the tops of his smiling eyes (16-19 their ends), 12 nose (the nova), a line down to 13 that splits to the smile's corners 14-15; 20 the bowtie's knot, 21-24 its wings */
+  var P=[[.27,.214],[.13,.5],[.31,.584],[.35,.752],[.50,.836],[.65,.752],[.69,.584],[.87,.5],[.73,.214],[.50,.164],[.41,.445],[.59,.445],[.50,.618],[.50,.697],[.392,.641],[.608,.641],[.362,.478],[.455,.478],[.545,.478],[.638,.478],
+         [.50,.893],[.388,.856],[.388,.93],[.612,.856],[.612,.93]];
+  var seed=41;function r(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  var dust=[];for(var i=0;i<90;i++)dust.push({x:r(),y:r(),s:.5+r()*1.4,p:r()*6.28,k:.6+r()*1.6});
+  var t0=null,W=0,H=0,dpr=1,visible=true,raf=0,S=1,ox=0,oy=0;
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);
+    /* the sky is only as tall as the pup, so no empty band sits above or below him */
+    var box=cv.parentNode;box.style.height='';var bw=box.clientWidth,bh=box.clientHeight,s0=Math.min(bw*.9,bh*.94/1.04);box.style.height=Math.round(s0*.83)+'px';
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    /* the box runs from the crown star (.16) to the bowtie's lower stars (.93), ears .13 to .87 */
+    S=s0;ox=(W-S)/2;oy=(H-.77*S)/2-.16*S;}
+  function pt(p){return [ox+p[0]*S,oy+p[1]*S];}
+  /* the path the shooting star flies: [from, to, draws a line]; 'E' is where it enters, top right */
+  var PATH=[['E',9,0],[9,0,1],[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,8,1],[8,6,1],[6,2,0],[2,0,1],[0,16,0],[16,10,1],[10,17,1],[17,12,1],[12,18,1],[18,11,1],[11,19,1],[19,12,0],[12,13,1],[13,14,1],[14,13,1],[13,15,1],[15,20,0],[20,21,1],[21,22,1],[22,20,1],[20,23,1],[23,24,1],[24,20,1],[20,12,0]];
+  var ENTRY=[1.12,-.12],T0=.35,TOT=4.2,LAND=T0+TOT,ready=false;
+  function U(i){return i==='E'?ENTRY:P[i];}
+  function at(i){return pt(U(i));}
+  var SEG=[],REV=P.map(function(){return 1e9;}),acc=0;
+  PATH.forEach(function(st){var a=U(st[0]),b=U(st[1]),len=Math.hypot(b[0]-a[0],b[1]-a[1])*(st[2]?1:.55)+.02;SEG.push({a:st[0],b:st[1],d:st[2],w:len});acc+=len;});
+  var tc=T0;SEG.forEach(function(sg){sg.t0=tc;tc+=sg.w/acc*TOT;sg.t1=tc;
+    if(sg.d&&sg.a!=='E')REV[sg.a]=Math.min(REV[sg.a],sg.t0);REV[sg.b]=Math.min(REV[sg.b],sg.t1);});
+  REV[12]=LAND;
+  function head(tt){if(tt<=T0)return at('E');for(var i=0;i<SEG.length;i++){var sg=SEG[i];if(tt<=sg.t1){var l=(tt-sg.t0)/(sg.t1-sg.t0),a=at(sg.a),b=at(sg.b);return [a[0]+(b[0]-a[0])*l,a[1]+(b[1]-a[1])*l];}}return at(12);}
+  var seen={};
+  function pop(x){var c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+  function ph(x,y){return pt(u(x,y));}
+  function clamp(v){return v<0?0:v>1?1:v;}
+  function star(x,y,rad,col,glow){
+    ctx.save();ctx.translate(x,y);
+    if(glow){var g=ctx.createRadialGradient(0,0,0,0,0,rad*6);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');var a=ctx.globalAlpha;ctx.globalAlpha=a*.35;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rad*6,0,6.283);ctx.fill();ctx.globalAlpha=a;}
+    ctx.fillStyle=col;ctx.beginPath();
+    for(var a2=0;a2<8;a2++){var rr=a2%2?rad*.34:rad,ang=a2*Math.PI/4-Math.PI/2;ctx[a2?'lineTo':'moveTo'](Math.cos(ang)*rr,Math.sin(ang)*rr);}
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+  function frame(ts){
+    if(!t0)t0=ts;var t=(ts-t0)/1000;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;
+    var ink=css('--ink'),sun=css('--sun'),nova=css('--nova'),line=css('--line'),novaInk=css('--nova-ink');
+    dust.forEach(function(d){var a=reduce?.55:.25+.45*(0.5+0.5*Math.sin(t*d.k+d.p));ctx.globalAlpha=a;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(d.x*W,d.y*H,d.s,0,6.283);ctx.fill();});
+    ctx.globalAlpha=1;
+    ctx.lineCap='round';
+    SEG.forEach(function(sg){
+      if(!sg.d)return;var l=reduce?1:clamp((t-sg.t0)/(sg.t1-sg.t0));if(l<=0)return;
+      var a=at(sg.a),b=at(sg.b),x2=a[0]+(b[0]-a[0])*l,y2=a[1]+(b[1]-a[1])*l;
+      ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.strokeStyle=line;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(x2,y2);ctx.stroke();
+    });
+    P.forEach(function(p,ix){
+      var rv=reduce?0:REV[ix];if(t<rv)return;
+      if(!reduce&&!seen[ix]){seen[ix]=1;if(window.svSound)ix===12?svSound.burst():svSound.ting(ix);}
+      var q=pt(p),tw=reduce?1:.82+.18*Math.sin(t*1.6+ix),k=reduce?1:pop(clamp((t-rv)/.5));tw*=k;
+      if(ix===12){var burst=reduce?1:clamp((t-LAND)/1.2),e=1-Math.pow(1-burst,3);star(q[0],q[1],(7+9*e)*(reduce?1:.82+.18*Math.sin(t*1.6+ix)),nova,true);}
+      else if(ix===20){star(q[0],q[1],5.4*tw,nova,true);}
+      else if(ix===10||ix===11){star(q[0],q[1],6.2*tw,'#fff',true);star(q[0],q[1],5*tw,ink,false);}
+      else if(ix>=13){star(q[0],q[1],3.2*tw,sun,false);}
+      else star(q[0],q[1],4.2*tw,sun,false);
+    });
+    /* the shooting star itself, with its tail */
+    if(!reduce&&t>=T0&&t<LAND){
+      var N=18,dt=.018,h=head(t);
+      for(var k2=1;k2<=N;k2++){var p1=head(t-(k2-1)*dt),p0=head(t-k2*dt),f=1-k2/N;
+        ctx.globalAlpha=.85*f;ctx.strokeStyle=k2<5?'#fff':nova;ctx.lineWidth=.6+4.2*f;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();}
+      ctx.globalAlpha=1;star(h[0],h[1],8,nova,true);star(h[0],h[1],3.4,'#fff',false);
+    }
+    if(!ready&&(reduce||t>=LAND+.9)){ready=true;window.dispatchEvent(new Event('pupready'));}
+    if(!reduce&&visible)raf=requestAnimationFrame(frame);
+  }
+  function start(){size();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start();
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(start,120);});
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(reduce)start();});}catch(e){}
+  new MutationObserver(function(){if(reduce)start();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if('IntersectionObserver' in window&&!reduce){
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!visible){visible=true;raf=requestAnimationFrame(frame);}visible=v;}).observe(cv);
+  }
+
+  /* his yellow stars open a review on hover */
+  var GOLD=P.map(function(p,ix){return ix!==10&&ix!==11&&ix!==12&&ix!==20;});
+  cv.addEventListener('mousemove',function(e){
+    if(!window.svTip)return;var b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,best=-1,bd=16*16,now=t0?(performance.now()-t0)/1000:0;
+    P.forEach(function(p,ix){if(!GOLD[ix]||(!reduce&&now<REV[ix]))return;var q=pt(p),d=(q[0]-mx)*(q[0]-mx)+(q[1]-my)*(q[1]-my);if(d<bd){bd=d;best=ix;}});
+    if(best<0){cv.style.cursor='';window.svTip.out();return;}
+    var q=pt(P[best]);cv.style.cursor='pointer';window.svTip.show('p'+best,best%6,b.left+q[0],b.top+q[1]);
+  });
+  cv.addEventListener('mouseleave',function(){cv.style.cursor='';if(window.svTip)window.svTip.out();});
+
+  /* band takes the night's tint while the hero is under it */
+  var night=document.querySelector('.night');
+  if(night){
+    var band=document.querySelector('.credit'),root=document.documentElement,sky=function(){root.classList.toggle('at-night',night.getBoundingClientRect().bottom>(band?band.getBoundingClientRect().bottom:40));};sky();addEventListener('scroll',sky,{passive:true});addEventListener('resize',sky);
+  }
+
+  /* gentle drift into place below the first screen */
+  if(!reduce&&'IntersectionObserver' in window){
+    var fold=window.innerHeight;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.remove('pre');},+el.dataset.delay||0);io.unobserve(el);}});},{rootMargin:'0px 0px -6% 0px'});
+    [].slice.call(document.querySelectorAll('.rise')).forEach(function(el){
+      if(el.getBoundingClientRect().top>fold){
+        var sib=[].slice.call(el.parentNode.children).filter(function(n){return n.classList&&n.classList.contains('rise');});
+        el.dataset.delay=Math.min(3,sib.indexOf(el))*160;el.classList.add('pre');io.observe(el);
+      }
+    });
+  }
+
+  var d=new Date().getDay(),day=document.querySelector('#week span[data-d="'+d+'"]');if(day)day.classList.add('today');
+
+  var btn=document.getElementById('copy'),note=document.getElementById('copy-note');
+  btn.addEventListener('click',function(){
+    function sel(){var rg=document.createRange();rg.selectNodeContents(document.getElementById('phone'));var s=getSelection();s.removeAllRanges();s.addRange(rg);note.textContent='Selected. Copy it from here.';}
+    try{navigator.clipboard.writeText('561-524-0019').then(function(){note.textContent='Number copied';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+
+
+<script>
+/* the reviews the shooting star brings: around him on wide screens, under him on narrow ones */
+(function(){
+  var night=document.querySelector('.night'),sky=document.querySelector('.hero .sky'),orb=document.getElementById('orbitals'),said=document.getElementById('said');
+  if(!night||!sky||!orb||!said)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var figs=[].slice.call(said.querySelectorAll('figure.sd')),SIDE=['l','r','l'],FY=[.2,.44,.68],rvs=[],started=false,timer=0;
+  figs.forEach(function(f,i){
+    var rv=document.createElement('div');rv.className='rv '+SIDE[i];
+    rv.innerHTML='<svg class="rs" viewBox="0 0 26 26"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg>';
+    var c=f.cloneNode(true);c.className='rc';rv.appendChild(c);orb.appendChild(rv);rvs.push(rv);
+  });
+  function place(){
+    var nr=night.getBoundingClientRect(),sr=sky.getBoundingClientRect(),S=sr.height/.83,cx=sr.left+sr.width/2-nr.left;
+    var free=cx-.4*S;
+    var wide=free>=300;night.classList.toggle('wide',wide);
+    if(!wide)return;
+    var cw=Math.min(260,free-70);
+    rvs.forEach(function(rv,i){var x=SIDE[i]==='l'?cx-.4*S+6:cx+.4*S-6,y=sr.top-nr.top+FY[i]*sr.height;
+      /* the right one is the star at the tip of his right ear (constellation point .87,.5) */
+      if(i===1){x=cx+.37*S;y=sr.top-nr.top+.37*S;}
+      rv.style.left=x+'px';rv.style.top=y+'px';rv.style.setProperty('--cw',cw+'px');});
+  }
+  place();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(place,200);});
+  function go(){
+    if(started)return;started=true;place();
+    if(reduce){rvs.forEach(function(rv){rv.classList.add('on');});return;}
+    /* one review at a time, three seconds each, played once; each star stays lit after its review fades */
+    var HOLD=3000,GAP=900,i=0,all=[].slice.call(said.querySelectorAll('.sd')),n=0;
+    function wide(){var rv=rvs[i];rv.classList.add('on');if(window.svSound)svSound.chime(i+1);timer=setTimeout(function(){rv.classList.add('done');i++;if(i<rvs.length)timer=setTimeout(wide,GAP);},HOLD);}
+    function narrow(){if(n>=all.length-1)return;all[n].classList.remove('on');n++;all[n].classList.add('on');timer2=setTimeout(narrow,HOLD);}
+    var timer2=0;timer=setTimeout(wide,200);timer2=setTimeout(narrow,HOLD);
+  }
+  addEventListener('pupready',go);
+})();
+</script>
+
+<script>
+/* a field of faint stars across the whole hero, twinkling slowly */
+(function(){
+  var cv=document.getElementById('field'),night=document.querySelector('.night');if(!cv||!night)return;
+  var ctx=cv.getContext('2d'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,W=0,H=0,dpr=1,pts=[],raf=0,on=true,seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=night.clientWidth;H=night.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    seed=7;pts=[];var n=Math.round(W*H/5200);for(var i=0;i<n;i++){var big=rnd()<.06;pts.push({x:rnd()*W,y:rnd()*H,s:big?1.3+rnd()*.9:.4+rnd()*.9,p:rnd()*6.28,k:.35+rnd()*1.1,big:big});}}
+  function draw(ts){var t=(ts||0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#F3F2FF';
+    for(var i=0;i<pts.length;i++){var d=pts[i];ctx.globalAlpha=reduce?.5:.18+.5*(.5+.5*Math.sin(t*d.k+d.p));ctx.beginPath();ctx.arc(d.x,d.y,d.s,0,6.283);ctx.fill();
+      if(d.big){ctx.globalAlpha*=.25;ctx.beginPath();ctx.arc(d.x,d.y,d.s*3.2,0,6.283);ctx.fill();}}
+    if(!reduce&&on)raf=requestAnimationFrame(draw);}
+  function start(){size();cancelAnimationFrame(raf);reduce?draw(0):raf=requestAnimationFrame(draw);}
+  start();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(start,150);});
+  if('IntersectionObserver' in window&&!reduce)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;raf=requestAnimationFrame(draw);}on=v;}).observe(night);
+})();
+</script>
+
+<script>
+/* hovering the star by Reviews opens a review, a new one every 3 seconds */
+(function(){
+  var nr=document.getElementById('navrev'),pop=document.getElementById('pop');if(!nr||!pop)return;
+  var five=document.querySelector('#said .five'),src=[].slice.call(document.querySelectorAll('#voices figure.v:not(.dup)'));if(!src.length)return;
+  var revs=src.map(function(f){return {q:f.querySelector('blockquote').textContent,n:f.querySelector('figcaption b').textContent};});
+  var i=0,timer=0,fig;
+  function fill(){var v=revs[i];fig.innerHTML=(five?five.outerHTML:'')+'<blockquote></blockquote><figcaption></figcaption>';fig.querySelector('blockquote').textContent=v.q;fig.querySelector('figcaption').textContent=v.n;}
+  fig=document.createElement('figure');fig.className='rc';pop.appendChild(fig);fill();
+  function next(){fig.classList.add('out');timer=setTimeout(function(){i=(i+1)%revs.length;fill();fig.classList.remove('out');if(window.svSound)svSound.chime(i,true);timer=setTimeout(next,3000);},450);}
+  function open(){if(nr.classList.contains('open'))return;nr.classList.add('open');if(window.svSound)svSound.chime(0);clearTimeout(timer);timer=setTimeout(next,3000);}
+  function close(){nr.classList.remove('open');clearTimeout(timer);}
+  nr.addEventListener('mouseenter',open);nr.addEventListener('mouseleave',close);
+  nr.addEventListener('focus',open);nr.addEventListener('blur',close);
+  nr.addEventListener('click',function(){nr.classList.contains('open')?close():open();});
+})();
+</script>
+
+<script>
+/* the pink star by her name opens her contact details */
+(function(){
+  var ls=document.getElementById('logostar');if(!ls)return;var tm=0;
+  function open(){clearTimeout(tm);if(!ls.classList.contains('open')&&window.svSound)svSound.chime(5,false,true);ls.classList.add('open');}
+  function close(){tm=setTimeout(function(){ls.classList.remove('open');},180);}
+  ls.addEventListener('mouseenter',open);ls.addEventListener('mouseleave',close);
+  ls.addEventListener('focusin',open);ls.addEventListener('focusout',close);
+  ls.addEventListener('click',function(e){if(e.target.closest('.cp-phone'))return;ls.classList.contains('open')?ls.classList.remove('open'):open();});
+})();
+/* every yellow star opens a review while you hover it, a new one every 3 seconds */
+(function(){
+  var src=[].slice.call(document.querySelectorAll('#voices figure.v:not(.dup)'));if(!src.length)return;
+  var five=document.querySelector('#said .five');
+  var revs=src.map(function(f){return {q:f.querySelector('blockquote').textContent,n:f.querySelector('figcaption b').textContent};});
+  var tip=document.createElement('div');tip.className='tip';tip.setAttribute('aria-hidden','true');var fig=document.createElement('figure');fig.className='rc';tip.appendChild(fig);document.body.appendChild(tip);
+  var cur=null,i=0,timer=0,hide=0;
+  function fill(){var v=revs[i%revs.length];fig.innerHTML=(five?five.outerHTML:'')+'<blockquote></blockquote><figcaption></figcaption>';fig.querySelector('blockquote').textContent=v.q;fig.querySelector('figcaption').textContent=v.n;}
+  function place(x,y){var w=tip.offsetWidth,h=tip.offsetHeight,vw=innerWidth,vh=innerHeight,left=x+18,top=y-h/2;
+    if(left+w>vw-12)left=x-18-w;left=Math.max(12,left);top=Math.max(12,Math.min(vh-h-12,top));tip.style.left=left+'px';tip.style.top=top+'px';}
+  function next(){fig.classList.add('out');timer=setTimeout(function(){i++;fill();fig.classList.remove('out');if(window.svSound)svSound.chime(i,true);timer=setTimeout(next,3000);},450);}
+  function show(key,start,x,y){clearTimeout(hide);if(cur!==key){cur=key;i=start;if(window.svSound)svSound.chime(start);clearTimeout(timer);fill();fig.classList.remove('out');timer=setTimeout(next,3000);}place(x,y);tip.classList.add('on');}
+  function out(){hide=setTimeout(function(){cur=null;clearTimeout(timer);tip.classList.remove('on');},150);}
+  window.svTip={show:show,out:out};
+  /* stars that are elements: the review stars around him, the star on Sasha, the stars by the booking card */
+  function bind(el,k){el.addEventListener('mouseenter',function(){var b=el.getBoundingClientRect();show(el,k,b.left+b.width/2,b.top+b.height/2);});el.addEventListener('mouseleave',out);}
+  [].slice.call(document.querySelectorAll('.rv .rs')).forEach(function(el,k){bind(el,k);});
+  var hst=document.querySelector('h1 .hst');if(hst)bind(hst,3);
+  [].slice.call(document.querySelectorAll('.spark')).forEach(function(el,k){if((el.querySelector('path').getAttribute('style')||'').indexOf('--sun')>-1)bind(el,4+k);});
+  addEventListener('scroll',function(){if(cur){cur=null;clearTimeout(timer);tip.classList.remove('on');}},{passive:true});
+})();
+</script>
+
+<script>
+/* sound: soft chimes for the stars and a breath of air as things move; it starts on the first tap, with a mute toggle */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var btn=document.getElementById('snd'),ctx=null,master,wet,muted=false,mus=null,msend=null,lastSwish=0,heroIn=true,skip=false;
+  try{muted=localStorage.getItem('sv-mute')==='1';}catch(e){}
+  /* D major pentatonic, high and bell-like */
+  /* overall level, 30% under the first pass */
+  var VOL=.7;
+  var N=[587.33,659.25,739.99,880,987.77,1174.66,1318.51];
+  function setup(){
+    ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:VOL;master.connect(ctx.destination);
+    /* a little night air: a soft echo that rolls off the highs */
+    var d=ctx.createDelay(1),fb=ctx.createGain(),lp=ctx.createBiquadFilter();d.delayTime.value=.32;fb.gain.value=.32;lp.type='lowpass';lp.frequency.value=2600;
+    wet=ctx.createGain();wet.gain.value=.35;wet.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(master);
+    startMusic();
+  }
+  function live(){return ctx&&ctx.state==='running'&&!muted;}
+  function out(g){g.connect(master);g.connect(wet);}
+  function tone(f,t,dur,vol,type){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);out(g);o.start(t);o.stop(t+dur+.05);}
+  function noise(dur){var b=ctx.createBuffer(1,Math.round(ctx.sampleRate*dur),ctx.sampleRate),c=b.getChannelData(0);for(var i=0;i<c.length;i++)c[i]=Math.random()*2-1;var n=ctx.createBufferSource();n.buffer=b;return n;}
+  var api={
+    chime:function(k,soft,pink){if(!live())return;var t=ctx.currentTime,f=N[((k||0)%N.length+N.length)%N.length]*(pink?.5:1),v=soft?.025:.045;
+      tone(f,t,1.8,v);tone(f*2.005,t,1.1,v*.32);tone(f*3.01,t,.6,v*.12);},
+    ting:function(k){if(!live())return;var t=ctx.currentTime;tone(N[(k*3)%N.length]*2,t,.5,.012,'triangle');},
+    burst:function(){if(!live())return;var t=ctx.currentTime;
+      var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(147,t+1.6);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(g);out(g);o.start(t);o.stop(t+2.3);
+      [587.33,880,1174.66].forEach(function(f,i){tone(f,t+.06+i*.07,1.9,.022);});},
+    swish:function(){if(!live())return;var now=performance.now();if(now-lastSwish<900)return;lastSwish=now;var t=ctx.currentTime,n=noise(1.1),bp=ctx.createBiquadFilter(),g=ctx.createGain();
+      bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(380,t);bp.frequency.exponentialRampToValueAtTime(1500,t+.9);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);n.connect(bp);bp.connect(g);g.connect(master);n.start(t);}
+  };
+  window.svSound=api;
+  /* background music: a slow, quiet loop of four soft chords in D, with a few bell notes drifting over them */
+  var BAR=8,CH=[[146.83,220,277.18,329.63,369.99],[123.47,146.83,185,220,329.63],[98,146.83,185,220,246.94],[110,164.81,220,246.94,277.18]],
+      BASS=[73.42,61.74,49,55],MEL=[[587.33,659.25,739.99,880,1108.73],[493.88,587.33,739.99,880,987.77],[587.33,739.99,880,987.77,1174.66],[659.25,739.99,880,987.77,1108.73]],
+      nextBar=0,bar=0,lastMel=-1;
+  function startMusic(){var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;mus=ctx.createGain();mus.gain.value=0;lp.connect(mus);mus.connect(master);mus.lp=lp;
+    msend=ctx.createGain();msend.gain.value=0;msend.connect(wet);nextBar=ctx.currentTime+.2;musLevel(true);setInterval(sched,250);}
+  function voice(f,t,dur,vol,type){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;o.detune.value=(Math.random()-.5)*10;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+3);g.gain.setValueAtTime(vol,t+dur-3.5);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(mus.lp);o.start(t);o.stop(t+dur+.1);}
+  function bell(f,t){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.003;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.011,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);
+    var g2=ctx.createGain();g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(mus);g.connect(msend);o.start(t);o2.start(t);o.stop(t+3.3);o2.stop(t+3.3);}
+  function sched(){if(!ctx||ctx.state!=='running')return;
+    while(nextBar<ctx.currentTime+1.5){var c=bar%4,t=nextBar;
+      CH[c].forEach(function(f,i){voice(f,t,BAR+3,.0055,i%2?'triangle':'sine');});
+      voice(BASS[c],t,BAR+2,.012,'sine');
+      var n=2+Math.floor(Math.random()*3);for(var k=0;k<n;k++){var m;do{m=Math.floor(Math.random()*5);}while(m===lastMel);lastMel=m;bell(MEL[c][m],t+.8+k*(BAR-2)/n+Math.random()*.9);}
+      nextBar+=BAR;bar++;}}
+  /* full under the night sky, softer once you scroll into the day */
+  function musLevel(now){if(!mus)return;var t=ctx.currentTime,v=heroIn?1:.55;[mus.gain,msend.gain].forEach(function(p,i){p.cancelScheduledValues(t);p.setTargetAtTime(v*(i?.6:1),t,now?2.5:1.5);});}
+  document.addEventListener('visibilitychange',function(){if(!ctx)return;document.hidden?ctx.suspend():ctx.resume();});
+  function unlock(e){if(e&&e.target&&e.target.closest&&e.target.closest('#snd'))skip=true;if(!ctx)setup();if(ctx.state!=='running')ctx.resume();
+    removeEventListener('pointerdown',unlock,true);removeEventListener('keydown',unlock,true);}
+  addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
+  function paint(){btn.setAttribute('aria-pressed',muted?'true':'false');btn.setAttribute('aria-label',muted?'Turn sound on':'Mute sound');}
+  paint();
+  /* the sound icon sits in the top right corner under the credit band */
+  var band=document.querySelector('.credit');function bandH(){if(band)document.documentElement.style.setProperty('--bandh',band.offsetHeight+'px');}bandH();addEventListener('resize',bandH);
+  setTimeout(function(){btn.classList.add('show');},900);
+  btn.addEventListener('click',function(){if(skip){skip=false;return;}muted=!muted;paint();try{localStorage.setItem('sv-mute',muted?'1':'0');}catch(e){}
+    if(ctx){var t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(muted?0:VOL,t,.15);}});
+  /* movement: each part of the page breathes in as it arrives */
+  if('IntersectionObserver' in window){
+    var night=document.querySelector('.night');
+    if(night)new IntersectionObserver(function(es){heroIn=es[0].isIntersecting;musLevel();}).observe(night);
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){api.swish();io.unobserve(e.target);}});},{threshold:.35});
+    [].slice.call(document.querySelectorAll('main section, .visit')).forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+
+</body></html>

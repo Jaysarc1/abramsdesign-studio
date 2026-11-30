@@ -164,6 +164,16 @@
    "source": "/aadfullsite",
    "destination": "/aadfullsite/",
    "permanent": false
+  },
+  {
+   "source": "/supernova",
+   "destination": "/supernova/",
+   "permanent": false
+  },
+  {
+   "source": "/supernovafullsite",
+   "destination": "/supernovafullsite/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -366,6 +376,22 @@
   {
    "source": "/aadfullsite/:f*",
    "destination": "/landings/aad/:f*"
+  },
+  {
+   "source": "/supernova/",
+   "destination": "/landings/supernova/"
+  },
+  {
+   "source": "/supernova/:f*",
+   "destination": "/landings/supernova/:f*"
+  },
+  {
+   "source": "/supernovafullsite/",
+   "destination": "/landings/supernova/full.html"
+  },
+  {
+   "source": "/supernovafullsite/:f*",
+   "destination": "/landings/supernova/:f*"
   },
   {
    "source": "/((?!(?:b|img|play|mini|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
@@ -887,6 +913,42 @@
   },
   {
    "source": "/aadfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernova/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernova",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernovafullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernovafullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",
