@@ -179,6 +179,11 @@
    "source": "/supernovafullsite",
    "destination": "/supernovafullsite/",
    "permanent": false
+  },
+  {
+   "source": "/haroldsoffer",
+   "destination": "/haroldsoffer/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -405,6 +410,14 @@
   {
    "source": "/supernovafullsite/:f*",
    "destination": "/landings/supernova/:f*"
+  },
+  {
+   "source": "/haroldsoffer/",
+   "destination": "/landings/haroldsoffer/"
+  },
+  {
+   "source": "/haroldsoffer/:f*",
+   "destination": "/landings/haroldsoffer/:f*"
   },
   {
    "source": "/((?!(?:b|img|play|mini|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
@@ -984,6 +997,32 @@
     {
      "key": "X-Robots-Tag",
      "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/haroldsoffer/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    }
+   ]
+  },
+  {
+   "source": "/haroldsoffer",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
     }
    ]
   }
