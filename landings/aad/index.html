@@ -465,7 +465,7 @@ h1 em{font-style:italic}
 .upkeep+.upkeep{margin-top:clamp(40px,4.4vw,60px);transition-delay:.7s}
 
 /* Walkie-Walkie: four short lines, ruled to the height of the app beside them */
-.upkeep ul.st4{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);align-self:stretch}
+.upkeep ul.st4{grid-template-columns:1fr;grid-template-rows:repeat(6,1fr);align-self:stretch}
 .upkeep ul.st4 li{display:flex;align-items:center}
 @media (max-width:1020px){.upkeep ul.st4{grid-template-rows:none;align-self:auto}.upkeep ul.st4 li{justify-content:center}}
 
@@ -489,7 +489,7 @@ h1 em{font-style:italic}
 .app .ap{position:absolute;inset:30px 0 0;animation:ai 15s infinite}
 .app .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 11px 9px 12px}
 .app .br{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.app .bl{width:15px;height:15px;color:var(--ink);fill:var(--acc)}
+.app .bl{width:15px;height:15px;flex:none;color:var(--ink);fill:var(--acc)}.hd .br{font-size:12px;letter-spacing:-.01em}
 .app .pc{position:relative;margin:0 10px;height:var(--pch);border-radius:14px;overflow:hidden;background:var(--pcb);box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
 .app .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pf 15s infinite 3s}
 .app .pc img:nth-child(2){animation-delay:5.4s}.app .pc img:nth-child(3){animation-delay:7.8s}.app .pc img:nth-child(4){animation-delay:10.2s}.app .pc img:nth-child(5){animation-delay:12.6s}
