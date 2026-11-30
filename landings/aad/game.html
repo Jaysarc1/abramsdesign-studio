@@ -147,6 +147,17 @@ body.walking .stats{display:flex}
 /* overlays on the map */
 .call{position:fixed;left:50%;top:38%;z-index:7;transform:translate(-50%,-50%) scale(.9);font-family:var(--f-hand);font-weight:600;font-size:clamp(40px,6vw,64px);color:var(--pink);text-shadow:0 2px 0 #fff,0 0 24px rgb(255 255 255/.9);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .call.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.scene{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:56px 16px 24px;background:rgb(7 41 66/.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);cursor:pointer}
+.scene.on{opacity:1;pointer-events:auto}
+.scene figure{margin:0;width:min(880px,100%);border-radius:12px;overflow:hidden;background:#fbfaf6;box-shadow:0 40px 80px -36px rgb(7 41 66/.7);transform:translateY(18px) scale(.97);transition:transform .7s var(--ease)}
+.scene.on figure{transform:none}
+.scene img{display:block;width:100%;aspect-ratio:1376/768;object-fit:cover}
+.scene figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 22px 20px;color:var(--navy)}
+.scene figcaption div{min-width:0}
+.scene figcaption b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.1}
+.scene figcaption p{margin:6px 0 0;font-size:15px;line-height:1.45;color:rgb(7 41 66/.72)}
+.scene figcaption small{flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgb(7 41 66/.5)}
+@media (max-width:640px){.scene figcaption{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 18px 18px}}
 .vet{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);z-index:9;width:min(340px,calc(100vw - 32px));transform:translate(-50%,24px);padding:18px 20px 19px;border-radius:12px;background:rgb(251 250 246/.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 44px -22px rgb(7 41 66/.55),0 0 0 1px rgb(7 41 66/.06);color:var(--navy);opacity:0;pointer-events:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
 .vet.on{opacity:1;transform:translate(-50%,0)}
 .vet .vh{display:flex;align-items:center;gap:10px}
@@ -332,6 +343,7 @@ body.insheet .back{display:inline-flex}
 
 <div class="call" id="call"></div>
 <div class="toast" id="toast"></div>
+<div class="scene" id="scene" role="dialog" aria-live="polite"><figure><img id="sceneImg" alt=""><figcaption><div><b id="sceneName"></b><p id="sceneLine"></p></div><small>Tap to skip</small></figcaption></figure></div>
 <div class="vet" id="vet" role="status" aria-live="polite"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -574,7 +586,7 @@ function at(s){const r=route,f=clamp(s/r.ST,0,r.P.length-1.001),i=Math.floor(f),
   return{x,y,tx:dx/l,ty:dy/l,nx:-dy/l,ny:dx/l}}
 
 /* ---------- game state ---------- */
-const G={mode:'home',quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,t:0,cam:{x:0,y:0},sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,lungeSide:1,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],bursts:[],active:null,started:0,endT:0};
+const G={mode:'home',seen:{},quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,t:0,cam:{x:0,y:0},sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,lungeSide:1,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],bursts:[],active:null,started:0,endT:0};
 function dogSpeed(){const d=dogOf(S.dog);return 128*(.86+d.pace*.055)}
 
 /* ---------- UI ---------- */
@@ -618,7 +630,7 @@ let routeSeed=Math.floor(Math.random()*1e6)+7;
 function newRoute(){routeSeed=(routeSeed*48271)%2147483647||11;buildRoute(routeSeed);G.s=0;const p=at(0);G.cam.x=p.x;G.cam.y=p.y}
 function startWalk(){
   audio();sfx('tick');newRoute();
-  Object.assign(G,{mode:'walk',quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],active:null,started:performance.now()});
+  Object.assign(G,{mode:'walk',seen:{},quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],active:null,started:performance.now()});
   document.body.classList.add('walking');show('home',false);show('end',false);$('hQuest').className='quest';$('vet').classList.remove('on');
   $('hSniff').textContent='0';renderPaws($('hPaws'),3,3);
   setTimeout(()=>call("Let's go!",1100),250);
@@ -663,6 +675,13 @@ const QUESTS=[
   {types:['puddle'],need:1,strict:1,q:'Hop the next puddle',tip:'Standing water can carry germs. Keep those paws clean and dry.'}
 ];
 const crossSVG='<svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>';
+const SCENES={groomer:['Gruumer','Bath time. A clean coat keeps skin happy between walks.'],vet:['Clematis Vet','A quick checkup on the scale, plus a tip for the rest of the walk.'],cafe:['Sit & Sip','A pup cup on the patio. Whipped cream, big tail wags.'],petshop:['Good Boy Goods','A new squeaky toy, straight from the counter.']};
+Object.keys(SCENES).forEach(k=>{const im=new Image();im.src='scenes/'+k+'.webp';SCENES[k].push(im)});
+function scene(kind,then){const c=SCENES[kind];if(!c||G.seen[kind]){then&&then();return}
+  G.seen[kind]=1;const el=$('scene');$('sceneImg').src=c[2].src;$('sceneImg').alt=c[0];$('sceneName').textContent=c[0];$('sceneLine').textContent=c[1];
+  G.hold=99;el.classList.add('on');let done=false;
+  const close=()=>{if(done)return;done=true;clearTimeout(scene.t);el.classList.remove('on');el.removeEventListener('pointerdown',close);scene.close=null;G.hold=.5;then&&then()};
+  scene.close=close;el.addEventListener('pointerdown',close);scene.t=setTimeout(close,4200)}
 function checkup(e){
   const left=route.ev.filter(x=>x.s>e.s&&x.state===0);
   const ok=QUESTS.filter(q=>left.filter(x=>q.types.includes(x.type)).length>=q.need);
@@ -703,7 +722,7 @@ function resolve(e,how){
     if(e.type==='puddle'){G.hop=.001;sfx('hop');call(how==='perfect'?'Clean hop':'Close one',800)}
     if(e.type==='sit'){G.sit=.001;sfx('stay');call(how==='perfect'?'Perfect sit':'Good sit',800)}
     if(e.type==='potty'){G.potty++;sfx('sniff');call(how==='perfect'?'Good potty':'Good job',800)}
-    if(e.type==='stop'){G.treats++;sfx('treat');G.bursts.push({kind:'sparkle',t:0});if(e.sub==='groomer'){if(G.dirty){G.dirty=0;G.mud=0;G.wet=0;G.earned+=20;G.pops.push({x:p.x,y:p.y-30,txt:'+20',t:0,small:true});G.bursts.push({kind:'bubbles',t:0});call('Checked in at Gruumer',900);setTimeout(()=>{if(G.mode==='walk'){sfx('treat');call('Ready. Fresh and fluffy',1100)}},1000)}else call('Quick brush at Gruumer',900)}else call({petshop:'Free sample',cafe:'Pup cup',vet:'Checkup time'}[e.sub],900);if(e.sub==='vet'&&!G.quest)checkup(e)}
+    if(e.type==='stop'){G.treats++;sfx('treat');G.bursts.push({kind:'sparkle',t:0});if(e.sub==='groomer'){if(G.dirty){G.dirty=0;G.mud=0;G.wet=0;G.earned+=20;G.pops.push({x:p.x,y:p.y-30,txt:'+20',t:0,small:true});G.bursts.push({kind:'bubbles',t:0});call('Checked in at Gruumer',900);setTimeout(()=>{if(G.mode==='walk'){sfx('treat');call('Ready. Fresh and fluffy',1100)}},1000)}else call('Quick brush at Gruumer',900)}else call({petshop:'Free sample',cafe:'Pup cup',vet:'Checkup time'}[e.sub],900);scene(e.sub,()=>{if(e.sub==='vet'&&!G.quest&&G.mode==='walk')checkup(e)})}
     if(e.type==='sprinkler'){G.hold=1.1;sfx('stay');call(how==='perfect'?'Good wait':'Waited it out',900)}
   }else{
     G.miss++;
@@ -993,7 +1012,7 @@ let firstTap=true;
 function anyTap(){if(firstTap){firstTap=false;audio()}}
 document.addEventListener('pointerdown',anyTap,{capture:true});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
-document.addEventListener('keydown',e=>{if((e.code==='Space'||e.key===' ')&&G.mode==='walk'){e.preventDefault();anyTap();tap()}if(e.key==='Escape'&&document.body.classList.contains('insheet'))openPack(false)});
+document.addEventListener('keydown',e=>{if(scene.close&&(e.code==='Space'||e.key===' '||e.key==='Escape')){e.preventDefault();scene.close();return}if((e.code==='Space'||e.key===' ')&&G.mode==='walk'){e.preventDefault();anyTap();tap()}if(e.key==='Escape'&&document.body.classList.contains('insheet'))openPack(false)});
 $('walk').addEventListener('click',startWalk);
 $('again').addEventListener('click',()=>{goHome();setTimeout(startWalk,60)});
 $('toHome').addEventListener('click',()=>{sfx('tick');goHome()});
