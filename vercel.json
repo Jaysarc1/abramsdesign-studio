@@ -6,6 +6,11 @@
    "permanent": false
   },
   {
+   "source": "/hub",
+   "destination": "/hub/",
+   "permanent": false
+  },
+  {
    "source": "/destany",
    "destination": "/destany/",
    "permanent": false
@@ -446,7 +451,7 @@
    "destination": "/landings/bighoss/:f*"
   },
   {
-   "source": "/((?!(?:b|img|play|mini|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
+   "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
    "destination": "https://ads-view-phi.vercel.app/$1"
   }
  ],
@@ -474,6 +479,24 @@
     {
      "key": "Referrer-Policy",
      "value": "no-referrer"
+    }
+   ]
+  },
+  {
+   "source": "/hub/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/hub",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
     }
    ]
   },
