@@ -166,6 +166,11 @@
    "permanent": false
   },
   {
+   "source": "/aadgame",
+   "destination": "/aadgame/",
+   "permanent": false
+  },
+  {
    "source": "/supernova",
    "destination": "/supernova/",
    "permanent": false
@@ -375,6 +380,14 @@
   },
   {
    "source": "/aadfullsite/:f*",
+   "destination": "/landings/aad/:f*"
+  },
+  {
+   "source": "/aadgame/",
+   "destination": "/landings/aad/game.html"
+  },
+  {
+   "source": "/aadgame/:f*",
    "destination": "/landings/aad/:f*"
   },
   {
@@ -913,6 +926,24 @@
   },
   {
    "source": "/aadfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aadgame/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aadgame",
    "headers": [
     {
      "key": "X-Robots-Tag",
