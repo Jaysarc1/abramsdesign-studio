@@ -403,7 +403,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 .lock .rl{display:block;width:4.03em;height:1px;margin-top:.39em;background:currentColor;opacity:.62}
 .lock .nm{display:block;margin-top:.8em;font-family:var(--lock);font-weight:500;font-size:.236em;letter-spacing:.335em;text-indent:.335em;text-transform:uppercase;white-space:nowrap}
 
-h1{margin:clamp(40px,5.4vw,72px) 0 0;text-align:center;font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
+h1{margin:clamp(40px,5.4vw,72px) 0 0;text-align:center;font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
 h1 em{font-style:italic}
 
 .mono{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;line-height:1}
@@ -418,7 +418,7 @@ h1 em{font-style:italic}
 .tier:not(.rec) .bar{visibility:hidden}
 /* recommended, as on abramsdesign.studio: a tan band with dark type across the top, then one 2px line around band and card together */
 .tier.rec{position:relative}
-.tier.rec::before{content:"";position:absolute;inset:0 -16px -26px;border:2px solid var(--room-on);border-radius:12px;pointer-events:none}
+.tier.rec{isolation:isolate}.tier.rec::before{content:"";position:absolute;z-index:-1;inset:0 -16px -26px;border:2px solid var(--room-on);border-radius:12px;pointer-events:none;background:linear-gradient(var(--plaster) 0 34px,var(--sheet) 34px)}
 .tier.rec .bar{margin:0 -16px;color:var(--room-on)}
 .tier.rec .bar .mono{font-weight:500;font-size:12px;letter-spacing:.2em;text-indent:.2em}
 
@@ -454,8 +454,8 @@ h1 em{font-style:italic}
 /* the outline under each preview: numeral, name, price, line, then what the tier adds */
 .t-top{padding-top:26px}
 .t-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px}
-.t-hd h2{margin:0;font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(30px,2.8vw,40px);line-height:1;letter-spacing:-.01em}
-.t-price{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(22px,1.9vw,27px);line-height:1;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.t-hd h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.8vw,40px);line-height:1;letter-spacing:-.01em}
+.t-price{font-family:var(--serif);font-weight:300;font-size:clamp(22px,1.9vw,27px);line-height:1;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .t-price .pre{font-size:10px;margin-right:8px;vertical-align:.32em}
 .up b{white-space:nowrap}.up b .pre{font-size:10px;margin-right:8px;vertical-align:.26em}
 .t-line{margin:12px 0 0;font-family:var(--text);font-style:italic;font-weight:300;font-size:18px;line-height:1.3;color:var(--room-ink)}
@@ -472,7 +472,7 @@ h1 em{font-style:italic}
 .t-up{margin-top:22px}
 .up{padding:16px 18px 17px;background:var(--plaster);display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:9px;column-gap:16px}
 .up .mono{color:var(--ink)}
-.up b{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 144;font-size:22px;line-height:1;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
+.up b{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
 .up p{grid-column:1/-1;margin:0;font-family:var(--text);font-size:15.5px;line-height:1.35;color:var(--room-ink)}
 
 /* full view */
