@@ -1,0 +1,908 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>BLDR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a full-bleed Intracoastal site model at golden hour; one ledger card pinned bottom-left (centered on phones). */
+:root{
+  --sky:#e9e4da;        /* late-afternoon haze */
+  --ink:#14202a;
+  --ink-2:rgba(20,32,42,.66);
+  --ink-3:rgba(20,32,42,.44);
+  --rule:rgba(20,32,42,.12);
+  --card:rgba(250,248,244,.88);
+  --survey:#2b57c7;
+  --ok:#23845a; --bad:#c83c2a; --gold:#a8792f;
+  --f-disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --g:24px;
+  color-scheme:light;
+}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--sky);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{font-family:var(--f-disp);font-size:14px}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit}
+.mark{position:fixed;left:max(var(--g),env(safe-area-inset-left,0px));top:max(20px,calc(env(safe-area-inset-top,0px) + 14px));font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;letter-spacing:.06em;line-height:1;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity 1.4s ease .6s,transform 1.4s cubic-bezier(.2,.7,.2,1) .6s}
+.mark i{font-style:normal;color:var(--survey)}
+.ready .mark{opacity:1;transform:none}
+
+.card{position:fixed;left:max(var(--g),env(safe-area-inset-left,0px));bottom:max(var(--g),calc(env(safe-area-inset-bottom,0px) + 12px));width:420px;max-height:calc(100% - 96px);box-sizing:border-box;display:flex;flex-direction:column;border-radius:20px;background:var(--card);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 0 0 1px var(--rule),0 24px 60px rgba(20,32,42,.16);opacity:0;transform:translateY(14px);transition:opacity 1.2s ease 1.6s,transform 1.4s cubic-bezier(.2,.7,.2,1) 1.6s}
+.ready .card{opacity:1;transform:none}
+.card .top{padding:16px 18px 0}
+.card .body{padding:14px 18px 16px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:14px}
+.steps span{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);padding-top:7px;border-top:2px solid var(--rule);transition:color .6s,border-color .6s}
+.steps span.on{color:var(--ink);border-color:var(--ink)}
+.steps span.done{color:var(--ink-2);border-color:rgba(20,32,42,.38)}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.addr{font-variation-settings:"wdth" 112;font-weight:700;font-size:23px;line-height:1.05}
+.meta{margin-top:6px;font-family:var(--f-mono);font-size:12px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.zone{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2);text-align:right}
+.zone b{font-variation-settings:"wdth" 125;font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--survey);font-family:var(--f-disp)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cell .k{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.cell .k i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--survey);transition:background .6s}
+.cell.ok .k i{background:var(--ok)} .cell.bad .k i{background:var(--bad)}
+.cell .v{font-variation-settings:"wdth" 106;font-weight:650;font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .6s}
+.cell.bad .v{color:var(--bad)}
+.cell .s{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border-radius:14px;padding:12px 12px 12px;box-shadow:inset 0 0 0 1px var(--rule);display:flex;flex-direction:column;gap:9px;background:rgba(255,255,255,.4)}
+.opt h3{margin:0;font-variation-settings:"wdth" 118;font-weight:750;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 8px;font-size:13px}
+.opt dt{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.opt dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.opt dd.pos{color:var(--ok)} .opt dd.neg{color:var(--bad)}
+
+.go{appearance:none;border:0;cursor:pointer;height:44px;border-radius:12px;background:var(--ink);color:#f6f3ec;font-variation-settings:"wdth" 118;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:background .5s,opacity .5s,transform .3s}
+.go:hover{background:#26394a}
+.go:active{transform:scale(.99)}
+.go[disabled]{opacity:.32;cursor:default}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(20,32,42,.3)}
+.go.ghost:hover{background:rgba(20,32,42,.05)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{appearance:none;border:0;cursor:pointer;height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1px var(--rule);font-family:var(--f-mono);font-size:12px;color:var(--ink-2);transition:box-shadow .4s,color .4s,background .4s}
+.pill:hover{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(20,32,42,.3)}
+.pill i{width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1px solid var(--ink-3);transition:background .4s,border-color .4s}
+.pill[aria-pressed="true"]{color:var(--ink)}
+.pill[aria-pressed="true"] i{background:var(--survey);border-color:var(--survey)}
+.note{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);line-height:1.5}
+.note b{font-weight:500;color:var(--bad)}
+.go:focus-visible,.pill:focus-visible,.seg button:focus-visible,.tier button:focus-visible,.step button:focus-visible{outline:2px solid var(--survey);outline-offset:2px}
+
+/* design */
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step{display:flex;flex-direction:column;gap:5px;min-width:0}
+.step .k{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.step .k i{width:7px;height:7px;border-radius:50%;background:var(--ok);transition:background .5s}
+.step.bad .k i{background:var(--bad)}
+.step .ctl{display:grid;grid-template-columns:28px 1fr 28px;align-items:center;height:34px;border-radius:12px;background:rgba(20,32,42,.06)}
+.step button{appearance:none;border:0;background:transparent;height:34px;border-radius:12px;cursor:pointer;font-size:16px;color:var(--ink-2)}
+.step button:hover{color:var(--ink)}
+.step .v{text-align:center;font-weight:650;font-variant-numeric:tabular-nums;font-size:14px}
+.step.bad .v{color:var(--bad)}
+.rows{display:flex;flex-direction:column}
+.r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.r .l{min-width:0}
+.r .l b{display:block;font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--ink-3)}
+.r .l span{display:block;margin-top:2px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier{display:grid;grid-template-columns:repeat(3,auto);gap:2px;padding:2px;border-radius:12px;background:rgba(20,32,42,.06)}
+.tier button{appearance:none;border:0;background:transparent;height:30px;padding:0 9px;border-radius:12px;cursor:pointer;font-family:var(--f-mono);font-size:12px;color:var(--ink-2);transition:background .45s,color .45s,box-shadow .45s}
+.tier button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(20,32,42,.06),0 4px 12px rgba(20,32,42,.08)}
+.meter{height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
+.meter u{display:block;height:100%;background:linear-gradient(90deg,#b98f45,#2b57c7);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+
+/* build */
+.phase{font-variation-settings:"wdth" 112;font-weight:700;font-size:21px;line-height:1.1}
+.bar{height:4px;border-radius:2px;background:var(--rule);overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:var(--ink)}
+
+/* sell */
+.slider{display:flex;flex-direction:column;gap:8px}
+.slider input{width:100%;accent-color:var(--ink)}
+.big{font-variation-settings:"wdth" 108;font-weight:700;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--ink-3);margin-left:8px}
+.comps{display:flex;flex-direction:column}
+.comp{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:6px 0;border-top:1px solid var(--rule);font-size:13px;align-items:baseline}
+.comp span:first-child{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.comp span{font-variant-numeric:tabular-nums}
+.comp .me{font-weight:700;color:var(--survey)}
+.weeks{display:flex;flex-wrap:wrap;gap:3px}
+.weeks i{width:10px;height:10px;border-radius:3px;background:var(--rule);transition:background .6s}
+.weeks i.s1{background:#d9c9a6} .weeks i.s2{background:#b98f45} .weeks i.s3{background:#7a5a24}
+.weeks i.of{background:var(--survey)}
+.offer{border-radius:14px;padding:12px;background:#fff;box-shadow:0 0 0 1px var(--rule),0 10px 30px rgba(20,32,42,.1);display:flex;flex-direction:column;gap:10px;animation:rise .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.pl{width:100%;border-collapse:collapse;font-size:14px}
+.pl td{padding:7px 0;border-top:1px solid var(--rule)}
+.pl td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pl tr.tot td{border-top:2px solid var(--ink);font-weight:750;font-size:17px;padding-top:10px}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+
+.tag{position:fixed;left:0;top:0;pointer-events:none;font-family:var(--f-mono);font-size:12px;line-height:1;padding:5px 8px;border-radius:12px;background:rgba(255,255,255,.9);color:var(--survey);box-shadow:0 0 0 1px rgba(43,87,199,.22);white-space:nowrap;will-change:transform;transition:opacity .6s}
+.tag.off{opacity:0}
+
+.sheet{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:rgba(20,32,42,.28);opacity:0;pointer-events:none;transition:opacity .5s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .in{width:min(560px,100%);max-height:calc(100% - 24px);box-sizing:border-box;overflow:auto;padding:22px 22px 18px;border-radius:20px;background:#faf8f4;box-shadow:0 30px 80px rgba(20,32,42,.28);transform:translateY(12px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sheet.on .in{transform:none}
+.sheet h2{margin:0 0 4px;font-variation-settings:"wdth" 118;font-weight:750;font-size:20px}
+.sheet h4{margin:18px 0 0;font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.sheet .sub{font-family:var(--f-mono);font-size:12px;color:var(--ink-2);line-height:1.55}
+.sheet table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.sheet td{padding:8px 0;border-top:1px solid var(--rule);vertical-align:top}
+.sheet td:nth-child(2){text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.sheet td small{display:block;margin-top:3px;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.sheet .uv{color:var(--bad)}
+.sheet .x{display:flex;justify-content:flex-end;margin-top:14px}
+
+.veil{position:fixed;inset:0;z-index:6;background:var(--sky);display:grid;place-items:center;transition:opacity 1.2s ease,visibility 1.2s}
+.veil span{font-variation-settings:"wdth" 125;font-weight:900;font-size:34px;letter-spacing:.06em}
+.veil span i{font-style:normal;color:var(--survey)}
+.veil b{display:block;margin:16px auto 0;width:120px;height:2px;background:var(--rule);overflow:hidden}
+.veil b u{display:block;height:100%;width:0;background:var(--survey);transition:width .4s}
+.ready .veil{opacity:0;visibility:hidden}
+
+@media (max-width:640px){
+  :root{--g:12px}
+  .mark{left:50%;transform:translate(-50%,-6px);font-size:26px}
+  .ready .mark{transform:translate(-50%,0)}
+  .card{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;max-height:58%;border-radius:18px}
+  .card .top{padding:14px 14px 0}
+  .card .body{padding:12px 14px 14px;gap:12px}
+  .hd{flex-direction:column;align-items:center;text-align:center;gap:8px}
+  .zone{align-items:center;flex-direction:row;gap:8px}
+  .addr{font-size:21px}
+  .grid{gap:10px 8px}
+  .cell{align-items:center;text-align:center}
+  .cell .v{font-size:17px}
+  .ft{justify-content:center}
+  .dims{grid-template-columns:repeat(2,1fr)}
+  .note{text-align:center}
+  .big{text-align:center}
+  .phase{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<canvas id="c" aria-label="Site model of an Intracoastal lot on North Flagler Drive"></canvas>
+<div class="mark" aria-hidden="true">BLD<i>R</i></div>
+<div id="tags"></div>
+
+<section class="card" aria-label="Deal">
+  <div class="top">
+    <div class="steps" id="steps"><span>01 Lot</span><span>02 Design</span><span>03 Build</span><span>04 Sell</span></div>
+    <div class="hd">
+      <div>
+        <div class="addr">N Flagler Dr</div>
+        <div class="meta">80′ × 250′ · 20,000 sf<br>80′ direct Intracoastal · dock</div>
+      </div>
+      <div class="zone"><b>SF7</b><span>North End</span></div>
+    </div>
+  </div>
+  <div class="body" id="body"></div>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="in">
+    <h2 id="shT">The numbers</h2>
+    <div class="sub">Every price, cost and buyer rule in this round is a game estimate unless a source is named. Sold figures were read from public listing pages on Nov 24, 2026.</div>
+
+    <h4>Lot</h4>
+    <table>
+      <tr><td>Size<small>A real North Flagler parcel that sold in 2021 with an older house and was rebuilt in 2024</small></td><td>80′ × 250′</td></tr>
+      <tr><td>Asking price<small class="uv">Estimated from a 1950 south-end house on 102′ of water that sold as-is for $6.2M in Jan 2026</small></td><td>$5.90M</td></tr>
+      <tr><td>Existing house<small class="uv">Invented for the game</small></td><td>1962 · 2,900 sf</td></tr>
+    </table>
+
+    <h4>Zoning · SF7</h4>
+    <div class="sub">West Palm Beach Code, Sec. 94-72 and Table VIII-1, read from a third-party copy of the code.</div>
+    <table>
+      <tr><td>Front setback</td><td>25′</td></tr>
+      <tr><td>Side setbacks<small>5′ minimum each, 15′ total; split evenly here</small></td><td>7′-6″ + 7′-6″</td></tr>
+      <tr><td>Rear setback<small>Lesser of 15′ or 10% of lot depth</small></td><td>15′</td></tr>
+      <tr><td>Height<small class="uv">Measured to the mean roof height here; the city's measuring rule is unverified</small></td><td>30′</td></tr>
+      <tr><td>Lot coverage<small class="uv">Not found for SF7; game limit</small></td><td>35%</td></tr>
+      <tr><td>Floor area ratio<small class="uv">Not found for SF7; game limit, air-conditioned area</small></td><td>.45</td></tr>
+      <tr><td>Waterfront rules<small class="uv">Seawall, dock and pool setbacks not applied</small></td><td>Pending</td></tr>
+    </table>
+
+    <h4>Sold on Flagler Drive</h4>
+    <table>
+      <tr><td>North end · 2024 build · 8,540 sf<small>Asked $39M in Dec 2023, cut seven times; sale shown on Zillow, still pending on Redfin</small></td><td>$20.12M</td></tr>
+      <tr><td>South end · renovated · 6,428 sf<small>Mar 2026 · new dock</small></td><td>$10.51M</td></tr>
+      <tr><td>South end · 2008 · 4,731 sf<small>Sep 2025 · asked $8.60M</small></td><td>$7.25M</td></tr>
+      <tr><td>South end · 1950 as-is · 3,038 sf<small>Jan 2026 · priced as land</small></td><td>$6.20M</td></tr>
+      <tr><td>South end · 1954 remodeled · 3,001 sf<small>Still for sale after 471 days, cut twice</small></td><td>$7.95M ask</td></tr>
+    </table>
+
+    <h4>Money</h4>
+    <table>
+      <tr><td>Loan<small>Interest only, land drawn at closing, construction drawn as built</small></td><td>65% · 9.5%</td></tr>
+      <tr><td>Property tax<small>On land while building, then on about 80% of value once finished</small></td><td>1.9%</td></tr>
+      <tr><td>Insurance<small>Builder's risk while building; wind and flood plus upkeep while it sits</small></td><td>1.2% · 1.1%</td></tr>
+      <tr><td>Selling costs</td><td>5.5%</td></tr>
+      <tr><td>Build cost, new<small>Before finish choices; plus 9% design and permits</small></td><td>$640/sf</td></tr>
+      <tr><td>Renovation<small>Gut, roof, impact glass, systems; the value cap for a one-story renovation</small></td><td>$380/sf · $12.0M cap</td></tr>
+    </table>
+
+    <h4>Buyers</h4>
+    <div class="sub">Showings each week rise as the list price drops below the estimated value and stop near 12% above it. Finish quality multiplies both showings and the chance a showing becomes an offer, so a well-priced house with plain finishes still sits. After six months a listing goes stale and offers slip.</div>
+    <div class="x"><button class="pill" id="shX">Close</button></div>
+  </div>
+</div>
+
+<div class="veil" aria-hidden="true"><div><span>BLD<i>R</i></span><b><u id="lb"></u></b></div></div>
+
+<script>
+/* BLDR engine: high-end Intracoastal round. All money in dollars, time in days. Every number here is a game estimate. */
+const G = {
+  LAND: 5900000, CLOSE: .015,
+  LOT: { w:80, d:250, area:20000 },
+  ZONE: { front:25, side:7.5, rear:15, h:30, cov:.35, far:.45 },
+  EXIST: { sf:2900, year:1962 },
+  DEMO: 110000,
+  RATE: .095, LTC: .65, TAX: .019, SELL: .055, SOFT: .09,
+  BASE_NEW: 640, BASE_RENO: 380,
+  RENO_CEIL: 12000000, RENO_LAND: 5900000,
+};
+/* rows: key, label, three tiers [name, $/sf, lump, quality, days]; reno:false rows are new-build only */
+const ROWS = [
+  ['str','Structure', [['Block + wood trusses',0,0,0,0],['Poured concrete + steel',45,0,4,35],['ICF + concrete roof deck',75,0,6,50]], false],
+  ['win','Windows', [['Impact aluminum',38,0,0,0],['Floor-to-ceiling, thermally broken',78,0,6,12],['Steel-look, pocketing glass walls',130,0,10,30]]],
+  ['roof','Roof', [['Flat concrete tile',14,0,0,0],['Standing-seam metal',26,0,2,8],['Flat roof with rooftop terrace',42,0,4,20]]],
+  ['mill','Millwork', [['Paint grade',32,0,0,0],['Rift white oak',70,0,7,20],['Bespoke walnut, 10′ pivot entry',120,0,11,40]]],
+  ['stone','Stone', [['Porcelain',20,0,0,0],['Quartzite',44,0,5,10],['Book-matched marble',80,0,8,25]]],
+  ['kit','Kitchen', [['Premium appliances',0,190000,0,0],['Chef’s kitchen',0,430000,7,15],['Italian custom + scullery',0,800000,10,40]]],
+  ['sys','Systems', [['Smart thermostat, standby generator',0,0,0,0],['Automation, whole-home generator',30,0,3,10],['Full automation, VRF, filtration',58,0,5,20]]],
+  ['out','Outdoor', [['Patio and sod',0,130000,0,0],['Loggia + summer kitchen',0,390000,6,20],['Sculpted garden, outdoor living room',0,760000,9,45]]],
+  ['pool','Pool + dock', [['Pool, existing dock',0,230000,0,0],['50′ pool, new dock + lift',0,640000,8,30],['Infinity pool, spa, 30k lb lift',0,1120000,11,55]]],
+];
+const QMAX = ROWS.reduce((s,r)=>s+r[2][2][3],0);
+
+function quality(pick, path){
+  let q = 0, m = 0;
+  for (const r of ROWS){ if (path==='reno' && r[3]===false) continue; q += r[2][pick[r[0]]][3]; m += r[2][2][3]; }
+  return 100*q/m;
+}
+function plan(path, pick, dims){
+  const reno = path === 'reno';
+  const ac = reno ? G.EXIST.sf : dims.w*dims.d*dims.st;
+  const q = quality(pick, path);
+  let psf = reno ? G.BASE_RENO : G.BASE_NEW, lump = 0, days = reno ? 60 + 210 : 120 + 420 + (dims.st-1)*90;
+  for (const r of ROWS){ if (reno && r[3]===false) continue; const o = r[2][pick[r[0]]];
+    psf += o[1]; lump += o[2]*(reno && r[0]!=='pool' ? .75 : 1); days += o[4]*(reno ? .6 : 1); }
+  if (!reno && dims.ceil === 12){ psf += 28; days += 15; }
+  const hard = ac*psf + lump + (reno ? 0 : G.DEMO);
+  const soft = hard*G.SOFT;
+  const qq = q + (!reno && dims.ceil === 12 ? 6 : !reno && dims.ceil === 10 ? -6 : 0);
+  let value;
+  if (reno) value = Math.min(G.RENO_CEIL, G.RENO_LAND + ac*(850 + 14*q));
+  else { const vpsf = (1600 + 15*qq - .01*qq*qq) * Math.pow(8000/ac, .12); value = ac*vpsf; }
+  return { ac, q, qq, hard, soft, cost: hard+soft, days: Math.round(days), value: Math.round(value/1000)*1000, capped: reno && value >= G.RENO_CEIL };
+}
+/* carry for one day given state */
+function carry(p, day, built){
+  const landIn = G.LAND*(1+G.CLOSE);
+  const drawn = Math.min(1, day/p.days);
+  const debt = G.LTC*(landIn + p.cost*(built ? 1 : drawn));
+  const interest = debt*G.RATE/365;
+  const tax = (built ? G.TAX*p.value*.8 : G.TAX*G.LAND)/365;
+  const ins = built ? (p.value*.011)/365 + 380 : (p.hard*.012)/365 + 120;
+  return { interest, tax, ins, debt };
+}
+function appeal(q){ return .22 + 1.15*Math.pow(Math.max(0,q)/100, 1.3); }
+function weekOdds(p, list){
+  const r = list/p.value, pf = Math.max(0, Math.min(2, (1.12 - r)/.12));
+  const A = appeal(p.qq);
+  const show = 3.4*pf*A;
+  const pOffer = 1 - Math.exp(-.06*show*A);
+  return { r, pf, A, show, pOffer };
+}
+function offerFor(p, list, rnd, stale){
+  const w = weekOdds(p, list);
+  const v = p.value*(1 - stale);
+  let amt;
+  if (w.pf > 1.25) amt = list*(1 + rnd()*.035);                        // competing buyers
+  else amt = Math.min(list, v*(.945 + .03*p.qq/100 + (rnd()-.5)*.03));
+  return Math.round(amt/5000)*5000;
+}
+if (typeof module !== 'undefined') module.exports = { G, ROWS, QMAX, quality, plan, carry, weekOdds, offerFor, appeal };
+
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = s => document.querySelector(s);
+const lb = $('#lb'), setLoad = p => lb.style.width = Math.round(p*100)+'%';
+setLoad(.2);
+
+/* ---------------- lot and envelope (feet; x along Flagler Dr, z from the street toward the water, y up) ---------------- */
+const LW = G.LOT.w, LD = G.LOT.d, Z = G.ZONE;
+const BX = { x0:-LW/2+Z.side, x1:LW/2-Z.side, z0:Z.front, z1:LD-Z.rear };
+const HZ = 40;                                           // where a new house's street face sits
+
+const canvas = $('#c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02;
+renderer.localClippingEnabled = true;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9e4da);
+scene.fog = new THREE.Fog(0xe9e4da, 700, 2300);
+const camera = new THREE.PerspectiveCamera(36, 1, 2, 4000);
+
+scene.add(new THREE.HemisphereLight(0xdfe8ee, 0xb7a684, 1.05));
+const sun = new THREE.DirectionalLight(0xffd7a4, 2.5);       // low western sun from behind the street, shadows toward the water
+sun.position.set(-230, 150, -260); sun.target.position.set(0, 0, 130);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left:-260, right:260, top:260, bottom:-260, near:10, far:900 });
+sun.shadow.bias = -.0004; sun.shadow.normalBias = .4;
+scene.add(sun, sun.target);
+
+let seed = 41; const rnd = (a=0,b=1) => (seed = (seed*16807)%2147483647, a + (seed-1)/2147483646*(b-a));
+function tex(w, h, draw){ const c = document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const noise = (base, n, a) => tex(256,256,(g,w,h)=>{ g.fillStyle=base; g.fillRect(0,0,w,h);
+  for (let i=0;i<n;i++){ g.fillStyle=`rgba(${rnd()<.5?'80,64,40':'255,250,235'},${rnd()*a})`; g.fillRect(rnd()*w, rnd()*h, 1+rnd()*2.5, 1+rnd()*2.5); } });
+const sandTex = noise('#dccdac', 5000, .16); sandTex.repeat.set(4, 12);
+const oldLawnTex = noise('#a7a67b', 4000, .18); oldLawnTex.repeat.set(4, 12);
+const lawnTex = noise('#86a05c', 4000, .14); lawnTex.repeat.set(4, 12);
+const cmuTex = tex(256,128,(g,w,h)=>{ g.fillStyle='#c9c6bd'; g.fillRect(0,0,w,h); g.fillStyle='#b4b0a6';
+  for (let r=0;r<2;r++){ const o = r ? w/4 : 0; g.fillRect(0, r*h/2, w, 3); for (let x=-w/4; x<w; x+=w/2) g.fillRect(x+o, r*h/2, 3, h/2); } });
+const waterTex = tex(256,256,(g,w,h)=>{ g.fillStyle='#3d6f84'; g.fillRect(0,0,w,h);
+  for (let i=0;i<900;i++){ const y = rnd()*h, x = rnd()*w, l = 6+rnd()*26; g.strokeStyle=`rgba(${rnd()<.5?'210,226,226':'30,70,88'},${.1+rnd()*.25})`; g.lineWidth=1; g.beginPath(); g.moveTo(x,y); g.lineTo(x+l,y); g.stroke(); } });
+waterTex.repeat.set(14, 10);
+
+const lineMat = (c, o) => new THREE.LineBasicMaterial({ color:c, transparent:true, opacity:o, depthWrite:false });
+const mat = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({ color:c, roughness:.88 }, o));
+const MAT = {
+  ground:mat(0xcfcab8,{roughness:1}), asphalt:mat(0x8c8d8b,{roughness:.95}), curb:mat(0xe2ded3),
+  sand:mat(0xffffff,{map:sandTex,roughness:1}), oldLawn:mat(0xffffff,{map:oldLawnTex,roughness:1}), lawn:mat(0xffffff,{map:lawnTex,roughness:1}),
+  hedge:mat(0x4d6a36,{roughness:1}), hedge2:mat(0x5b7a3e,{roughness:1}),
+  white:mat(0xf4f1ea), whiteR:mat(0xe9e6de), tileW:mat(0xe6e1d6), tileB:mat(0x7d5b45), tileT:mat(0xb46e4c),
+  glassD:mat(0x2b3a42,{roughness:.15,metalness:.3}), dockW:mat(0xa58b66), dockOld:mat(0x9b968b), seawall:mat(0xd3cec1),
+  water:new THREE.MeshStandardMaterial({ map:waterTex, color:0xffffff, roughness:.32, metalness:.15 }),
+  poolOld:mat(0x7fb0bb,{roughness:.25}), pool:mat(0x6cc2d2,{roughness:.18,metalness:.05}), paver:mat(0xece6d8,{roughness:.9}),
+  trunk:mat(0xbdb6a7,{roughness:.95}), shaft:mat(0x7f9152), frond:mat(0x5f7d3c,{side:THREE.DoubleSide,roughness:.8}),
+};
+function box(w,h,d,m,x,y,z,parent=scene){ const b = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); b.position.set(x,y,z); b.castShadow = b.receiveShadow = true; parent.add(b); return b; }
+const hipGeo = new THREE.ConeGeometry(1, 1, 4, 1); hipGeo.rotateY(Math.PI/4); hipGeo.translate(0, .5, 0);
+function hip(w, d, h, m, x, y, z, parent=scene){ const r = new THREE.Mesh(hipGeo, m); r.scale.set(w/1.4142, h, d/1.4142); r.position.set(x, y, z); r.castShadow = r.receiveShadow = true; parent.add(r); return r; }
+function plane(x0,x1,z0,z1,y,m,parent=scene){ const p = new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0), m); p.rotation.x = -Math.PI/2; p.position.set((x0+x1)/2,y,(z0+z1)/2); p.receiveShadow = true; parent.add(p); return p; }
+
+/* ---------------- the setting: Flagler Dr, the hedged neighbours, the seawall and the Intracoastal ---------------- */
+plane(-1400,1400,-400,252,-.25,MAT.ground);
+plane(-1400,1400,-34,-4,.02,MAT.asphalt);
+box(2800,.5,1.2,MAT.curb,0,.25,-3.6);
+const water = plane(-2400,2400,250,2400,-1.6,MAT.water); water.receiveShadow = false;
+box(2800,3,1.6,MAT.seawall,0,-.3,250.6);
+plane(-2400,2400,1500,2600,1.2,MAT.ground);                                         // Palm Beach, across the water
+box(2800,2.6,4,MAT.seawall,0,0,1500);
+
+/* royal palm: one shared crown geometry, rotated per tree */
+const crownGeo = (() => {
+  const P = [], I = []; const N = 15, S = 12, L = 15;
+  for (let f=0; f<N; f++){
+    const a = f/N*Math.PI*2 + (f%2)*.12, tilt = f < 5 ? .55 : f < 10 ? .15 : -.25, base = P.length/3;
+    for (let i=0;i<=S;i++){ const t = i/S, s = t*L, w = 2.1*Math.sin(Math.PI*Math.min(1,t*1.05))*(1-.35*t) + .15;
+      const yy = Math.sin(tilt)*s - 7.5*t*t, r = Math.cos(tilt)*s;
+      for (const side of [-1,1]){ const lx = side*w, ly = yy - Math.abs(lx)*.45;
+        P.push(Math.cos(a)*r - Math.sin(a)*lx, ly, Math.sin(a)*r + Math.cos(a)*lx); } }
+    for (let i=0;i<S;i++){ const k = base + i*2; I.push(k,k+1,k+2, k+1,k+3,k+2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P,3)); g.setIndex(I); g.computeVertexNormals(); return g;
+})();
+const trunkGeo = new THREE.CylinderGeometry(.72, 1.05, 1, 10, 1); trunkGeo.translate(0,.5,0);
+const shaftGeo = new THREE.CylinderGeometry(.82, .95, 6.5, 10, 1); shaftGeo.translate(0,3.25,0);
+function palm(x, z, H=48, s=1){
+  const g = new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s);
+  const t = new THREE.Mesh(trunkGeo, MAT.trunk); t.scale.y = H; t.rotation.z = (rnd()-.5)*.04; t.castShadow = true; g.add(t);
+  const sh = new THREE.Mesh(shaftGeo, MAT.shaft); sh.position.y = H; sh.castShadow = true; g.add(sh);
+  const c = new THREE.Mesh(crownGeo, MAT.frond); c.position.y = H + 6.2; c.rotation.y = rnd()*6.28; c.castShadow = true; g.add(c);
+  scene.add(g); return g;
+}
+function hedge(x0,x1,z0,z1,h){ const alongZ = z1-z0 > x1-x0, L = alongZ ? z1-z0 : x1-x0, n = Math.max(1, Math.round(L/14));
+  for (let i=0;i<n;i++){ const a = L*i/n, b = L*(i+1)/n, hh = h*(.92 + rnd()*.14), m = i%2 ? MAT.hedge : MAT.hedge2;
+    if (alongZ) box(x1-x0, hh, b-a, m, (x0+x1)/2, hh/2, z0+(a+b)/2); else box(b-a, hh, z1-z0, m, x0+(a+b)/2, hh/2, (z0+z1)/2); } }
+function neighbour(cx, roof, flip){
+  const g = new THREE.Group(); scene.add(g);
+  const w = 58, d = 74, h = 23, z0 = 34;
+  box(w, h, d, MAT.white, cx, h/2, z0+d/2, g);
+  box(w*.55, 11, 22, MAT.white, cx + (flip?-1:1)*w*.2, 5.5, z0+d+11, g);             // loggia wing toward the water
+  hip(w+3, d+3, 9, roof, cx, h, z0+d/2, g);
+  for (const yy of [6, 17]) for (let i=0;i<4;i++){ const gx = cx - w/2 + 9 + i*13.3;
+    box(5, 6.5, .3, MAT.glassD, gx, yy, z0+d+.2, g); box(4, 6.5, .3, MAT.glassD, gx, yy, z0-.2, g); }
+  plane(cx-40, cx+40, 0, 250, .04, MAT.lawn);
+  box(16, .2, 60, MAT.paver, cx + (flip?1:-1)*14, .12, 4+30, g);
+  return g;
+}
+function dock(x, len, head, m, parent=scene){
+  const g = new THREE.Group(); parent.add(g);
+  box(6, .7, len, m, x, .4, 251.5+len/2, g); box(head, .7, 8, m, x, .4, 251.5+len+4, g);
+  for (let z=258; z<=251.5+len+6; z+=10) for (const sx of [-1,1]) box(.9, 5, .9, m, x+sx*(z>251.5+len ? head/2-1 : 3.2), -1.6, z, g);
+  return g;
+}
+for (const [cx, roof, flip] of [[-80, MAT.tileW, false], [80, MAT.tileB, true], [-160, MAT.tileT, false], [160, MAT.tileW, true], [-240, MAT.tileB, false], [240, MAT.tileT, true]]){
+  neighbour(cx, roof, flip); dock(cx + (flip?-14:14), 34, 22, MAT.dockW);
+  palm(cx-28, 6, 46+rnd()*6); palm(cx+26, 8, 44+rnd()*8); palm(cx + (flip?24:-24), 238, 50+rnd()*6);
+}
+/* our lot's edges: the two tall ficus walls, the planted clumps at the street, palms as in the photo */
+hedge(-41.5,-38.5, 9, 238, 10);
+hedge(38.5, 41.5, 9, 238, 10);
+hedge(-34, -6, 2.5, 6, 3.2); hedge(10, 34, 2.5, 6, 3.2);
+hedge(-38, -4, 236, 240, 6); hedge(12, 38, 236, 240, 6);
+palm(-33, 7, 50); palm(-19, 6, 54); palm(32, 9, 46);
+palm(-14, 246, 40); palm(6, 247, 36); palm(30, 242, 54); palm(36, 214, 50); palm(-46, 120, 52); palm(46, 60, 44);
+/* the far shore: low white houses and palms under the haze */
+for (let x=-1300; x<=1300; x+=rnd(36,70)){ const w = rnd(28,60), h = rnd(14,30), z = rnd(1540, 1620);
+  const dd = rnd(30,50); box(w, h, dd, MAT.white, x, h/2+1.2, z); hip(w+2, dd+2, 7, rnd()<.5 ? MAT.tileT : MAT.tileW, x, h+1.2, z);
+  if (rnd()<.7) palm(x + rnd(-30,30), rnd(1508,1530), rnd(40,58)); }
+
+/* ---------------- lot ground and the envelope ---------------- */
+const lotSand = plane(-38.5, 38.5, 0, 250, .07, MAT.sand);
+const lotOldLawn = plane(-38.5, 38.5, 0, 250, .08, MAT.oldLawn);
+const lotLawn = plane(-38.5, 38.5, 0, 250, .09, MAT.lawn); lotLawn.visible = false;
+const pl = [[-40,0],[40,0],[40,LD],[-40,LD]], plPts = [];
+for (let i=0;i<4;i++){ const a = pl[i], b = pl[(i+1)%4]; plPts.push(a[0],.2,a[1], b[0],.2,b[1]); }
+scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(plPts,3)), lineMat(0x14202a,.35)));
+
+const SURVEY = 0x2b57c7;
+const env = new THREE.Group(); scene.add(env);
+const bw = BX.x1-BX.x0, bd = BX.z1-BX.z0, bc = [(BX.x0+BX.x1)/2, (BX.z0+BX.z1)/2];
+const envFace = new THREE.MeshBasicMaterial({ color:SURVEY, transparent:true, opacity:.05, depthWrite:false, side:THREE.DoubleSide });
+const envTop = new THREE.MeshBasicMaterial({ color:SURVEY, transparent:true, opacity:.1, depthWrite:false, side:THREE.DoubleSide });
+const envBox = new THREE.Mesh(new THREE.BoxGeometry(bw, Z.h, bd), envFace); envBox.position.set(bc[0], Z.h/2, bc[1]); envBox.renderOrder = 4; env.add(envBox);
+const envEd = new THREE.LineSegments(new THREE.EdgesGeometry(envBox.geometry), lineMat(SURVEY,.85)); envEd.position.copy(envBox.position); env.add(envEd);
+const dash = new THREE.LineDashedMaterial({ color:SURVEY, dashSize:2, gapSize:1.4, transparent:true, opacity:.9 });
+function dl(pts){ const g = new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p))); const l = new THREE.Line(g, dash); l.computeLineDistances(); env.add(l); }
+dl([[-40,.25,BX.z0],[40,.25,BX.z0]]); dl([[-40,.25,BX.z1],[40,.25,BX.z1]]);
+dl([[BX.x0,.25,0],[BX.x0,.25,LD]]); dl([[BX.x1,.25,0],[BX.x1,.25,LD]]);
+const TAGS = [
+  { t:'25′ front', p:[0,.3,BX.z0/2] }, { t:'15′ rear', p:[-18,.3,(BX.z1+LD)/2] },
+  { t:'7′-6″', p:[-36.2,.3,150] }, { t:'7′-6″', p:[36.2,.3,150] }, { t:'30′ height', p:[BX.x1, Z.h, BX.z0+12] },
+];
+const tagBox = $('#tags'); TAGS.forEach(o => { o.el = document.createElement('div'); o.el.className = 'tag'; o.el.textContent = o.t; tagBox.appendChild(o.el); });
+const tv = new THREE.Vector3();
+function placeTags(){ const w = innerWidth, h = innerHeight, show = envAmt > .5;
+  for (const o of TAGS){ tv.set(...o.p).project(camera); const vis = show && tv.z < 1 && Math.abs(tv.x) < 1.02 && Math.abs(tv.y) < 1.02;
+    o.el.classList.toggle('off', !vis); if (vis) o.el.style.transform = `translate(${(tv.x*.5+.5)*w}px,${(-tv.y*.5+.5)*h}px) translate(-50%,-50%)`; } }
+
+/* ---------------- the existing 1962 ranch, its old pool and tired dock ---------------- */
+const oldG = new THREE.Group(); scene.add(oldG);
+const oldWall = mat(0xe9dfc9), oldRoof = mat(0x6d6a63), oldTrim = mat(0x8fa6ac);
+const ranchParts = [[-26,26,40,88],[6,26,88,108]];
+for (const [x0,x1,z0,z1] of ranchParts){
+  box(x1-x0, 9.5, z1-z0, oldWall, (x0+x1)/2, 4.75, (z0+z1)/2, oldG);
+  hip(x1-x0+4, z1-z0+4, 5, oldRoof, (x0+x1)/2, 9.5, (z0+z1)/2, oldG);
+}
+for (let i=0;i<5;i++){ box(4.2, 4, .3, MAT.glassD, -20+i*9, 5, 39.8, oldG); box(1.2, 4.2, .3, oldTrim, -22.8+i*9, 5, 39.75, oldG); }
+for (let i=0;i<4;i++) box(5, 4.5, .3, MAT.glassD, -20+i*8, 5, 88.2, oldG);
+box(16, 7.5, .3, mat(0xd8d0bd), 16, 3.75, 39.7, oldG);                                   // garage door
+const oldDrive = plane(9, 25, 0, 40, .14, mat(0xc9c4b8), oldG);
+const oldPool = plane(-24, -6, 128, 160, .16, MAT.poolOld, oldG);
+const oldDeck = plane(-27, -3, 125, 163, .12, mat(0xd7d1c3), oldG);
+const oldDock = dock(-6, 24, 14, MAT.dockOld, oldG);
+
+/* ---------------- the player's house: parametric massing, framing and finish ---------------- */
+const clipF = new THREE.Plane(new THREE.Vector3(0,-1,0), 0);   // framing rises
+const clipS = new THREE.Plane(new THREE.Vector3(0,-1,0), 0);   // finish rises over it
+const cmuM = mat(0xffffff, { map:cmuTex, roughness:.95, clippingPlanes:[clipF], clipShadows:true });
+const slabM = mat(0xbcb9b1, { roughness:.95 });
+const deckM = mat(0xc9b48e, { roughness:.95, clippingPlanes:[clipF], clipShadows:true });
+const pineM = mat(0xd8b879, { roughness:.9 });
+const stuccoM = mat(0xf6f3ec, { roughness:.9, clippingPlanes:[clipS], clipShadows:true });
+const stoneM = mat(0xd8cdb8, { roughness:.85, clippingPlanes:[clipS], clipShadows:true });
+const roofM = mat(0x3c3f42, { roughness:.7, clippingPlanes:[clipS], clipShadows:true });
+const glassM = mat(0x22333c, { roughness:.08, metalness:.4, emissive:0xffc98a, emissiveIntensity:0, clippingPlanes:[clipS] });
+const woodM = mat(0x6b4a31, { roughness:.7, clippingPlanes:[clipS] });
+const houseG = new THREE.Group(), frameG = new THREE.Group(), finG = new THREE.Group(), yardG = new THREE.Group();
+houseG.add(frameG, finG); scene.add(houseG, yardG);
+const slab = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), slabM); slab.receiveShadow = slab.castShadow = true; houseG.add(slab);
+const forSale = new THREE.Group(); scene.add(forSale); forSale.visible = false;
+const signTex = (txt) => tex(256,160,(g,w,h)=>{ g.fillStyle='#f7f4ee'; g.fillRect(0,0,w,h); g.fillStyle='#14202a';
+  g.font='900 46px Archivo, Helvetica, Arial'; g.fillText('BLDR', 22, 64); g.fillStyle='#2b57c7'; g.fillRect(22, 82, 60, 4);
+  g.fillStyle='#14202a'; g.font='500 26px "IBM Plex Mono", monospace'; g.fillText(txt, 22, 128); });
+const signM = new THREE.MeshStandardMaterial({ map:signTex('FOR SALE'), roughness:.8 });
+box(.35, 6, .35, mat(0xf4f1ea), -30, 3, 8, forSale); box(4.4, 2.75, .2, signM, -27.6, 4.6, 8, forSale);
+
+function cube(w,h,d,m,x,y,z,parent){ const b = box(w,h,d,m,x,y,z,parent);
+  if (m === cmuM){ const uv = b.geometry.attributes.uv, dims = [[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+    for (let f=0; f<6; f++) for (let k=0;k<4;k++){ const i = f*4+k; uv.setXY(i, uv.getX(i)*dims[f][0]/2.667, uv.getY(i)*dims[f][1]/1.333); } uv.needsUpdate = true; }
+  return b; }
+function clear(g){ while (g.children.length){ const c = g.children.pop(); c.geometry?.dispose(); if (c.children) clear(c); } }
+const roofKind = () => S.pick.roof;        // 0 tile hip, 1 standing seam hip, 2 flat with terrace
+function floorH(){ return S.dims.ceil + 1.25; }
+function heightOf(){ const st = S.dims.st, f = floorH(); const top = st*f + 1;
+  if (roofKind() === 2) return top;
+  const w = S.dims.w - (st>1 ? 6 : 0), d = S.dims.d - (st>1 ? 18 : 0);
+  return top + Math.min(w,d)/2*(4/12)/2; }
+function buildHouse(){
+  clear(frameG); clear(finG);
+  const { w, d, st } = S.dims, f = floorH(), z0 = HZ, cx = 0;
+  slab.scale.set(w+1, 1, d+1); slab.position.set(cx, .5, z0+d/2);
+  const uw = w - 6, ud = d - 18, uz = z0 + 6;
+  const levels = [[w, d, z0+d/2, 1]]; if (st > 1) levels.push([uw, ud, uz+ud/2, 1+f]);
+  // framing: block walls as four thin boxes per level, a plywood deck between, trusses on top
+  for (const [lw, ld, lz, y0] of levels){
+    const t = .67, hh = f - .9;
+    cube(lw, hh, t, cmuM, cx, y0+hh/2, lz-ld/2+t/2, frameG); cube(lw, hh, t, cmuM, cx, y0+hh/2, lz+ld/2-t/2, frameG);
+    cube(t, hh, ld, cmuM, cx-lw/2+t/2, y0+hh/2, lz, frameG); cube(t, hh, ld, cmuM, cx+lw/2-t/2, y0+hh/2, lz, frameG);
+    cube(t, hh, ld*.8, cmuM, cx-lw*.12, y0+hh/2, lz, frameG);
+    cube(lw-.2, .75, ld-.2, deckM, cx, y0+hh+.4, lz, frameG);
+  }
+  { const [lw, ld, lz, y0] = levels[levels.length-1], yb = y0 + f, n = Math.floor(lw/2);
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1), pineM, n*2), o = new THREE.Object3D();
+    for (let i=0;i<n;i++){ const x = cx - lw/2 + 1 + i*2;
+      o.position.set(x, yb+.15, lz); o.scale.set(.13, .3, ld-.6); o.updateMatrix(); im.setMatrixAt(i*2, o.matrix);
+      o.position.set(x, yb+1.6, lz); o.scale.set(.13, .3, ld-.6); o.updateMatrix(); im.setMatrixAt(i*2+1, o.matrix); }
+    im.castShadow = true; im.visible = false; im.userData.truss = true; frameG.add(im); }
+  // finish: stucco volumes, a stone base, glass walls to the water, a wood entry, the roof
+  const glassShare = [.42, .62, .82][S.pick.win];
+  levels.forEach(([lw, ld, lz, y0], li) => {
+    const hh = f;
+    if (li === 0) cube(lw, hh+.5, ld, S.pick.stone > 0 ? stoneM : stuccoM, cx, .5+(hh+.5)/2, lz, finG);
+    else cube(lw, hh, ld, stuccoM, cx, y0+hh/2, lz, finG);
+    const gw = lw*glassShare, gh = hh - 2.6;
+    const g1 = cube(gw, gh, .4, glassM, cx, y0+1.2+gh/2, lz+ld/2+.2, finG); g1.castShadow = false;
+    const nS = S.pick.win === 2 ? 4 : 3;
+    for (let i=0;i<nS;i++){ const sx = cx - lw/2 + lw*(i+.5)/nS + (i===1 ? 4 : 0); if (li===0 && Math.abs(sx - cx) < 6) continue;
+      const g2 = cube(S.pick.win ? 6 : 4, gh, .4, glassM, sx, y0+1.2+gh/2, lz-ld/2-.2, finG); g2.castShadow = false; }
+    for (const sx of [-1,1]) for (let i=0;i<3;i++){ const g3 = cube(.4, gh*.8, 5, glassM, cx+sx*(lw/2+.2), y0+1.2+gh*.4, lz - ld/3 + i*ld/3, finG); g3.castShadow = false; }
+  });
+  cube(S.pick.mill === 2 ? 6 : 4.5, S.pick.mill === 2 ? 10 : 8, .5, woodM, cx, 1+(S.pick.mill === 2 ? 5 : 4), z0-.25, finG);
+  const [tw, td, tz, ty] = levels[levels.length-1], top = ty + f;
+  if (roofKind() === 2){
+    for (const sz of [-1,1]) cube(tw+.6, 2.6, .6, stuccoM, cx, top+1.3, tz+sz*(td/2), finG);
+    for (const sx of [-1,1]) cube(.6, 2.6, td-.6, stuccoM, cx+sx*(tw/2), top+1.3, tz, finG);
+    cube(tw-.6, .2, td-.6, mat(0xd9d2c4,{clippingPlanes:[clipS]}), cx, top+.1, tz, finG);
+    cube(14, 9, 12, stuccoM, cx-tw/2+9, top+4.5, tz-td/2+8, finG);                            // stair and elevator head
+    for (let i=0;i<7;i++) cube(.5, .5, 16, woodM, cx+tw/2-18+i*2.4, top+9, tz+td/2-12, finG);      // pergola over the terrace
+    for (const sx of [-1,1]) cube(.6, 8.6, .6, woodM, cx+tw/2-18+(sx>0?14.4:0), top+4.5, tz+td/2-4, finG);
+  } else {
+    roofM.color.set(roofKind() === 1 ? 0x9aa0a3 : 0x3c3f42); roofM.metalness = roofKind() === 1 ? .55 : 0; roofM.roughness = roofKind() === 1 ? .4 : .75;
+    const rise = Math.min(tw,td)/2*(4/12);
+    hip(tw+3, td+3, rise, roofM, cx, top, tz, finG);
+  }
+  S.houseTop = (st > 1 ? 1 + 2*f : 1 + f) + 12;
+  buildYard();
+}
+function buildYard(){
+  clear(yardG);
+  const reno = S.path === 'reno', rear = reno ? 108 : HZ + S.dims.d;
+  const P = [[40,14,0],[50,14,0],[62,16,1]][S.pick.pool];
+  const pz = Math.min(Math.max(rear + 22, 196), 222), px = reno ? -10 : -4;
+  plane(px-P[0]/2-8, px+P[0]/2+8, pz-8, pz+P[1]+10, .14, MAT.paver, yardG);
+  plane(px-P[0]/2, px+P[0]/2, pz, pz+P[1], .26, MAT.pool, yardG);
+  if (P[2]) plane(px+P[0]/2-10, px+P[0]/2-2, pz-6, pz+1, .3, MAT.pool, yardG);
+  if (S.pick.out > 0){ plane(-30, 30, rear, rear+(S.pick.out>1 ? 18 : 12), .19, MAT.paver, yardG);
+    if (S.pick.out > 1) for (let i=0;i<4;i++) cube(8, .4, 8, mat(0xcfc6b3), -24+i*16, .3, rear+26, yardG); }
+  plane(-12, 12, 0, reno ? 40 : HZ, .2, mat(0xe3ddcf), yardG);                                // motor court
+  dock(-6, S.pick.pool ? 40 : 24, S.pick.pool ? 30 : 14, MAT.dockW, yardG);
+  if (S.pick.pool){ const lift = new THREE.Group(); yardG.add(lift);
+    for (const sx of [-1,1]) for (const sz of [0,1]) cube(.7, 9, .7, mat(0xb9bec1,{metalness:.6,roughness:.4}), 12+sx*6, 2.5, 270+sz*16, lift);
+    cube(13, .5, 16.5, mat(0xb9bec1,{metalness:.6,roughness:.4}), 12, 6.5, 278, lift); }
+  yardG.visible = false;
+}
+
+/* ---------------- Arden, only to show it cannot fit ---------------- */
+const arden = new THREE.Group(); scene.add(arden); arden.visible = false;
+let ardenLoaded = false, ardenFit = null;
+const chkM = new THREE.MeshStandardMaterial({ color:0xefece4, roughness:.85, transparent:true, opacity:.94 });
+chkM.onBeforeCompile = sh => {
+  sh.uniforms.uB = { value:new THREE.Vector4(BX.x0,BX.x1,BX.z0,BX.z1) }; sh.uniforms.uH = { value:Z.h };
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed,1.0)).xyz;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;\nuniform vec4 uB;\nuniform float uH;')
+    .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+      bool o = vWP.x < uB.x-.02 || vWP.x > uB.y+.02 || vWP.z < uB.z-.02 || vWP.z > uB.w+.02 || vWP.y > uH+.02;
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, o ? vec3(.82,.24,.17) : vec3(.16,.58,.37), o ? .62 : .4);`);
+};
+async function loadArden(){
+  if (ardenLoaded) return; ardenLoaded = true;
+  const J = await (await fetch('arden-house.json')).json();
+  let x0=1e9, x1=-1e9, top=0;
+  for (const [k, b64] of Object.entries(J.g)){
+    if (k === 'glass' || k === 'wall_int') continue;
+    const bin = atob(b64), n = bin.length/2, p = new Float32Array(n);
+    for (let i=0;i<n;i+=3){ const q = j => { const lo = bin.charCodeAt((i+j)*2), hi = bin.charCodeAt((i+j)*2+1); return ((hi<<24>>16) | lo)/4; };
+      const X = q(0), Y = q(1), Zq = q(2);
+      p[i] = (X-647.7)/12; p[i+1] = Zq/12; p[i+2] = HZ + (1170-Y)/12;
+      if (k !== 'floor'){ x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); top = Math.max(top, p[i+1]); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p,3)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, chkM); m.castShadow = true; arden.add(m);
+  }
+  ardenFit = { w:x1-x0, top };
+}
+
+/* ---------------- game state ---------------- */
+const pickAll = t => Object.fromEntries(ROWS.map(r => [r[0], t]));
+const S = { step:'lot', path:null, dims:{ w:56, d:80, st:2, ceil:11 }, pick:pickAll(1), p:null, day:0, c:{ interest:0, tax:0, ins:0 },
+  build:{ t:0, fast:false }, sell:{ ratio:1, list:0, wk:0, log:[], offer:null, listed:false, passed:0, sold:0 }, showArden:false };
+
+const money = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1e6 ? `${s}$${(a/1e6).toFixed(2)}M` : a >= 1e3 ? `${s}$${Math.round(a/1e3)}k` : `${s}$${Math.round(a)}`; };
+const nf = n => Math.round(n).toLocaleString('en-US');
+const ftin = f => { let ft = Math.floor(f+1e-6), inch = Math.round((f-ft)*12); if (inch===12){ ft++; inch=0; } return inch ? `${ft}′-${inch}″` : `${ft}′`; };
+const landIn = () => G.LAND*(1+G.CLOSE);
+function carryEst(p, days, sellDays=35){
+  const i = G.LTC*G.RATE/365*(landIn()*(days+sellDays) + p.cost*(days/2 + sellDays));
+  const t = G.TAX*G.LAND*days/365 + G.TAX*p.value*.8*sellDays/365;
+  const n = p.hard*.012*days/365 + 120*days + (p.value*.011/365 + 380)*sellDays;
+  return i + t + n;
+}
+function marginEst(p){ const sale = p.value*.965; return sale*(1-G.SELL) - landIn() - p.cost - carryEst(p, p.days); }
+function checks(){
+  const { w, d, st } = S.dims, ac = w*d*st;
+  return { w: w <= bw, d: HZ + d <= BX.z1, h: heightOf() <= Z.h, cov: w*d <= Z.cov*G.LOT.area, far: ac <= Z.far*G.LOT.area };
+}
+const allOk = () => Object.values(checks()).every(Boolean);
+
+/* ---------------- card ---------------- */
+const body = $('#body');
+function setSteps(){ const order = ['lot','design','build','sell']; const i = order.indexOf(S.step === 'pl' ? 'sell' : S.step);
+  [...$('#steps').children].forEach((s,k) => { s.className = k === i ? 'on' : k < i ? 'done' : ''; }); }
+function cellH(k, v, s, cls=''){ return `<div class="cell ${cls}"><div class="k"><i></i>${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
+
+function render(){
+  setSteps();
+  if (S.step === 'lot') return renderLot();
+  if (S.step === 'design') return renderDesign();
+  if (S.step === 'build') return renderBuild();
+  if (S.step === 'sell') return renderSell();
+  if (S.step === 'pl') return renderPL();
+}
+function renderLot(){
+  const pr = plan('reno', pickAll(1)), pn = plan('new', pickAll(1), S.dims), pnTop = plan('new', pickAll(2), S.dims);
+  const mr = marginEst(pr), mn = marginEst(pn);
+  body.innerHTML = `
+    <div class="grid">
+      ${cellH('Ask', money(G.LAND), '+1.5% closing')}
+      ${cellH('House', '1962', '2,900 sf · one story')}
+      ${cellH('Envelope', `${bw}′ × ${bd}′`, `${Z.h}′ high`)}
+    </div>
+    <div class="vs">
+      <div class="opt"><h3>Renovate</h3><dl>
+        <dt>Build</dt><dd>${money(pr.cost)}</dd><dt>Time</dt><dd>${Math.round(pr.days/30)} mo</dd>
+        <dt>Ceiling</dt><dd>${money(G.RENO_CEIL)}</dd><dt>Margin</dt><dd class="${mr<0?'neg':'pos'}">${money(mr)}</dd></dl></div>
+      <div class="opt"><h3>Tear down</h3><dl>
+        <dt>Build</dt><dd>${money(pn.cost)}</dd><dt>Time</dt><dd>${Math.round(pn.days/30)} mo</dd>
+        <dt>Ceiling</dt><dd>${money(pnTop.value)}</dd><dt>Margin</dt><dd class="${mn<0?'neg':'pos'}">${money(mn)}</dd></dl></div>
+    </div>
+    <div class="row2"><button class="go ghost" data-a="reno">Renovate</button><button class="go" data-a="new">Tear down</button></div>
+    <div class="ft"><button class="pill" data-a="env" aria-pressed="${envOn}"><i></i>Envelope</button><button class="pill" data-a="sheet">Numbers</button></div>`;
+}
+function renderDesign(){
+  const reno = S.path === 'reno', p = plan(S.path, S.pick, S.dims), ck = checks(), ok = reno || allOk();
+  S.p = p;
+  const m = marginEst(p);
+  const dimsH = reno ? '' : `
+    <div class="dims">
+      ${stepH('w', 'Width', `${S.dims.w}′`, ck.w)}${stepH('d', 'Depth', `${S.dims.d}′`, ck.d)}
+      ${stepH('st', 'Floors', S.dims.st, ck.cov && ck.far)}${stepH('ceil', 'Ceilings', `${S.dims.ceil}′`, ck.h)}
+    </div>
+    <div class="grid">
+      ${cellH('Height', ftin(heightOf()), `of ${Z.h}′`, ck.h ? 'ok' : 'bad')}
+      ${cellH('Coverage', Math.round(S.dims.w*S.dims.d/G.LOT.area*100)+'%', `of ${Z.cov*100}%`, ck.cov ? 'ok' : 'bad')}
+      ${cellH('FAR', (p.ac/G.LOT.area).toFixed(2), `of ${Z.far}`, ck.far ? 'ok' : 'bad')}
+    </div>`;
+  const rows = ROWS.filter(r => !(reno && r[3] === false)).map(r => {
+    const t = S.pick[r[0]], o = r[2][t];
+    return `<div class="r"><div class="l"><b>${r[1]}</b><span>${o[0]}</span></div>
+      <div class="tier" role="group" aria-label="${r[1]}">${['Std','Fine','Bespoke'].map((n,i) => `<button data-a="pick" data-k="${r[0]}" data-t="${i}" aria-pressed="${i===t}">${n}</button>`).join('')}</div></div>`;
+  }).join('');
+  body.innerHTML = `
+    ${dimsH}
+    <div class="rows">${rows}</div>
+    <div class="grid">
+      ${cellH('Build', money(p.cost), `${nf(p.ac)} sf`)}
+      ${cellH('Value', money(p.value), reno && p.capped ? 'at the cap' : `${money(p.value/p.ac)}/sf`)}
+      ${cellH('Margin', money(m), `${Math.round(p.days/30)} months`, m < 0 ? 'bad' : 'ok')}
+    </div>
+    <div class="slider"><div class="note">Buyer appeal</div><div class="meter"><u style="width:${Math.min(100, appeal(p.qq)/appeal(110)*100)}%"></u></div></div>
+    ${reno ? '' : `<div class="ft"><button class="pill" data-a="arden" aria-pressed="${S.showArden}"><i></i>Try Arden</button><button class="pill" data-a="env" aria-pressed="${envOn}"><i></i>Envelope</button>${S.showArden && ardenFit ? `<span class="note"><b>${Math.round(ardenFit.w)}′ wide</b> on a ${bw}′ envelope</span>` : ''}</div>`}
+    <div class="row2"><button class="go ghost" data-a="back">Back</button><button class="go" data-a="ground" ${ok ? '' : 'disabled'}>${reno ? 'Start work' : 'Break ground'}</button></div>`;
+}
+function stepH(k, label, v, ok){ return `<div class="step ${ok ? '' : 'bad'}"><div class="k"><i></i>${label}</div><div class="ctl"><button data-a="dim" data-k="${k}" data-d="-1" aria-label="Less ${label.toLowerCase()}">−</button><div class="v">${v}</div><button data-a="dim" data-k="${k}" data-d="1" aria-label="More ${label.toLowerCase()}">+</button></div></div>`; }
+const PHASES_NEW = [[0,'Demolition'],[.06,'Piles and slab'],[.14,'Block walls'],[.42,'Trusses and roof deck'],[.52,'Plumbing, electrical, HVAC'],[.62,'Windows and stucco'],[.8,'Millwork, stone, kitchen'],[.92,'Pool, dock, landscape']];
+const PHASES_RENO = [[0,'Gut to the block'],[.18,'New roof'],[.32,'Plumbing, electrical, HVAC'],[.5,'Windows and stucco'],[.68,'Millwork, stone, kitchen'],[.88,'Pool, dock, landscape']];
+function phaseAt(t){ const L = S.path === 'reno' ? PHASES_RENO : PHASES_NEW; let n = L[0][1]; for (const [a, s] of L) if (t >= a) n = s; return n; }
+function renderBuild(){
+  body.innerHTML = `
+    <div><div class="note" id="bDay"></div><div class="phase" id="bPh"></div></div>
+    <div class="bar"><u id="bBar"></u></div>
+    <div class="grid" id="bGrid"></div>
+    <div class="ft"><button class="pill" data-a="fast" aria-pressed="${S.build.fast}"><i></i>Faster</button><button class="pill" data-a="env" aria-pressed="${envOn}"><i></i>Envelope</button></div>`;
+  updBuild();
+}
+function updBuild(){
+  if (!$('#bDay')) return;
+  $('#bDay').textContent = `Day ${nf(S.day)} of ${nf(S.p.days)}`;
+  $('#bPh').textContent = phaseAt(S.build.t);
+  $('#bBar').style.width = (S.build.t*100).toFixed(1)+'%';
+  $('#bGrid').innerHTML = cellH('Interest', money(S.c.interest), `${money(carry(S.p, S.day, false).interest)}/day`) + cellH('Taxes', money(S.c.tax), '') + cellH('Insurance', money(S.c.ins), '');
+}
+const COMPS = [['2024 build · 8,540 sf', 2356, 20123180], ['Renovated · 6,428 sf', 1635, 10510000], ['2008 · 4,731 sf', 1532, 7250000], ['1950 as-is · 3,038 sf', 2041, 6200000]];
+function renderSell(){
+  const s = S.sell, p = S.p, list = s.listed ? s.list : p.value*s.ratio, psf = list/p.ac, w = weekOdds(p, list);
+  const comps = COMPS.map(c => `<div class="comp"><span>${c[0]}</span><span>${money(c[2])}</span><span>$${nf(c[1])}/sf</span></div>`).join('');
+  const dots = Array.from({ length:Math.max(26, s.log.length) }, (_, i) => { const e = s.log[i]; return `<i class="${!e ? '' : e.offer ? 'of' : e.n >= 4 ? 's3' : e.n >= 2 ? 's2' : e.n >= 1 ? 's1' : ''}"></i>`; }).join('');
+  body.innerHTML = `
+    <div><div class="note">${s.listed ? `Listed · week ${s.wk}` : 'Set the list price'}</div>
+      <div class="big" id="sBig">${money(list)}<small>$${nf(psf)}/sf</small></div></div>
+    ${s.listed ? '' : `<div class="slider"><input type="range" min="85" max="130" step="1" value="${Math.round(s.ratio*100)}" data-a="ratio" aria-label="List price"></div>`}
+    <div class="grid">
+      ${cellH('Value', money(p.value), 'estimated')}
+      <div id="sShow">${showCell(w)}</div>
+      ${cellH('Carry', money(carry(p, 0, true).interest + carry(p, 0, true).tax + carry(p, 0, true).ins) , 'per day')}
+    </div>
+    ${s.listed ? `<div class="weeks" aria-label="Weeks on market">${dots}</div>` : `<div class="comps">${comps}<div class="comp" id="sMe">${meRow(list)}</div></div>`}
+    <div id="offerBox"></div>
+    ${s.listed ? `<div class="ft"><button class="pill" data-a="cut">Cut 3%</button><button class="pill" data-a="sheet">Numbers</button></div>` : `<button class="go" data-a="list">List it</button>`}`;
+  renderOffer();
+}
+function showCell(w){ return cellH('Showings', w.show < .25 ? 'None' : `${w.show.toFixed(1)}/wk`, w.r > 1.08 ? 'overpriced' : w.r < .96 ? 'bidding' : 'at market', w.show < 1 ? 'bad' : 'ok'); }
+function meRow(list){ return `<span>This house · ${nf(S.p.ac)} sf</span><span class="me">${money(list)}</span><span class="me">$${nf(list/S.p.ac)}/sf</span>`; }
+function updSell(){ const list = S.p.value*S.sell.ratio;
+  $('#sBig').innerHTML = `${money(list)}<small>$${nf(list/S.p.ac)}/sf</small>`; $('#sShow').innerHTML = showCell(weekOdds(S.p, list)); $('#sMe').innerHTML = meRow(list); }
+function renderOffer(){
+  const box = $('#offerBox'); if (!box) return; const o = S.sell.offer;
+  box.innerHTML = o ? `<div class="offer"><div class="note">Offer · week ${S.sell.wk}</div><div class="big">${money(o)}<small>${(o/S.sell.list*100).toFixed(1)}% of list</small></div>
+    <div class="row2"><button class="go ghost" data-a="pass">Pass</button><button class="go" data-a="accept">Accept</button></div></div>` : '';
+}
+function renderPL(){
+  const s = S.sell, sale = s.sold, sell = sale*G.SELL, land = landIn(), C = S.c;
+  const profit = sale - sell - land - S.p.cost - C.interest - C.tax - C.ins;
+  const equity = (land + S.p.cost)*(1-G.LTC);
+  body.innerHTML = `
+    <div><div class="note">Sold in week ${s.wk} · ${nf(S.day)} days in</div><div class="big ${profit < 0 ? 'neg' : 'pos'}">${money(profit)}<small>${Math.round(profit/equity*100)}% on equity</small></div></div>
+    <table class="pl">
+      <tr><td>Sale</td><td>${money(sale)}</td></tr>
+      <tr><td>Selling costs</td><td>${money(-sell)}</td></tr>
+      <tr><td>Land and closing</td><td>${money(-land)}</td></tr>
+      <tr><td>${S.path === 'reno' ? 'Renovation' : 'Teardown and build'}</td><td>${money(-S.p.cost)}</td></tr>
+      <tr><td>Interest</td><td>${money(-C.interest)}</td></tr>
+      <tr><td>Taxes</td><td>${money(-C.tax)}</td></tr>
+      <tr><td>Insurance and upkeep</td><td>${money(-C.ins)}</td></tr>
+      <tr class="tot"><td>Profit</td><td class="${profit < 0 ? 'neg' : 'pos'}">${money(profit)}</td></tr>
+    </table>
+    <button class="go" data-a="again">Play again</button>`;
+}
+
+/* ---------------- actions ---------------- */
+body.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const a = b.dataset.a;
+  if (a === 'env'){ envOn = !envOn; b.setAttribute('aria-pressed', envOn); return; }
+  if (a === 'sheet'){ $('#sheet').classList.add('on'); return; }
+  if (a === 'reno' || a === 'new'){ S.path = a; S.step = 'design'; envOn = a === 'new'; if (a === 'new'){ buildHouse(); } else buildYard(); scenePreview(); render(); return; }
+  if (a === 'dim'){ const k = b.dataset.k, d = +b.dataset.d, D = S.dims;
+    if (k === 'w') D.w = Math.max(30, Math.min(72, D.w + d*2));
+    if (k === 'd') D.d = Math.max(40, Math.min(210, D.d + d*4));
+    if (k === 'st') D.st = Math.max(1, Math.min(2, D.st + d));
+    if (k === 'ceil') D.ceil = Math.max(10, Math.min(12, D.ceil + d));
+    buildHouse(); scenePreview(); render(); return; }
+  if (a === 'pick'){ S.pick[b.dataset.k] = +b.dataset.t; if (S.path === 'new') buildHouse(); else buildYard(); scenePreview(); render(); return; }
+  if (a === 'arden'){ S.showArden = !S.showArden; if (S.showArden) loadArden().then(() => { scenePreview(); render(); }); scenePreview(); render(); return; }
+  if (a === 'back'){ S.step = 'lot'; S.path = null; S.showArden = false; envOn = true; scenePreview(); render(); return; }
+  if (a === 'ground'){ S.p = plan(S.path, S.pick, S.dims); S.step = 'build'; S.day = 0; S.build.t = 0; S.c = { interest:0, tax:0, ins:0 }; S.showArden = false;
+    if (S.path === 'reno') buildYard(); scenePreview(); render(); return; }
+  if (a === 'fast'){ S.build.fast = !S.build.fast; b.setAttribute('aria-pressed', S.build.fast); return; }
+  if (a === 'list'){ S.sell.listed = true; S.sell.list = Math.round(S.p.value*S.sell.ratio/5000)*5000; S.sell.wkT = 0; signM.map = signTex('FOR SALE'); signM.needsUpdate = true; forSale.visible = true; render(); return; }
+  if (a === 'cut'){ S.sell.list = Math.round(S.sell.list*.97/5000)*5000; render(); return; }
+  if (a === 'pass'){ S.sell.offer = null; S.sell.passed++; renderOffer(); return; }
+  if (a === 'accept'){ S.sell.sold = S.sell.offer; S.sell.offer = null; S.step = 'pl'; signM.map = signTex('SOLD'); signM.needsUpdate = true; render(); return; }
+  if (a === 'again'){ Object.assign(S, { step:'lot', path:null, dims:{ w:56, d:80, st:2, ceil:11 }, pick:pickAll(1), p:null, day:0, c:{ interest:0, tax:0, ins:0 },
+    build:{ t:0, fast:false }, sell:{ ratio:1, list:0, wk:0, log:[], offer:null, listed:false, passed:0, sold:0 } }); envOn = true; forSale.visible = false; scenePreview(); render(); }
+});
+body.addEventListener('input', e => { if (e.target.dataset.a === 'ratio'){ S.sell.ratio = +e.target.value/100; updSell(); } });
+$('#shX').onclick = () => $('#sheet').classList.remove('on');
+$('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.remove('on'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#sheet').classList.remove('on'); });
+
+/* ---------------- what the scene shows for each step ---------------- */
+let envOn = true, envAmt = 1;
+function scenePreview(){}
+function applyVis(){
+  const st = S.step, t = S.build.t, reno = S.path === 'reno', nw = S.path === 'new', ard = st === 'design' && S.showArden;
+  oldG.visible = st === 'lot' || reno || (nw && st === 'build' && t < .06);
+  oldG.position.y = nw && st === 'build' ? -Math.min(1, t/.06)*14 : 0;
+  oldDock.visible = st === 'lot' || (st === 'build' && (!reno || t < .88));
+  houseG.visible = nw && (st === 'design' ? !ard : st !== 'lot');
+  slab.visible = st !== 'build' || t > .06;
+  frameG.visible = st === 'build' && t > .14 && t < .8;
+  finG.visible = st === 'build' ? t > .62 : true;
+  yardG.visible = st === 'design' ? !ard : st === 'build' ? t > .92 : st !== 'lot';
+  arden.visible = ard;
+  lotOldLawn.visible = st === 'lot' || (st === 'build' && (reno ? t < .88 : t < .03));
+  lotLawn.visible = st === 'design' ? !ard : st === 'build' ? (reno ? t >= .88 : t > .95) : st !== 'lot';
+  restyleOld(reno && (st === 'design' || st === 'sell' || st === 'pl' || (st === 'build' && t > .18)) ? 1 : 0);
+  if (reno) oldG.children.forEach(c => { if (c.geometry === hipGeo) c.visible = !(st === 'build' && t > .1 && t < .18); });
+}
+/* the renovation: same footprint, new white stucco, new roof, wider glass */
+const oldGlass = oldG.children.filter(c => c.material === MAT.glassD);
+let oldK = -1, oldSig = '';
+function restyleOld(k){
+  const sig = k + ':' + S.pick.roof + ':' + S.pick.win; if (sig === oldSig) return; oldSig = sig;
+  oldWall.color.set(k ? 0xf6f3ec : 0xe9dfc9); oldTrim.color.set(k ? 0xf6f3ec : 0x8fa6ac);
+  const rk = S.pick.roof; oldRoof.color.set(!k ? 0x6d6a63 : rk === 1 ? 0x9aa0a3 : rk === 2 ? 0xe9e6de : 0x3c3f42); oldRoof.metalness = k && rk === 1 ? .5 : 0;
+  oldGlass.forEach(g => g.scale.set(k ? 1 + S.pick.win*.35 : 1, k ? 1.4 : 1, 1));
+  oldPool.visible = oldDeck.visible = oldDrive.visible = !k;
+}
+
+function stepBuild(dt){
+  const T = (S.path === 'reno' ? 16 : 24) / (S.build.fast ? 3 : 1);
+  S.build.t = Math.min(1, S.build.t + dt/T);
+  const d1 = Math.floor(S.build.t*S.p.days);
+  for (; S.day < d1; S.day++){ const c = carry(S.p, S.day, false); S.c.interest += c.interest; S.c.tax += c.tax; S.c.ins += c.ins; }
+  const t = S.build.t;
+  if (S.path === 'new'){
+    slab.scale.y = Math.max(.001, Math.min(1, (t-.06)/.08));
+    const ftop = S.houseTop;
+    clipF.constant = Math.max(0, Math.min(1, (t-.14)/.28))*ftop;
+    frameG.children.forEach(c => { if (c.userData.truss) c.visible = t > .42; });
+    clipS.constant = Math.max(0, Math.min(1, (t-.62)/.18))*(ftop+12);
+    glassM.emissiveIntensity = t > .8 ? Math.min(.35, (t-.8)*2) : 0;
+  }
+  if (S.build.t >= 1){ S.step = 'sell'; S.sell.ratio = 1; render(); } else updBuild();
+}
+function stepSell(dt){
+  const s = S.sell; if (!s.listed || s.offer || S.step !== 'sell') return;
+  s.wkT += dt; if (s.wkT < 1.1) return; s.wkT = 0;
+  s.wk++; for (let i=0;i<7;i++){ const c = carry(S.p, 0, true); S.c.interest += c.interest; S.c.tax += c.tax; S.c.ins += c.ins; S.day++; }
+  const w = weekOdds(S.p, s.list), stale = Math.max(0, (s.wk-26)*.003);
+  let n = 0, L = w.show; const e = Math.exp(-L); let pr = 1; do { n++; pr *= rnd(); } while (pr > e); n--;
+  let offer = null;
+  if (rnd() < w.pOffer){ offer = offerFor(S.p, s.list, rnd, stale); }
+  s.log.push({ n, offer:!!offer });
+  if (offer){ s.offer = offer; }
+  const y = body.scrollTop; renderSell(); body.scrollTop = y;
+}
+
+/* ---------------- camera, loop ---------------- */
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .06;
+controls.minDistance = 60; controls.maxDistance = 900; controls.maxPolarAngle = Math.PI*.46;
+controls.target.set(0, 4, 150);
+const isPhone = () => innerWidth < 641;
+const camEnd = () => isPhone() ? new THREE.Vector3(-70, 300, -170) : new THREE.Vector3(-110, 175, -150);
+const camStart = new THREE.Vector3(0, 900, 150);
+let intro = 0, introOn = true;
+controls.addEventListener('start', () => { introOn = false; });
+function resize(){
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w/h;
+  camera.fov = w < 641 ? 48 : 36;
+  camera.setViewOffset(w, h, w < 641 ? 0 : -Math.min(230, w*.16), w < 641 ? h*.24 : 0, w, h);   // keep the lot clear of the card
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const clock = new THREE.Clock();
+function tick(){
+  const dt = Math.min(clock.getDelta(), .05);
+  if (introOn){ intro = Math.min(1, intro + dt/5.6); camera.position.lerpVectors(camStart, camEnd(), ease(intro)); camera.lookAt(controls.target); if (intro >= 1) introOn = false; }
+  else controls.update();
+  waterTex.offset.x += dt*.0035; waterTex.offset.y += dt*.0012;
+  if (S.step === 'build') stepBuild(dt);
+  if (S.step === 'sell') stepSell(dt);
+  if (S.step === 'design' && S.path === 'new'){ clipS.constant = 200; glassM.emissiveIntensity = .12; slab.scale.y = 1; }
+  applyVis();
+  envAmt += ((envOn ? 1 : 0) - envAmt) * Math.min(1, dt*3);
+  env.visible = envAmt > .02; envFace.opacity = .05*envAmt; envTop.opacity = .1*envAmt; envEd.material.opacity = .85*envAmt;
+  renderer.render(scene, camera); placeTags();
+  requestAnimationFrame(tick);
+}
+setLoad(.8);
+render();
+requestAnimationFrame(() => { setLoad(1); document.body.classList.add('ready'); clock.getDelta(); tick(); });
+</script>
+
+</body></html>

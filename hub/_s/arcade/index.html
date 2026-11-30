@@ -1,0 +1,225 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADS Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1c2c;--night:#1d2b53;--dusk:#29366f;--sea:#3b5dc9;--sky:#41a6f6;--ice:#73eff7;--sun:#ffcd75;--gold:#f4b41a;--coral:#ef7d57;--plum:#5d275d;--leaf:#38b764;--deep:#257179;--slate:#333c57;--fog:#94b0c2;--white:#f4f4f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--white);font-family:"Pixelify Sans",ui-monospace,Menlo,monospace;font-size:18px;line-height:1.5;-webkit-font-smoothing:none}
+svg.px{display:block;width:100%;shape-rendering:crispEdges;image-rendering:pixelated}
+.drift{animation:drift 60s linear infinite}
+.drift2{animation:drift 90s linear infinite}
+.bob{animation:bob 1.6s steps(2) infinite}
+.float{animation:float 2.4s ease-in-out infinite}
+.float.d2{animation-delay:.8s}.float.d3{animation-delay:1.6s}
+.blink{animation:blink 1.2s steps(1) infinite}
+.sparkle{animation:blink 2.4s steps(1) infinite}
+.sparkle.s2{animation-delay:1.2s}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(200px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Silkscreen",ui-monospace,monospace;font-size:16px;letter-spacing:.06em;text-decoration:none;padding:16px 26px;border-radius:12px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .15s steps(2),box-shadow .15s steps(2)}
+.btn:hover{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.go{background:var(--sun);color:var(--ink)}
+.btn.alt{background:var(--white);color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto;padding:22px 24px 0;font-family:'Silkscreen',ui-monospace,monospace;font-size:13px;letter-spacing:.08em;text-align:center;color:var(--fog)">
+    <div>SCORE<br><span style="color:var(--white);font-size:16px">020260</span></div>
+    <div>BUILDS<br><span style="color:var(--white);font-size:16px">&times;20</span></div>
+    <div>WORLD<br><span style="color:var(--white);font-size:16px">PBC</span></div>
+    <div>TIME<br><span style="color:var(--white);font-size:16px">&infin;</span></div>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:56px 24px 8px;text-align:center">
+    <h1 style="font-family:'Pixelify Sans',ui-monospace,monospace;font-weight:700;font-size:clamp(44px,9vw,104px);line-height:.95;letter-spacing:.01em;color:var(--sun);text-shadow:5px 5px 0 var(--coral),10px 10px 0 var(--plum)">ABRAMS<br>DESIGN STUDIO</h1>
+    <p style="margin:30px auto 0;max-width:560px;font-size:21px;color:var(--white)">Websites, 3D models and renders. Built block by block.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:34px">
+      <a class="btn go" href="#levels">&#9654; PRESS START</a>
+      <a class="btn alt" href="mailto:jason@abramsds.com">INSERT COIN</a>
+    </div>
+  </div>
+  <svg class="px" viewBox="0 0 192 108" preserveAspectRatio="xMidYMax slice" style="height:clamp(300px,46vw,560px);margin-top:-6px" aria-hidden="true">
+    <defs>
+      <pattern id="dA" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#29366f"/><rect x="1" y="1" width="1" height="1" fill="#29366f"/></pattern>
+      <pattern id="dB" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#3b5dc9"/><rect x="1" y="1" width="1" height="1" fill="#3b5dc9"/></pattern>
+      <pattern id="dC" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#41a6f6"/><rect x="1" y="1" width="1" height="1" fill="#41a6f6"/></pattern>
+      <pattern id="dD" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#73eff7"/><rect x="1" y="1" width="1" height="1" fill="#73eff7"/></pattern>
+      <pattern id="sand" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#ffcd75"/><rect width="8" height="8" fill="#f4b41a"/><rect x="8" y="8" width="8" height="8" fill="#f4b41a"/></pattern>
+      <g id="gem"><rect x="1" y="0" width="2" height="1" fill="#f4f4f4"/><rect x="0" y="1" width="4" height="2" fill="#73eff7"/><rect x="1" y="3" width="2" height="1" fill="#41a6f6"/></g>
+    </defs>
+    <rect width="192" height="20" fill="#1d2b53"/>
+    <rect y="20" width="192" height="2" fill="url(#dA)"/>
+    <rect y="22" width="192" height="14" fill="#29366f"/>
+    <rect y="36" width="192" height="2" fill="url(#dB)"/>
+    <rect y="38" width="192" height="12" fill="#3b5dc9"/>
+    <rect y="50" width="192" height="2" fill="url(#dC)"/>
+    <rect y="52" width="192" height="10" fill="#41a6f6"/>
+    <rect y="62" width="192" height="2" fill="url(#dD)"/>
+    <rect y="64" width="192" height="8" fill="#73eff7"/>
+    <g fill="#ffcd75"><rect x="146" y="26" width="8" height="2"/><rect x="143" y="28" width="14" height="2"/><rect x="141" y="30" width="18" height="8"/><rect x="143" y="38" width="14" height="2"/><rect x="146" y="40" width="8" height="2"/></g>
+    <g fill="#f4f4f4"><rect x="144" y="30" width="3" height="2"/></g>
+    <g class="drift" fill="#f4f4f4"><rect x="18" y="14" width="26" height="4"/><rect x="22" y="11" width="10" height="3"/><rect x="30" y="9" width="8" height="5"/><rect x="18" y="18" width="26" height="1" fill="#94b0c2"/><rect x="96" y="30" width="18" height="3"/><rect x="100" y="28" width="8" height="2"/><rect x="96" y="33" width="18" height="1" fill="#94b0c2"/></g>
+    <g class="drift2" fill="#f4f4f4"><rect x="60" y="20" width="14" height="3"/><rect x="63" y="18" width="6" height="2"/><rect x="170" y="12" width="20" height="3"/><rect x="174" y="10" width="8" height="2"/></g>
+    <g fill="#333c57"><rect x="0" y="69" width="192" height="3"/><rect x="8" y="65" width="4" height="4"/><rect x="14" y="63" width="3" height="6"/><rect x="40" y="66" width="6" height="3"/><rect x="128" y="64" width="3" height="5"/><rect x="133" y="66" width="5" height="3"/><rect x="172" y="65" width="4" height="4"/></g>
+    <rect y="72" width="192" height="14" fill="#3b5dc9"/>
+    <rect y="72" width="192" height="1" fill="#41a6f6"/>
+    <g fill="#f4f4f4"><rect class="sparkle" x="12" y="78" width="3" height="1"/><rect class="sparkle s2" x="58" y="75" width="2" height="1"/><rect class="sparkle" x="138" y="81" width="3" height="1"/><rect class="sparkle s2" x="176" y="76" width="2" height="1"/></g>
+    <g><rect x="126" y="75" width="6" height="2" fill="#f4f4f4"/><rect x="122" y="77" width="16" height="2" fill="#f4f4f4"/><rect x="124" y="79" width="12" height="1" fill="#333c57"/><rect x="127" y="75" width="2" height="1" fill="#41a6f6"/></g>
+    <g><rect x="32" y="62" width="2" height="24" fill="#5d275d"/><rect x="33" y="66" width="1" height="20" fill="#8b5a2b"/>
+      <g fill="#38b764"><rect x="26" y="58" width="14" height="2"/><rect x="22" y="60" width="8" height="2"/><rect x="36" y="60" width="8" height="2"/><rect x="20" y="62" width="4" height="2"/><rect x="42" y="62" width="4" height="2"/><rect x="30" y="56" width="6" height="2"/></g>
+      <g fill="#257179"><rect x="22" y="61" width="8" height="1"/><rect x="36" y="61" width="8" height="1"/><rect x="20" y="63" width="4" height="1"/><rect x="42" y="63" width="4" height="1"/></g>
+      <rect x="31" y="60" width="2" height="2" fill="#ef7d57"/></g>
+    <g><rect x="164" y="54" width="2" height="32" fill="#5d275d"/><rect x="165" y="58" width="1" height="28" fill="#8b5a2b"/>
+      <g fill="#38b764"><rect x="158" y="50" width="14" height="2"/><rect x="154" y="52" width="8" height="2"/><rect x="168" y="52" width="8" height="2"/><rect x="152" y="54" width="4" height="2"/><rect x="174" y="54" width="4" height="2"/><rect x="162" y="48" width="6" height="2"/></g>
+      <g fill="#257179"><rect x="154" y="53" width="8" height="1"/><rect x="168" y="53" width="8" height="1"/><rect x="152" y="55" width="4" height="1"/><rect x="174" y="55" width="4" height="1"/></g></g>
+    <g><rect x="74" y="56" width="48" height="3" fill="#f4f4f4"/><rect x="76" y="59" width="44" height="1" fill="#94b0c2"/>
+      <rect x="80" y="60" width="36" height="11" fill="#f4f4f4"/><rect x="84" y="62" width="12" height="7" fill="#73eff7"/><rect x="100" y="62" width="12" height="7" fill="#73eff7"/><rect x="84" y="62" width="12" height="1" fill="#f4f4f4" opacity=".6"/>
+      <rect x="74" y="71" width="48" height="2" fill="#f4f4f4"/><rect x="76" y="73" width="44" height="1" fill="#94b0c2"/>
+      <rect x="80" y="74" width="36" height="12" fill="#41a6f6"/><rect x="80" y="74" width="2" height="12" fill="#1a1c2c"/><rect x="97" y="74" width="2" height="12" fill="#1a1c2c"/><rect x="114" y="74" width="2" height="12" fill="#1a1c2c"/>
+      <rect x="86" y="76" width="7" height="10" fill="#ef7d57"/><rect x="91" y="80" width="1" height="2" fill="#ffcd75"/>
+      <rect x="102" y="76" width="9" height="1" fill="#73eff7"/></g>
+    <rect y="86" width="192" height="3" fill="#38b764"/>
+    <rect y="89" width="192" height="1" fill="#257179"/>
+    <rect y="90" width="192" height="18" fill="url(#sand)"/>
+    <rect y="90" width="192" height="1" fill="#ef7d57" opacity=".5"/>
+    <g class="bob"><rect x="53" y="74" width="6" height="2" fill="#f4b41a"/><rect x="52" y="76" width="8" height="1" fill="#f4b41a"/><rect x="54" y="77" width="4" height="3" fill="#ffcd75"/><rect x="56" y="78" width="1" height="1" fill="#1a1c2c"/><rect x="53" y="80" width="6" height="4" fill="#3b5dc9"/><rect x="55" y="80" width="2" height="1" fill="#f4b41a"/><rect x="52" y="80" width="1" height="2" fill="#ffcd75"/><rect x="59" y="80" width="1" height="2" fill="#ffcd75"/><rect x="60" y="79" width="1" height="4" fill="#94b0c2"/><rect x="54" y="84" width="1" height="2" fill="#1a1c2c"/><rect x="57" y="84" width="1" height="2" fill="#1a1c2c"/></g>
+    <g class="float"><use href="#gem" x="64" y="62"/></g>
+    <g class="float d2"><use href="#gem" x="70" y="58"/></g>
+    <g class="float d3"><use href="#gem" x="136" y="60"/></g>
+    <g class="float"><use href="#gem" x="142" y="64"/></g>
+  </svg>
+</header>
+
+<style>
+.levels{background:var(--ink);padding:88px 24px 96px}
+.levels .wrap{max-width:1100px;margin:0 auto;text-align:center}
+.levels h2,.pw h2,.hs h2{font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.05;color:var(--sun);text-shadow:4px 4px 0 var(--plum)}
+.levels .lead{margin:16px auto 0;max-width:520px;color:var(--fog)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;text-align:left}
+.lvl{position:relative;background:var(--slate);border:4px solid var(--ink);border-radius:12px;box-shadow:0 0 0 4px var(--dusk),0 10px 0 4px var(--night);padding:30px 26px 30px;display:flex;flex-direction:column;transition:transform .2s steps(3)}
+.lvl:hover{transform:translateY(-6px)}
+.lvl .tag{font-family:"Silkscreen",ui-monospace,monospace;font-size:13px;letter-spacing:.1em;color:var(--ice)}
+.lvl h3{font-weight:700;font-size:34px;line-height:1.1;margin-top:10px;color:var(--white)}
+.lvl p{margin-top:12px;color:var(--fog);font-size:18px}
+.lvl svg{width:64px;height:64px;margin-bottom:22px}
+.lvl .stars{margin-top:auto;padding-top:22px;font-family:"Silkscreen",ui-monospace,monospace;font-size:16px;letter-spacing:.2em;color:var(--gold)}
+.lvl.boss{background:var(--plum)}
+.lvl.boss .tag{color:var(--sun)}
+@media (max-width:860px){.grid3{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;text-align:center}.lvl{align-items:center}}
+</style>
+<section class="levels" id="levels">
+  <div class="wrap">
+    <h2>SELECT YOUR LEVEL</h2>
+    <p class="lead">Three ways in. Every one built by hand.</p>
+    <div class="grid3">
+      <article class="lvl">
+        <svg class="px" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="11" fill="#1a1c2c"/><rect x="2" y="3" width="12" height="8" fill="#41a6f6"/><rect x="2" y="3" width="12" height="2" fill="#73eff7"/><rect x="4" y="7" width="5" height="1" fill="#f4f4f4"/><rect x="4" y="9" width="3" height="1" fill="#ffcd75"/><rect x="6" y="13" width="4" height="1" fill="#1a1c2c"/><rect x="4" y="14" width="8" height="1" fill="#1a1c2c"/></svg>
+        <span class="tag">LEVEL 1</span>
+        <h3>Refresh</h3>
+        <p>A full website, redrawn from the ground up and tuned for the phone first.</p>
+        <span class="stars">&#9733;&#9734;&#9734;</span>
+      </article>
+      <article class="lvl">
+        <svg class="px" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="2" fill="#f4f4f4"/><rect x="3" y="5" width="10" height="4" fill="#f4f4f4"/><rect x="4" y="6" width="3" height="2" fill="#73eff7"/><rect x="9" y="6" width="3" height="2" fill="#73eff7"/><rect x="2" y="9" width="12" height="1" fill="#f4f4f4"/><rect x="3" y="10" width="10" height="4" fill="#41a6f6"/><rect x="3" y="10" width="1" height="4" fill="#1a1c2c"/><rect x="12" y="10" width="1" height="4" fill="#1a1c2c"/><rect x="6" y="11" width="2" height="3" fill="#ef7d57"/><rect x="1" y="14" width="14" height="1" fill="#38b764"/></svg>
+        <span class="tag">LEVEL 2</span>
+        <h3>Signature</h3>
+        <p>The site, plus a 3D model of your project and finished renders to show it off.</p>
+        <span class="stars">&#9733;&#9733;&#9734;</span>
+      </article>
+      <article class="lvl boss">
+        <svg class="px" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="2" height="2" fill="#ffcd75"/><rect x="7" y="2" width="2" height="2" fill="#ffcd75"/><rect x="12" y="4" width="2" height="2" fill="#ffcd75"/><rect x="2" y="6" width="12" height="6" fill="#f4b41a"/><rect x="3" y="7" width="2" height="2" fill="#ffcd75"/><rect x="7" y="8" width="2" height="2" fill="#ef7d57"/><rect x="11" y="7" width="2" height="2" fill="#73eff7"/><rect x="2" y="12" width="12" height="2" fill="#ef7d57"/></svg>
+        <span class="tag">FINAL LEVEL</span>
+        <h3>Flagship</h3>
+        <p>Signature, plus the whole Meezon Plas client side: pick, place and see every finish.</p>
+        <span class="stars">&#9733;&#9733;&#9733;</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.pw{background:var(--dusk);padding:88px 24px;position:relative}
+.pw .wrap{max-width:1100px;margin:0 auto;text-align:center}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.pu{background:var(--night);border:3px solid var(--ink);border-radius:12px;padding:28px 18px 26px;display:flex;flex-direction:column;align-items:center}
+.pu svg{width:56px;height:56px}
+.pu h3{font-family:"Silkscreen",ui-monospace,monospace;font-weight:700;font-size:16px;letter-spacing:.08em;margin-top:18px;color:var(--sun)}
+.pu p{margin-top:8px;font-size:17px;color:var(--fog)}
+@media (max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.grid4{grid-template-columns:1fr;max-width:320px;margin-left:auto;margin-right:auto}}
+</style>
+<section class="pw">
+  <div class="wrap">
+    <h2>POWER-UPS</h2>
+    <div class="grid4">
+      <div class="pu"><svg class="px float" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="10" height="12" fill="#1a1c2c"/><rect x="3" y="2" width="8" height="9" fill="#41a6f6"/><rect x="3" y="2" width="8" height="2" fill="#73eff7"/><rect x="6" y="11" width="2" height="1" fill="#94b0c2"/></svg><h3>LANDINGS</h3><p>Sites that feel made for one brand only.</p></div>
+      <div class="pu"><svg class="px float d2" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#f4f4f4"/><rect x="3" y="3" width="8" height="4" fill="#ef7d57"/><rect x="3" y="8" width="5" height="1" fill="#1a1c2c"/><rect x="3" y="10" width="3" height="1" fill="#94b0c2"/></svg><h3>CARDS</h3><p>Printed pieces with weight you can feel.</p></div>
+      <div class="pu"><svg class="px float d3" viewBox="0 0 14 14" aria-hidden="true"><rect x="6" y="1" width="2" height="2" fill="#f4f4f4"/><rect x="3" y="3" width="8" height="2" fill="#f4f4f4"/><rect x="2" y="5" width="5" height="6" fill="#94b0c2"/><rect x="7" y="5" width="5" height="6" fill="#f4f4f4"/><rect x="3" y="11" width="8" height="2" fill="#333c57"/></svg><h3>3D MODELS</h3><p>Walk the house before it's built.</p></div>
+      <div class="pu"><svg class="px float" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="3" width="12" height="9" fill="#1a1c2c"/><rect x="2" y="4" width="10" height="7" fill="#29366f"/><rect x="2" y="8" width="10" height="3" fill="#38b764"/><rect x="8" y="5" width="2" height="2" fill="#ffcd75"/><rect x="4" y="6" width="3" height="2" fill="#f4f4f4"/><rect x="5" y="1" width="4" height="2" fill="#1a1c2c"/></svg><h3>RENDERS</h3><p>Finished images, believable down to the light.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hs{background:var(--ink);padding:88px 24px}
+.hs .wrap{max-width:760px;margin:0 auto;text-align:center}
+.board{margin-top:44px;border:4px solid var(--slate);border-radius:12px;padding:12px 28px;text-align:left}
+.row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px dashed var(--slate);font-family:"Silkscreen",ui-monospace,monospace;font-size:15px;letter-spacing:.06em}
+.row:last-child{border-bottom:0}
+.row .rk{width:48px;color:var(--coral)}
+.row .nm{flex:1;color:var(--white)}
+.row .ct{color:var(--ice)}
+.hs .stats{display:flex;justify-content:center;gap:56px;margin-top:48px}
+.hs .stats b{display:block;font-size:56px;line-height:1;color:var(--sun);text-shadow:4px 4px 0 var(--plum)}
+.hs .stats span{font-family:"Silkscreen",ui-monospace,monospace;font-size:13px;letter-spacing:.1em;color:var(--fog)}
+@media (max-width:560px){.board{padding:6px 16px}.row{flex-wrap:wrap;justify-content:center;text-align:center;gap:4px 12px}.row .rk{width:auto}.row .nm{flex:0 0 100%}.hs .stats{gap:32px}}
+</style>
+<section class="hs">
+  <div class="wrap">
+    <h2>HIGH SCORES</h2>
+    <div class="board">
+      <div class="row"><span class="rk">1ST</span><span class="nm">15 RENWICK</span><span class="ct">NYC</span></div>
+      <div class="row"><span class="rk">2ND</span><span class="nm">333 E 82ND</span><span class="ct">NYC</span></div>
+      <div class="row"><span class="rk">3RD</span><span class="nm">126 E 86TH ST</span><span class="ct">NYC</span></div>
+      <div class="row"><span class="rk">4TH</span><span class="nm">101 E 2ND ST</span><span class="ct">NYC</span></div>
+      <div class="row"><span class="rk">5TH</span><span class="nm">271 SEABREEZE AVE</span><span class="ct">PBC</span></div>
+    </div>
+    <div class="stats">
+      <div><b>20</b><span>YEARS DESIGN</span></div>
+      <div><b>11</b><span>YEARS MARKETING</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cont{background:var(--plum);padding:96px 24px 88px;text-align:center}
+.cont h2{font-weight:700;font-size:clamp(44px,8vw,88px);line-height:1;color:var(--white);text-shadow:5px 5px 0 var(--ink)}
+.cont .count{display:block;font-size:clamp(64px,10vw,120px);line-height:1;margin-top:18px;color:var(--sun);text-shadow:5px 5px 0 var(--ink)}
+.cont .acts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px}
+.foot{background:var(--ink);padding:28px 24px;text-align:center;font-family:"Silkscreen",ui-monospace,monospace;font-size:13px;letter-spacing:.1em;color:var(--fog)}
+.foot a{color:var(--sun);text-decoration:none}
+</style>
+<section class="cont">
+  <h2>CONTINUE?</h2>
+  <span class="count blink">9</span>
+  <div class="acts">
+    <a class="btn go" href="mailto:jason@abramsds.com">YES, LET'S BUILD</a>
+  </div>
+</section>
+<footer class="foot">ABRAMS DESIGN STUDIO &middot; <a href="https://abramsdesign.studio">ABRAMSDESIGN.STUDIO</a></footer>
+
+</body>
+</html>
+
+</body></html>

@@ -1,0 +1,12 @@
+/* Halyard Roofing Co. (made-up brand) shared tokens */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+:root{
+  --ink:#0D171E;--slate:#24323B;--stone:#8D8A82;--limestone:#ECE6DB;--paper:#F6F2EA;
+  --copper:#B87444;--copper-hi:#D9955F;--sea:#A9BDB6;
+  --line:rgba(13,23,30,.14);--line-d:rgba(246,242,234,.16);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --ui:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
