@@ -1502,6 +1502,8 @@ header .mark svg{height:19px;width:calc(19px*2.994);overflow:visible;stroke:curr
 .iq-l{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--pencil)}
 .iq-l span{color:var(--graphite)}
 #inqForm button:disabled{opacity:.6;cursor:default}
+/* Nov 29: texting consent for carrier registration, sits right above the send button */
+.iq-sms{margin:-4px 0 0;font-size:13px;line-height:1.55;color:var(--faint);max-width:52ch}
 @keyframes iqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.iq-done{animation:none}}
 /* Nov 13: on phones each offer shows one lead project, the rest behind tabs */
@@ -2089,7 +2091,11 @@ header nav a.opt:hover{color:var(--graphite)}
           <div class="f"><label for="iq-name">Name</label><input id="iq-name" name="name" autocomplete="name"></div>
           <div class="f"><label for="iq-mail">Email</label><input id="iq-mail" name="email" type="email" autocomplete="email" required></div>
         </div>
-        <div class="f"><label for="iq-site">Current website</label><input id="iq-site" name="website" inputmode="url" placeholder="yourbusiness.com"></div>
+        <div class="two">
+          <div class="f"><label for="iq-site">Current website</label><input id="iq-site" name="website" inputmode="url" placeholder="yourbusiness.com"></div>
+          <div class="f"><label for="iq-tel">Phone <small>(optional)</small></label><input id="iq-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <p class="iq-sms">By adding your phone number, you agree to receive text messages from Abrams Design Studio about your inquiry. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.</p>
         <div class="iq-hp" aria-hidden="true"><label for="iq-nick">Nickname</label><input id="iq-nick" name="nickname" tabindex="-1" autocomplete="off"></div>
         <button type="submit" class="pill pd">Let&rsquo;s bring your preview to life</button>
         <p class="msg" id="iqMsg" role="alert" hidden></p>
