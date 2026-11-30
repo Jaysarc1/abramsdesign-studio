@@ -184,6 +184,16 @@
    "source": "/haroldsoffer",
    "destination": "/haroldsoffer/",
    "permanent": false
+  },
+  {
+   "source": "/bighoss",
+   "destination": "/bighoss/",
+   "permanent": false
+  },
+  {
+   "source": "/bighossfullsite",
+   "destination": "/bighossfullsite/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -418,6 +428,22 @@
   {
    "source": "/haroldsoffer/:f*",
    "destination": "/landings/haroldsoffer/:f*"
+  },
+  {
+   "source": "/bighoss/",
+   "destination": "/landings/bighoss/"
+  },
+  {
+   "source": "/bighoss/:f*",
+   "destination": "/landings/bighoss/:f*"
+  },
+  {
+   "source": "/bighossfullsite/",
+   "destination": "/landings/bighoss/full.html"
+  },
+  {
+   "source": "/bighossfullsite/:f*",
+   "destination": "/landings/bighoss/:f*"
   },
   {
    "source": "/((?!(?:b|img|play|mini|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
@@ -1023,6 +1049,42 @@
     {
      "key": "Referrer-Policy",
      "value": "no-referrer"
+    }
+   ]
+  },
+  {
+   "source": "/bighoss/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bighoss",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bighossfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bighossfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
     }
    ]
   }
