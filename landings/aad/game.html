@@ -66,7 +66,7 @@ body.walking .stats{display:flex}
 .snd:hover{background:#fff;transform:translateY(-1px)}
 .snd svg{width:19px;height:19px}
 .snd .x{display:none}.snd.off .x{display:inline}.snd.off .w{display:none}
-body.sheet .snd{background:transparent;border-color:rgb(255 234 209/.5);color:var(--cream)}
+body.insheet .snd{background:transparent;border-color:rgb(255 234 209/.5);color:var(--cream)}
 .vol{position:relative}
 .vp{position:absolute;right:0;top:56px;width:240px;padding:20px;display:grid;gap:18px;background:rgb(251 250 246/.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(7 41 66/.1);border-radius:16px;box-shadow:0 26px 50px -26px rgb(7 41 66/.45)}
 .vp[hidden]{display:none}
@@ -150,8 +150,8 @@ body.sheet .snd{background:transparent;border-color:rgb(255 234 209/.5);color:va
 .sheet.on{opacity:1;pointer-events:auto}
 .sheet .in{padding-top:clamp(96px,13vh,132px);padding-bottom:64px;max-width:1240px;margin:0 auto}
 .back{position:fixed;z-index:9;left:max(var(--side),env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + var(--bandh) + 18px);display:none;align-items:center;gap:12px;color:var(--cream);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-body.sheet .back{display:inline-flex}
-body.sheet .mark{visibility:hidden}
+body.insheet .back{display:inline-flex}
+body.insheet .mark{visibility:hidden}
 .back i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgb(255 234 209/.45);transition:background .3s,border-color .3s}
 .back svg{width:18px;height:18px;transition:transform .35s var(--ease)}
 .back:hover i{background:rgb(255 234 209/.08);border-color:var(--pink-hi)}
@@ -572,7 +572,7 @@ function renderPack(){
 let callT=null;function call(txt,ms){const c=$('call');c.textContent=txt;c.classList.add('on');clearTimeout(callT);callT=setTimeout(()=>c.classList.remove('on'),ms||1000)}
 let toastT=null;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function show(id,on){$(id).classList.toggle('hide',!on)}
-function openPack(on){document.body.classList.toggle('sheet',on);$('pack').classList.toggle('on',on);if(on)renderPack()}
+function openPack(on){document.body.classList.toggle('insheet',on);$('pack').classList.toggle('on',on);if(on)renderPack()}
 
 /* ---------- flow ---------- */
 let routeSeed=Math.floor(Math.random()*1e6)+7;
@@ -665,7 +665,7 @@ function update(dt){
   // camera
   const p=at(G.s);const narrow=W<760;
   let ox=0,oy=0;
-  if(G.mode==='walk'||G.mode==='done'){oy=-H*.12/Z}
+  if(G.mode==='walk'){oy=-H*.12/Z}
   else{if(narrow)oy=H*.22/Z;else ox=W*.17/Z}
   const k=1-Math.exp(-dt*(G.mode==='walk'?5:2.4));
   G.cam.x=lerp(G.cam.x,p.x+ox,k);G.cam.y=lerp(G.cam.y,p.y+oy,k);
@@ -816,7 +816,7 @@ let firstTap=true;
 function anyTap(){if(firstTap){firstTap=false;audio()}}
 document.addEventListener('pointerdown',anyTap,{capture:true});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
-document.addEventListener('keydown',e=>{if((e.code==='Space'||e.key===' ')&&G.mode==='walk'){e.preventDefault();anyTap();tap()}if(e.key==='Escape'&&document.body.classList.contains('sheet'))openPack(false)});
+document.addEventListener('keydown',e=>{if((e.code==='Space'||e.key===' ')&&G.mode==='walk'){e.preventDefault();anyTap();tap()}if(e.key==='Escape'&&document.body.classList.contains('insheet'))openPack(false)});
 $('walk').addEventListener('click',startWalk);
 $('again').addEventListener('click',()=>{goHome();setTimeout(startWalk,60)});
 $('toHome').addEventListener('click',()=>{sfx('tick');goHome()});
