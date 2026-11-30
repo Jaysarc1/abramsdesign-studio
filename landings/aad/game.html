@@ -516,9 +516,9 @@ function buildRoute(sd){
     while(acc+d>=ST){const t=(ST-acc)/d;px0+=(qx-px0)*t;py0+=(qy-py0)*t;P.push([px0,py0]);d=Math.hypot(qx-px0,qy-py0);acc=0}acc+=d}
   const L=(P.length-1)*ST;
   // moments along the way
-  const ev=[],tr=[];let s=360;
+  const ev=[],tr=[];let s=640;
   const kinds=['sniff','sniff','squirrel','hi','sniff','puddle','squirrel','sniff','hi','puddle'];
-  let ki=Math.floor(rnd()*kinds.length);
+  let ki=0;
   while(s<L-320){
     let k=kinds[ki++%kinds.length];const side=rnd()<.5?-1:1;
     const e={s,type:k,side,state:0,sub:k==='sniff'?['hydrant','palm','mailbox'][Math.floor(rnd()*3)]:k==='hi'?DOGS[Math.floor(rnd()*DOGS.length)].id:null,t:0,res:null};
@@ -718,7 +718,7 @@ function draw(){
       const [a,b]=W2S(p.x+p.nx*16*side,p.y+p.ny*16*side);g.globalAlpha=(1-age)*.55;drawPaw(g,a,b,Math.max(5,11*Z),Math.atan2(p.ty,p.tx)+Math.PI/2,G.mud>0&&age<.4?'#8a6a4a':'#072942')}
     g.restore()}
   // start and finish pins
-  {const p=at(0),[a,b]=W2S(p.x,p.y);pin(g,a,b,'home')}
+  {const p=at(0),[a,b]=W2S(p.x-p.tx*96,p.y-p.ty*96);pin(g,a,b,'home')}
   {const p=at(R2.L),[a,b]=W2S(p.x,p.y);pin(g,a,b,'sandy')}
   // treats
   R2.tr.forEach(t=>{const p=at(t.s),[a,b]=W2S(p.x,p.y);if(a<-30||a>W+30||b<-30||b>H+30)return;
@@ -779,9 +779,9 @@ function drawEvent(g,e){
   if(e.type==='hi'){const bob=Math.sin(G.t*5+e.s)*2;badge(g,IMG[e.sub],a,b+bob,R*.78,'#e2897a',false)}
   if(e.type==='squirrel'){
     const d=e.s-G.s,lead=dogSpeed()*1.25;let prog;
-    if(e.state===0)prog=-1;else if(e.state===1)prog=clamp(1-d/lead,0,1)*2-1;else prog=e.res==='perfect'||e.res==='good'?1+e.t*2:clamp(1-e.t*.6,-.2,1);
+    if(e.state===0)prog=-1;else if(e.state===1)prog=clamp(1-d/lead,0,1)*2-1;else prog=1+e.t*2.2;
     const q=at(e.s+34),cxw=q.x+q.nx*e.side*prog*-90,cyw=q.y+q.ny*e.side*prog*-90,[c,dd]=W2S(cxw,cyw);
-    if(prog<4)squirrel(g,c,dd,11*s,Math.atan2(-q.ny*e.side,-q.nx*e.side),G.t);
+    if(prog<3.2)squirrel(g,c,dd,11*s,Math.atan2(-q.ny*e.side,-q.nx*e.side),G.t);
     [a,b]=[c,dd];
   }
   if(e.state===1){const pw=at(e.s),[la,lb]=W2S(pw.x,pw.y);const lx=e.type==='squirrel'?a:la+(a-la)*.5,ly=Math.min(b,lb)-(e.type==='puddle'?R+26:R+30);
