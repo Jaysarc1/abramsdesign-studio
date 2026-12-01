@@ -240,7 +240,6 @@ header.hero p.say{animation:bh-rise 1.4s cubic-bezier(.2,.7,.1,1) 1.85s both}
   </div>
   <div class="wrap">
     <h1 class="hl">Broken metal, <em>fixed for good.</em></h1>
-    <p class="say">Welding, repair and custom fabrication: gates, equipment, stairs and any other metals that came apart.</p>
   </div>
 </header>
 <script>(()=>{const v=document.querySelector('.hero-vid'),b=document.getElementById('snd');if(!v||!b)return;let on=false;function set(s){on=s;v.muted=!s;b.classList.toggle('off',!s);b.setAttribute('aria-pressed',String(!s));b.setAttribute('aria-label',s?'Mute sound':'Turn sound on');if(s&&v.ended){v.currentTime=0;v.play().catch(()=>{})}}const first=e=>{removeEventListener('pointerdown',first,true);if(e.target.closest&&e.target.closest('#snd'))return;set(true)};addEventListener('pointerdown',first,true);b.addEventListener('click',()=>set(!on))})();</script>
