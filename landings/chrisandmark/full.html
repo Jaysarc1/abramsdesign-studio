@@ -1,0 +1,426 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chris and Mark Screens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: the hero is a pool cage seen from inside, looking out on an abstract lanai through a torn screen that gets re-screened; the page below is built in enclosure panels. */
+:root{
+  --deep:#0a2c31;     /* pool at dusk */
+  --deep-2:#0f3a40;
+  --aqua:#8fe0d5;     /* lit water */
+  --sun:#f4f1ea;      /* sun-bleached deck */
+  --alu:#9fabad;      /* aluminum frame */
+  --ink:#0c1a1c;
+  --band:#1a4a51; --band-ink:#d4f1ec;
+  --f-display:"Archivo","Arial Black",Arial,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--deep);color:var(--sun);font-family:var(--f-body);font-size:17px;line-height:1.6;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--band-ink) 35%,transparent);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* hero: inside the cage */
+.hero{position:relative;overflow:hidden;min-height:min(820px,92vh);display:flex;flex-direction:column;isolation:isolate}
+.frame{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.frame i{position:absolute;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#7f8b8d,#c3cccd 45%,#6f7b7d);opacity:.55}
+.frame i:nth-child(1){left:16.6%}.frame i:nth-child(2){left:50%}.frame i:nth-child(3){left:83.3%}
+.frame b{position:absolute;left:0;right:0;top:62%;height:6px;background:linear-gradient(180deg,#c3cccd,#6f7b7d);opacity:.5}
+nav{padding-block:26px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo span{color:var(--aqua)}
+nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;opacity:.75;transition:opacity .3s}nav ul a:hover{opacity:1}
+.hero .copy{flex:1;display:flex;align-items:flex-end;padding-block:40px 70px}
+.hero h1{margin:0;font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(50px,9vw,138px);line-height:.88;letter-spacing:-.045em;max-width:9ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--aqua);font-weight:300}
+.hero p{max-width:40ch;font-size:clamp(17px,1.5vw,20px);color:#cfe3e0;margin:26px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.facts li{border-radius:12px;padding:9px 14px;background:rgba(10,44,49,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(143,224,213,.28);font-size:14px}
+.facts b{color:var(--aqua);font-weight:600}
+
+/* sections */
+section{padding-block:104px}
+h2{font-family:var(--f-display);font-variation-settings:"wdth" 118;font-weight:700;font-size:clamp(36px,5vw,70px);line-height:.95;letter-spacing:-.04em;margin:14px 0 18px;text-wrap:balance;max-width:16ch}
+.lead{color:#b9cfcc;max-width:54ch;margin:0}
+
+/* panels */
+.panels{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border:7px solid #556063;border-radius:4px;background:#556063;gap:7px}
+.panel{background:var(--deep-2);padding:36px 28px 34px;display:flex;flex-direction:column;gap:12px;min-height:340px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(244,241,234,.07) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,rgba(244,241,234,.07) 0 1px,transparent 1px 6px);transition:opacity .8s}
+.panel:hover::before{opacity:.25}
+.panel > *{position:relative}
+.panel .mono{color:var(--aqua)}
+.panel h3{font-family:var(--f-display);font-variation-settings:"wdth" 112;font-weight:700;font-size:27px;line-height:1.05;letter-spacing:-.02em;margin:auto 0 4px}
+.panel p{margin:0;color:#b9cfcc;font-size:15px}
+
+/* mesh table */
+.specs{background:var(--sun);color:var(--ink)}
+.specs .lead{color:#40565a}
+.specs .mono{color:#2b7c78}
+.rows{margin-top:52px;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:150px 1fr 1.3fr;gap:28px;align-items:center;padding-block:26px;border-bottom:1px solid rgba(12,26,28,.18)}
+.swatch{width:120px;height:72px;border-radius:12px;background-color:#26383b}
+.sw1{background-image:repeating-linear-gradient(0deg,#cfd8d9 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,#cfd8d9 0 1px,transparent 1px 5.5px)}
+.sw2{background-image:repeating-linear-gradient(0deg,#cfd8d9 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#cfd8d9 0 1px,transparent 1px 4px)}
+.sw3{background-image:repeating-linear-gradient(0deg,#e5ecec 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,#e5ecec 0 2px,transparent 2px 8px)}
+.row h3{margin:0;font-family:var(--f-display);font-variation-settings:"wdth" 110;font-weight:700;font-size:24px;letter-spacing:-.02em}
+.row h3 small{display:block;font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.06em;color:#2b7c78;margin-top:4px}
+.row p{margin:0;color:#40565a;font-size:16px}
+
+/* twice */
+.twice .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.years{display:flex;align-items:center;gap:18px;font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(46px,7vw,104px);letter-spacing:-.05em;line-height:1}
+.years span:last-child{color:var(--aqua)}
+.years .line{flex:1;height:2px;min-width:40px;background:repeating-linear-gradient(90deg,var(--alu) 0 8px,transparent 8px 14px);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.1,1) .3s}
+.pre .line{transform:scaleX(0)}
+.twice blockquote{margin:0;font-size:clamp(20px,2vw,26px);line-height:1.45;font-weight:400}
+.twice cite{display:block;margin-top:18px;font-style:normal}
+
+/* voices */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.voice{border-radius:12px;padding:34px 32px;background:var(--deep-2);box-shadow:inset 0 0 0 1px rgba(143,224,213,.16)}
+.voice p{margin:0 0 22px;font-size:19px;line-height:1.5}
+.voice .mono{color:var(--aqua)}
+.big{font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;line-height:1.02;margin-top:44px;max-width:22ch}
+
+/* quote */
+.quote{background:linear-gradient(180deg,var(--deep) 0%,#0f4a52 100%);text-align:center}
+.quote h2{margin-inline:auto}
+.quote .lead{margin-inline:auto}
+.phone{display:block;margin:44px auto 0;font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(30px,8vw,96px);white-space:nowrap;letter-spacing:-.04em;line-height:1;color:var(--aqua);text-decoration:none}
+.mail{display:block;margin-top:14px;font-family:var(--f-mono);font-size:15px;color:#cfe3e0}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{font:600 15px/1 var(--f-body);border:0;border-radius:12px;padding:16px 24px;cursor:pointer;text-decoration:none;background:var(--aqua);color:var(--ink);transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.btn.line{background:transparent;color:var(--sun);box-shadow:inset 0 0 0 1.5px rgba(244,241,234,.5)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.towns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:54px auto 0;padding:0;list-style:none;max-width:900px}
+.towns li{border-radius:12px;padding:8px 14px;font-size:14px;box-shadow:inset 0 0 0 1px rgba(143,224,213,.25);color:#cfe3e0}
+
+footer{padding-block:40px;border-top:1px solid rgba(143,224,213,.14)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#9fb8b5}
+
+[data-r]{transition:opacity 1.2s ease,transform 1.3s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+[data-r].pre{opacity:0;transform:translateY(32px)}
+
+@media (max-width:1000px){
+  .panels{grid-template-columns:repeat(2,1fr)}
+  .twice .wrap{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  nav ul{display:none}
+  nav .wrap{justify-content:center}
+  .hero{min-height:auto;text-align:center}
+  .hero .copy{padding-block:120px 60px}
+  .hero h1{margin-inline:auto}
+  .hero p{margin-inline:auto}
+  .facts{justify-content:center}
+  section{padding-block:76px;text-align:center}
+  h2,.lead{margin-inline:auto}
+  .panels{grid-template-columns:1fr}
+  .panel{min-height:0;align-items:center;padding:34px 24px}
+  .panel h3{margin-top:14px}
+  .row{grid-template-columns:1fr;justify-items:center;gap:12px}
+  .years{justify-content:center}
+  .voices{grid-template-columns:1fr}
+  .big{margin-inline:auto}
+  footer .wrap{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){[data-r],.years .line{transition:none}}
+
+/* hero: an abstract lanai seen through the cage screen. One panel starts torn, the bugs and an anole find it, new mesh rolls in, and the view clears. */
+.lanai{position:absolute;inset:0;width:100%;height:100%;z-index:-3;display:block}
+html.cms-seq .lanai{filter:brightness(.74) saturate(.72);transition:filter 1.8s ease}
+html.cms-seq.cms-clean .lanai{filter:none}
+.ln-sway{animation:lnsway 7s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes lnsway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.ln-wav{animation:lnwav 11s linear infinite}
+@keyframes lnwav{to{transform:translateX(160px)}}
+.scr{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+.hero{touch-action:pan-y}
+.tearmsg{position:absolute;left:0;top:0;z-index:0;transform:translate(-50%,-50%);margin:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.1,1);font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(26px,2.6vw,40px);line-height:1;letter-spacing:-.03em;color:var(--sun);text-shadow:0 2px 22px rgba(4,20,24,.45);white-space:nowrap}
+.tearmsg.on{opacity:1}
+.tearmsg.off{opacity:0;transform:translate(-50%,-50%) scale(.94)}
+html.cms-seq .hero h1,html.cms-seq .hero .copy p,html.cms-seq .hero .facts{opacity:0;transform:translateY(26px)}
+html.cms-seq.cms-go .hero h1,html.cms-seq.cms-go .hero .copy p,html.cms-seq.cms-go .hero .facts{opacity:1;transform:none;transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.2,.7,.1,1)}
+html.cms-seq.cms-go .hero .copy p{transition-delay:.55s}
+html.cms-seq.cms-go .hero .facts{transition-delay:1s}
+.facts .st{display:inline-flex;gap:3px;margin-right:9px;vertical-align:-2px}
+.facts .st svg{width:15px;height:15px;fill:#f4c95d}
+@media (max-width:760px){
+  .frame i:nth-child(1){display:block;left:4%}
+  .frame i:nth-child(3){display:block;left:calc(96% - 7px)}
+  .frame i:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){.ln-sway,.ln-wav{animation:none}}
+</style>
+
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<header class="hero" id="top">
+  <script>document.documentElement.classList.add('cms-seq')</script>
+  <svg class="lanai" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ln-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2930"/><stop offset=".42" stop-color="#11505a"/><stop offset=".63" stop-color="#2d837f"/><stop offset=".74" stop-color="#93c6b3"/></linearGradient><radialGradient id="ln-sun" cx="1250" cy="650" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd8a3" stop-opacity=".6"/><stop offset=".35" stop-color="#f3ba8a" stop-opacity=".2"/><stop offset="1" stop-color="#f3ba8a" stop-opacity="0"/></radialGradient><linearGradient id="ln-pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc6b8"/><stop offset="1" stop-color="#0c525c"/></linearGradient><linearGradient id="ln-shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06222a" stop-opacity=".66"/><stop offset=".58" stop-color="#06222a" stop-opacity="0"/></linearGradient><path id="ln-leaf" d="M0 0C52-44 138-50 214 12C150-16 86-14 44 8 26 16 11 11 0 0Z"/><g id="ln-crown"><use href="#ln-leaf" transform="rotate(-62)"/><use href="#ln-leaf" transform="rotate(-28)"/><use href="#ln-leaf" transform="rotate(6)"/><use href="#ln-leaf" transform="rotate(38)"/><use href="#ln-leaf" transform="scale(-1 1) rotate(-58)"/><use href="#ln-leaf" transform="scale(-1 1) rotate(-24)"/><use href="#ln-leaf" transform="scale(-1 1) rotate(10)"/><use href="#ln-leaf" transform="scale(-1 1) rotate(42)"/><use href="#ln-leaf" transform="rotate(-95) scale(.7)"/></g></defs><rect width="1600" height="900" fill="url(#ln-sky)"/><rect width="1600" height="900" fill="url(#ln-sun)"/><path d="M688 700C700 600 716 500 736 392L746 394C728 500 712 600 700 700Z" fill="#1d5d5e"/><g class="ln-sway" style="transform-origin:741px 393px;animation-delay:1.6s"><use href="#ln-crown" fill="#1d5d5e" transform="translate(741 393) scale(0.62)"/></g><path fill="#0d3c41" d="M0 700V598Q46 548 104 584Q150 520 226 574Q286 538 338 586Q392 552 446 590Q520 560 574 598Q640 574 700 604Q770 584 830 606Q900 580 964 600Q1030 566 1096 594Q1160 556 1236 588Q1300 548 1372 584Q1440 540 1508 578Q1560 556 1600 572V700Z"/><path d="M318 720C330 560 356 400 372 252L386 254C374 400 350 560 342 720Z" fill="#082a2d"/><g class="ln-sway" style="transform-origin:379px 252px;animation-delay:0s"><use href="#ln-crown" fill="#082a2d" transform="translate(379 252) scale(1.15)"/></g><path d="M1228 720C1214 520 1192 330 1162 152L1178 150C1206 330 1230 520 1254 720Z" fill="#072629"/><g class="ln-sway" style="transform-origin:1170px 150px;animation-delay:0.9s"><use href="#ln-crown" fill="#072629" transform="translate(1170 150) scale(1.42)"/></g><path d="M1440 720C1462 580 1494 450 1522 332L1536 336C1510 452 1478 582 1462 720Z" fill="#0a2f32"/><g class="ln-sway" style="transform-origin:1529px 334px;animation-delay:2.3s"><use href="#ln-crown" fill="#0a2f32" transform="translate(1529 334) scale(0.95)"/></g><rect y="688" width="1600" height="30" fill="#d7cebf" opacity=".92"/><path d="M980 688L1010 650H1112L1124 688M1010 650L988 612" fill="none" stroke="#0a2c30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect y="718" width="1600" height="182" fill="url(#ln-pool)"/><g class="ln-wav" fill="none" stroke="#e9fffb" stroke-opacity=".28" stroke-width="2"><path d="M-320 748 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0 q40 -6 80 0 t80 0"/><path d="M-320 778 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0 q40 -7 80 0 t80 0"/><path d="M-320 812 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0 q40 -8 80 0 t80 0"/><path d="M-320 848 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0 q40 -9 80 0 t80 0"/><path d="M-320 884 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0 q40 -10 80 0 t80 0"/></g><rect width="1600" height="900" fill="url(#ln-shade)"/></svg>
+  <canvas class="scr" id="scr" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <canvas class="scr" id="scr2" aria-hidden="true"></canvas>
+  <p class="tearmsg" id="tearmsg" aria-hidden="true">Bugs getting in?</p>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">Chris <span>&amp;</span> Mark Screens</a>
+      <ul>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#mesh-guide">Mesh</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#quote">Free quote</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="copy">
+    <div class="wrap">
+      <h1>Back to sitting <em>outside.</em></h1>
+      <p>Pool enclosures, lanais, windows and doors, screened and rescreened by Chris and his son.</p>
+      <ul class="facts">
+        <li class="stars"><span class="st" role="img" aria-label="Five stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.7l-6.3 3.7 1.6-7.1L1.9 9.5l7.2-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.7l-6.3 3.7 1.6-7.1L1.9 9.5l7.2-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.7l-6.3 3.7 1.6-7.1L1.9 9.5l7.2-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.7l-6.3 3.7 1.6-7.1L1.9 9.5l7.2-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.7l-6.3 3.7 1.6-7.1L1.9 9.5l7.2-.7z"/></svg></span>on Google</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section id="screens">
+  <div class="wrap">
+    <span class="mono" style="color:var(--aqua)" data-r>Four kinds of screen</span>
+    <h2 data-r style="--d:.1s">Every opening between you and the yard.</h2>
+    <p class="lead" data-r style="--d:.2s">New builds and repairs, measured on site and built to fit what you already have.</p>
+    <div class="panels">
+      <article class="panel" data-r><span class="mono">Enclosure</span><h3>Pool cages</h3><p>New enclosures and full rescreens, with sagging or torn panels replaced and the frame checked over.</p></article>
+      <article class="panel" data-r style="--d:.12s"><span class="mono">Lanai</span><h3>Patios and lanais</h3><p>Screen rooms that let you sit out at dusk without feeding the mosquitoes.</p></article>
+      <article class="panel" data-r style="--d:.24s"><span class="mono">Openings</span><h3>Windows and doors</h3><p>Screens of any size built on site, plus new screen doors for the front entry or the pool.</p></article>
+      <article class="panel" data-r style="--d:.36s"><span class="mono">Edges</span><h3>Railings and fencing</h3><p>Standard and decorative railings, new fencing or a replacement run.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="specs" id="mesh-guide">
+  <div class="wrap">
+    <span class="mono" data-r>Mesh count, explained</span>
+    <h2 data-r style="--d:.1s">Not all screen is the same screen.</h2>
+    <p class="lead" data-r style="--d:.2s">Mesh is sold by strands per inch. The right count depends on who's out there with you: bugs, pets or both.</p>
+    <div class="rows">
+      <div class="row" data-r><div class="swatch sw1" aria-hidden="true"></div><h3>Standard<small>18 × 14 per inch</small></h3><p>The everyday pool and patio screen. Clear view, good airflow, keeps out mosquitoes and flies.</p></div>
+      <div class="row" data-r style="--d:.12s"><div class="swatch sw2" aria-hidden="true"></div><h3>No-see-um<small>20 × 20 per inch</small></h3><p>A tighter weave for the tiny biting gnats that come off the water and the canals at sunset.</p></div>
+      <div class="row" data-r style="--d:.24s"><div class="swatch sw3" aria-hidden="true"></div><h3>Pet screen<small>heavy vinyl-coated</small></h3><p>Thicker strands that stand up to claws and paws on doors and low panels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="twice">
+  <div class="wrap">
+    <div class="years pre-host" data-r aria-label="2012 to today"><span>2012</span><span class="line" aria-hidden="true"></span><span>now</span></div>
+    <div data-r style="--d:.2s">
+      <span class="mono" style="color:var(--aqua)">Some clients call twice</span>
+      <blockquote style="margin-top:16px">“They did a wonderful job rescreening our pool enclosure. This is the second time they did the rescreening for us. The first time was in 2012.”</blockquote>
+      <cite class="mono" style="color:#9fb8b5">Sheila E., Google review</cite>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <span class="mono" style="color:var(--aqua)" data-r>Twelve reviews, twelve five-stars</span>
+    <div class="voices">
+      <article class="voice" data-r><p>Chris and Mark built and installed a new screen enclosure for our backyard and a new screen door for our front entry. Everything looks great, sturdy and luxurious. They delivered as promised.</p><span class="mono">Victoria M., Google review</span></article>
+      <article class="voice" data-r style="--d:.15s"><p>Chris and his son did an exceptional job of installing new windows, screens and a door in our lanai! I truly am impressed and happy that we can now enjoy this space fully!</p><span class="mono">Michael W., Google review</span></article>
+    </div>
+    <p class="big" data-r style="--d:.2s">“Responded immediately and got the work done quickly.”</p>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <span class="mono" style="color:var(--aqua)" data-r>Free quote</span>
+    <h2 data-r style="--d:.1s">Tell us what tore.</h2>
+    <p class="lead" data-r style="--d:.2s">Call for a free quote on a repair, a rescreen or a new enclosure.</p>
+    <div data-r style="--d:.3s">
+      <a class="phone" id="phone" href="tel:+15617531853">(561) 753-1853</a>
+      <span class="mail">info@cmscreens.com</span>
+      <div class="btns"><a class="btn" href="tel:+15617531853">Call for a quote</a><button class="btn line" id="copy" type="button">Copy number</button></div>
+    </div>
+    <ul class="towns" data-r style="--d:.4s">
+      <li>West Palm Beach</li><li>Wellington</li><li>Lake Worth</li><li>Boynton Beach</li><li>Delray Beach</li><li>Boca Raton</li><li>Palm Beach</li><li>North Palm Beach</li><li>Jupiter</li><li>Tequesta</li><li>Hobe Sound</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Chris and Mark Screens, Inc.</span><span>Screens for Palm Beach and Martin County</span></div></footer>
+
+<script>
+(()=>{
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c=document.getElementById('copy');
+  c.addEventListener('click',()=>{const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy number',1800)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('phone'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+    try{navigator.clipboard.writeText('(561) 753-1853').then(done,()=>{sel();done()})}catch(e){sel();done()}});
+  if(rm||!('IntersectionObserver' in window))return;
+  const els=[...document.querySelectorAll('[data-r]')];const vh=innerHeight;
+  els.forEach(e=>{if(e.getBoundingClientRect().top>vh*.92)e.classList.add('pre')});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('pre');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>e.classList.contains('pre')&&io.observe(e));
+})();
+
+  // the screen: a torn panel, a few visitors, new mesh, then the view clears
+  (()=>{
+    const hero=document.getElementById('top'),cv=document.getElementById('scr'),ctx=cv.getContext('2d'),cv2=document.getElementById('scr2'),ctx2=cv2.getContext('2d'),msg=document.getElementById('tearmsg'),R=document.documentElement;
+    const S0=3.1,S1=4.9,C1=6.3,GO=5.1;
+    let C=ctx,W=0,H=0,dpr=1,P,T,oldC,newC,railY=0,L=46,t=0,last=0,run=false,vis=true,ptr=null,flags={};
+    const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+    const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+    function layer(haze,line,c){const o=document.createElement('canvas');o.width=W*dpr;o.height=H*dpr;const x=o.getContext('2d');x.scale(dpr,dpr);x.fillStyle='rgba('+c+','+haze+')';x.fillRect(0,0,W,H);x.fillStyle=line;for(let i=0;i<W;i+=6)x.fillRect(i,0,1,H);for(let j=0;j<H;j+=6)x.fillRect(0,j,W,1);return o}
+    function geom(){
+      const r=hero.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);if(!W||!H)return;
+      dpr=Math.min(2,devicePixelRatio||1);cv.width=cv2.width=W*dpr;cv.height=cv2.height=H*dpr;
+      const mob=W<=760;railY=H*.62+3;L=mob?34:46;
+      P=mob?{x0:W*.04+7,x1:W*.96-7,y0:0,y1:H*.62}:{x0:W*.166+7,x1:W*.5,y0:0,y1:H*.62};
+      const pw=P.x1-P.x0,ph=P.y1-P.y0;let cx=(P.x0+P.x1)/2,cy=ph*.55,rx=pw*.38,ry=ph*.33;
+      if(mob){const h=hero.querySelector('h1').getBoundingClientRect();rx=pw*.42;ry=Math.min(ph*.3,130);cy=Math.max(ry+70,Math.min(h.top-r.top+h.height/2,P.y1-ry-10))}
+      const g=seeded(11),n=26,pts=[];
+      for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(g()-.5)*.14,k=i%2?.6+g()*.22:.86+g()*.18;pts.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k])}
+      const st=[];pts.forEach((p,i)=>{const q=pts[(i+1)%n];for(let j=0;j<3;j++){const u=g(),x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u,dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy)||1;st.push({x,y,nx:dx/d,ny:dy/d,l:6+g()*16,ph:g()*6.28})}});
+      T={cx,cy,rx,ry,pts,st};
+      msg.style.left=cx+'px';msg.style.top=cy+'px';
+      oldC=layer(.46,'rgba(170,182,176,.2)','8,24,26');newC=layer(.1,'rgba(232,242,238,.13)','8,30,33');
+    }
+    function tearPath(c){c.moveTo(T.pts[0][0],T.pts[0][1]);for(let i=1;i<T.pts.length;i++)c.lineTo(T.pts[i][0],T.pts[i][1]);c.closePath()}
+    function comp(k){if(k<1){ctx.globalAlpha=1-k;ctx.drawImage(oldC,0,0,W,H)}if(k>0){ctx.globalAlpha=k;ctx.drawImage(newC,0,0,W,H)}ctx.globalAlpha=1}
+
+    // bugs: some find the tear and come through; the rest stay outside once it's mended
+    const g2=seeded(5),bugs=[],inn=[];
+    for(let i=0;i<6;i++)bugs.push({x:0,y:0,vx:0,vy:0,ph:g2()*6.28,tx:0,ty:0,nt:0,init:false});
+    function bug(x,y,s,vx,vy,ph,a){
+      const c=C;c.save();c.translate(x,y);c.rotate(Math.atan2(vy,vx||.01));c.globalAlpha=a;
+      const f=Math.abs(Math.sin(t*46+ph));c.fillStyle='rgba(226,240,238,.55)';
+      c.beginPath();c.ellipse(-s*.2,-s*.9*f,s*1.05,s*.42*f+.2,-.3,0,7);c.ellipse(-s*.2,s*.9*f,s*1.05,s*.42*f+.2,.3,0,7);c.fill();
+      c.fillStyle='#0a1517';c.beginPath();c.ellipse(0,0,s*1.35,s*.62,0,0,7);c.fill();c.restore()
+    }
+    function outside(dt){
+      bugs.forEach(b=>{
+        if(!b.init){b.x=W*(.1+g2()*.8);b.y=H*(.08+g2()*.5);b.init=true}
+        if(t>b.nt){b.nt=t+1.5+g2()*2.5;b.tx=W*(.06+g2()*.88);b.ty=H*(.06+g2()*.56)}
+        let tx=b.tx,ty=b.ty;
+        if(t<S0&&T){tx=T.cx+(g2()-.5)*T.rx;ty=T.cy+(g2()-.5)*T.ry}
+        else if(ptr&&t>C1){tx=ptr.x+Math.cos(t*2+b.ph)*26;ty=ptr.y+Math.sin(t*2.6+b.ph)*20}
+        b.vx+=((tx-b.x)*.9+(g2()-.5)*260)*dt;b.vy+=((ty-b.y)*.9+(g2()-.5)*260)*dt;
+        const sp=Math.hypot(b.vx,b.vy),mx=150;if(sp>mx){b.vx*=mx/sp;b.vy*=mx/sp}
+        b.vx*=1-1.2*dt;b.vy*=1-1.2*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+        if(ptr&&t>C1&&Math.hypot(b.x-ptr.x,b.y-ptr.y)<12){b.vx+=(g2()-.5)*400;b.vy-=120}
+        bug(b.x,b.y,1.6,b.vx,b.vy,b.ph,.9)
+      })
+    }
+    function inside(dt){
+      [.8,1.5,2.2].forEach((at,i)=>{if(t>=at&&!flags['b'+i]&&T){flags['b'+i]=1;const a=g2()*6.28;inn.push({x:T.cx+Math.cos(a)*T.rx*.3,y:T.cy+Math.sin(a)*T.ry*.3,vx:Math.cos(a)*(50+g2()*40),vy:Math.sin(a)*(40+g2()*30)-20,z:0,ph:g2()*6.28})}});
+      for(let i=inn.length-1;i>=0;i--){const b=inn[i];b.z+=dt*.6;b.vx+=(g2()-.5)*300*dt;b.vy+=(g2()-.5)*300*dt;b.x+=b.vx*dt*(1+b.z);b.y+=b.vy*dt*(1+b.z);
+        bug(b.x,b.y,1.8+b.z*3.4,b.vx,b.vy,b.ph,Math.min(1,b.z*4));
+        if(b.x<-60||b.x>W+60||b.y<-60||b.y>H+60||b.z>3)inn.splice(i,1)}
+    }
+
+    // the anole: runs the rail, flashes its dewlap at the tear, bolts when the roller shows up
+    const an={x:0,d:-1,gait:0,flash:0,mode:'in',next:C1+9,stop:0,init:false};
+    function lizard(x,y,d,gait,flash){
+      const c=C;c.save();c.translate(x,y);c.scale(d,1);c.lineCap='round';c.strokeStyle='#4f9a42';c.fillStyle='#57a547';
+      const w=Math.sin(gait*.5)*.6;
+      for(let i=0;i<9;i++){const u0=i/9,u1=(i+1)/9,px=u=>-L*.26-u*L*1.1,py=u=>Math.sin(u*3.2+w)*L*.06*u;c.lineWidth=L*.08*(1-u0)+.7;c.beginPath();c.moveTo(px(u0),py(u0));c.lineTo(px(u1),py(u1));c.stroke()}
+      c.lineWidth=L*.04;c.strokeStyle='#4a9340';
+      [[L*.16,1],[-L*.2,-1]].forEach(([lx,ph])=>{[-1,1].forEach(sd=>{const s=Math.sin(gait)*ph*sd;c.beginPath();c.moveTo(lx,sd*L*.05);c.lineTo(lx+s*L*.06+L*.02,sd*L*.14);c.lineTo(lx+s*L*.1+L*.06,sd*L*.17);c.stroke()})});
+      if(flash>0){c.fillStyle='#ef6a3c';c.beginPath();c.ellipse(L*.3,L*.07,L*.075*flash,L*.08*flash,0,0,7);c.fill();c.fillStyle='#57a547'}
+      c.beginPath();c.ellipse(0,0,L*.3,L*.085,0,0,7);c.fill();
+      c.beginPath();c.ellipse(L*.37,0,L*.12,L*.068,0,0,7);c.moveTo(L*.44,-L*.05);c.lineTo(L*.55,0);c.lineTo(L*.44,L*.05);c.fill();
+      c.strokeStyle='#3f7f35';c.lineWidth=1.2;c.beginPath();c.moveTo(-L*.26,0);c.lineTo(L*.3,0);c.stroke();
+      c.fillStyle='#0b1a12';c.beginPath();c.arc(L*.41,-L*.035,L*.018+.6,0,7);c.fill();c.restore()
+    }
+    function anole(dt){
+      if(!an.init){an.x=W+L*1.6;an.init=true}
+      const scared=ptr&&Math.hypot(ptr.x-an.x,ptr.y-railY)<130;
+      if(an.mode==='in'){const stopX=t<C1?Math.min(W-L*2,T.cx+T.rx*.35):an.stop;const v=(t%.7)<.5?(t<C1?660:560):0;
+        if(an.x>stopX){an.x-=v*dt;an.gait+=v*dt*.16}else{an.mode='wait';an.wt=t}
+        if(scared&&t>C1)an.mode='out'}
+      else if(an.mode==='wait'){const k=t-an.wt;an.flash=k>.3&&k<1.1?Math.sin((k-.3)/.8*Math.PI):0;
+        if((t<C1&&t>S0+.2)||(t>C1&&k>3.2)||(scared&&t>C1)){an.mode='out';an.flash=0}}
+      else if(an.mode==='out'){an.d=1;const v=320;an.x+=v*dt;an.gait+=v*dt*.16;if(an.x>W+L*1.8){an.mode='gone'}}
+      else if(an.mode==='gone'&&t>an.next){an.mode='in';an.d=-1;an.x=W+L*1.6;an.stop=W*(.56+Math.random()*.3);an.next=t+16+Math.random()*8}
+      if(an.mode!=='gone')lizard(an.x,railY,an.d,an.gait,an.flash)
+    }
+
+    function dent(){
+      const p=ptr,Rr=88;
+      ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(p.x,p.y,Rr,0,7);ctx.clip('evenodd');ctx.drawImage(newC,0,0,W,H);ctx.restore();
+      ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,Rr,0,7);ctx.clip();ctx.fillStyle='rgba(8,30,33,.1)';ctx.fillRect(p.x-Rr,p.y-Rr,Rr*2,Rr*2);
+      ctx.strokeStyle='rgba(232,242,238,.15)';ctx.lineWidth=1;ctx.beginPath();
+      const off=(x,y)=>{const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy)||1,f=d<Rr?7*Math.pow(1-d/Rr,2):0;return[x+dx/d*f,y+dy/d*f]};
+      for(let x=Math.floor((p.x-Rr)/6)*6;x<=p.x+Rr;x+=6){let s=1;for(let y=p.y-Rr;y<=p.y+Rr;y+=4){const q=off(x+.5,y);s?ctx.moveTo(q[0],q[1]):ctx.lineTo(q[0],q[1]);s=0}}
+      for(let y=Math.floor((p.y-Rr)/6)*6;y<=p.y+Rr;y+=6){let s=1;for(let x=p.x-Rr;x<=p.x+Rr;x+=4){const q=off(x,y+.5);s?ctx.moveTo(q[0],q[1]):ctx.lineTo(q[0],q[1]);s=0}}
+      ctx.stroke();const gl=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,Rr);gl.addColorStop(0,'rgba(255,255,255,.07)');gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.fillRect(p.x-Rr,p.y-Rr,Rr*2,Rr*2);ctx.restore()
+    }
+
+    function draw(dt){
+      if(!T)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      const sheet=t<S0?P.y0:t>S1?P.y1:P.y0+(P.y1-P.y0)*ease((t-S0)/(S1-S0)),clean=ease(clamp((t-S1)/(C1-S1)));
+      C=ctx;outside(dt);
+      if(t>C1&&ptr)dent();else if(t>C1)ctx.drawImage(newC,0,0,W,H);else{
+        ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(P.x0,P.y0,P.x1-P.x0,P.y1-P.y0);ctx.clip('evenodd');comp(clean);ctx.restore();
+        if(sheet>P.y0){ctx.save();ctx.beginPath();ctx.rect(P.x0,P.y0,P.x1-P.x0,sheet-P.y0);ctx.clip();ctx.drawImage(newC,0,0,W,H);ctx.restore()}
+        if(sheet<P.y1){ctx.save();ctx.beginPath();ctx.rect(P.x0,sheet,P.x1-P.x0,P.y1-sheet);ctx.clip();
+          ctx.save();ctx.beginPath();ctx.rect(P.x0,sheet,P.x1-P.x0,P.y1-sheet);tearPath(ctx);ctx.clip('evenodd');comp(0);ctx.restore();
+          ctx.strokeStyle='rgba(200,208,200,.5)';ctx.lineWidth=.9;ctx.beginPath();
+          T.st.forEach(s=>{const wv=Math.sin(t*2.2+s.ph)*3,ex=s.x+s.nx*s.l-s.ny*wv,ey=s.y+s.ny*s.l+s.nx*wv;ctx.moveTo(s.x,s.y);ctx.quadraticCurveTo(s.x+s.nx*s.l*.5,s.y+s.ny*s.l*.5,ex,ey)});ctx.stroke();
+          ctx.strokeStyle='rgba(205,214,205,.28)';ctx.lineWidth=1;ctx.beginPath();tearPath(ctx);ctx.stroke();ctx.restore()}
+      }
+      ctx2.setTransform(dpr,0,0,dpr,0,0);ctx2.clearRect(0,0,W,H);C=ctx2;
+      if(t>S0-.2&&t<S1+.5){const ctx=ctx2,sheet=t<S0?P.y0:t>S1?P.y1:P.y0+(P.y1-P.y0)*ease((t-S0)/(S1-S0)),a=clamp((t-S0+.2)/.3)*clamp((S1+.5-t)/.4),x=P.x0+16,y=sheet;ctx.globalAlpha=a;
+          const gr=ctx.createLinearGradient(0,y-14,0,y);gr.addColorStop(0,'rgba(232,245,240,0)');gr.addColorStop(1,'rgba(232,245,240,.32)');ctx.fillStyle=gr;ctx.fillRect(P.x0,y-14,P.x1-P.x0,14);
+          ctx.fillStyle='rgba(240,250,246,.7)';ctx.fillRect(P.x0,y-1,P.x1-P.x0,1.2);
+          ctx.lineCap='round';ctx.strokeStyle='#8fe0d5';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+36,y-28);ctx.stroke();
+          ctx.fillStyle='#e2e8e8';ctx.strokeStyle='#4f5d60';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();ctx.stroke();
+          const sa=sheet/8;ctx.beginPath();ctx.moveTo(x+Math.cos(sa)*7,y+Math.sin(sa)*7);ctx.lineTo(x-Math.cos(sa)*7,y-Math.sin(sa)*7);ctx.stroke();ctx.globalAlpha=1}
+      inside(dt);anole(dt);C=ctx;
+    }
+    function tick(now){
+      if(!run)return;const dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;
+      if(t>.5&&!flags.m){flags.m=1;msg.classList.add('on')}
+      if(t>3.4&&!flags.mo){flags.mo=1;msg.classList.add('off')}
+      if(t>S1&&!flags.c){flags.c=1;R.classList.add('cms-clean')}
+      if(t>GO&&!flags.g){flags.g=1;R.classList.add('cms-go')}
+      draw(dt);requestAnimationFrame(tick)
+    }
+    function go(){const want=vis&&!document.hidden;if(want&&!run){run=true;last=performance.now();requestAnimationFrame(tick)}else if(!want)run=false}
+    const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    geom();
+    if(rm){t=C1+1;R.classList.add('cms-clean','cms-go');msg.style.display='none';const st=()=>{geom();if(T){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.drawImage(newC,0,0,W,H)}};st();addEventListener('resize',st);return}
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});
+    hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});
+    hero.addEventListener('pointerleave',()=>{ptr=null});
+    let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(geom,120)});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(geom);
+    document.addEventListener('visibilitychange',go);
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()}).observe(hero);
+    setTimeout(go,250);
+  })();
+</script>
+
+<script>
+/* the wordmark lines up with the hero text's left edge */
+(()=>{const l=document.querySelector('nav .logo'),h=document.querySelector('.hero h1');if(!l||!h)return;
+function al(){l.style.marginLeft='';if(innerWidth<=760)return;const d=h.getBoundingClientRect().left-l.getBoundingClientRect().left;if(Math.abs(d)>.5)l.style.marginLeft=Math.max(0,d)+'px'}
+al();addEventListener('resize',al);if(document.fonts)document.fonts.ready.then(al);addEventListener('load',al)})();
+</script>
+
+</body></html>

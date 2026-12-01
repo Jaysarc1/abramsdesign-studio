@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1824"/><stop offset=".62" stop-color="#143247"/><stop offset="1" stop-color="#1d4660"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11293a"/><stop offset="1" stop-color="#07111a"/>
+    </linearGradient>
+    <linearGradient id="drive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3a50"/><stop offset="1" stop-color="#0d2131"/>
+    </linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3d4e"/><stop offset=".28" stop-color="#121c26"/><stop offset=".55" stop-color="#05090d"/><stop offset="1" stop-color="#0b131b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c8aa6"/><stop offset=".45" stop-color="#16293a"/><stop offset="1" stop-color="#0a141d"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#e9f3f9"/><stop offset=".55" stop-color="#8aa2b3"/><stop offset="1" stop-color="#3b4c5a"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#cfeefb" stop-opacity=".55"/><stop offset=".45" stop-color="#8fd6f2" stop-opacity=".22"/><stop offset="1" stop-color="#8fd6f2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="body"><path d="M470 655 Q468 615 505 605 L640 590 Q700 585 732 574 L820 522 Q842 508 882 506 L1008 506 Q1050 507 1076 526 L1120 564 L1160 571 Q1181 578 1179 612 L1177 655 Q1176 669 1160 670 L486 670 Q470 669 470 655 Z"/></clipPath>
+  </defs>
+
+  <!-- the page -->
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <circle cx="1120" cy="300" r="260" fill="url(#sun)"/>
+  <circle cx="1120" cy="300" r="74" fill="#cfeefb" opacity=".16"/>
+
+  <!-- palms on the horizon -->
+  <g fill="#0a1a26">
+    <path d="M196 568 C206 470 214 400 236 320 L246 322 C226 404 220 470 214 568 Z"/>
+    <path d="M240 322 C200 300 150 302 112 330 C160 318 198 318 238 334 Z"/>
+    <path d="M240 322 C270 286 320 274 366 290 C322 292 286 304 248 332 Z"/>
+    <path d="M240 322 C214 280 180 262 140 262 C186 276 212 296 236 330 Z"/>
+    <path d="M240 322 C268 300 300 304 330 336 C298 318 270 318 246 332 Z"/>
+    <path d="M1300 568 C1292 486 1286 420 1270 350 L1280 348 C1294 418 1302 486 1312 568 Z"/>
+    <path d="M1274 350 C1238 330 1196 334 1166 358 C1206 350 1238 350 1272 362 Z"/>
+    <path d="M1274 350 C1302 318 1346 308 1388 322 C1348 324 1316 334 1282 360 Z"/>
+    <path d="M1274 350 C1252 314 1222 298 1188 300 C1228 312 1250 330 1272 358 Z"/>
+    <rect x="0" y="548" width="1440" height="22" rx="0"/>
+    <path d="M0 548 Q60 520 120 540 Q170 512 230 538 Q300 516 360 540 L360 548 Z"/>
+    <path d="M1080 548 Q1140 518 1200 538 Q1260 512 1330 536 Q1390 520 1440 540 L1440 548 Z"/>
+  </g>
+
+  <!-- driveway -->
+  <rect y="568" width="1440" height="332" fill="url(#ground)"/>
+  <path d="M380 568 L1060 568 L1440 900 L0 900 Z" fill="url(#drive)"/>
+  <g stroke="#8fd6f2" stroke-opacity=".08" stroke-width="2">
+    <path d="M0 640 L1440 640"/><path d="M0 724 L1440 724"/><path d="M0 820 L1440 820"/>
+    <path d="M560 568 L420 900"/><path d="M720 568 L720 900"/><path d="M880 568 L1020 900"/>
+  </g>
+
+  <!-- the car, freshly detailed -->
+  <ellipse cx="826" cy="676" rx="400" ry="26" fill="url(#shadow)"/>
+  <path d="M470 655 Q468 615 505 605 L640 590 Q700 585 732 574 L820 522 Q842 508 882 506 L1008 506 Q1050 507 1076 526 L1120 564 L1160 571 Q1181 578 1179 612 L1177 655 Q1176 669 1160 670 L486 670 Q470 669 470 655 Z" fill="url(#paint)"/>
+  <g clip-path="url(#body)">
+    <rect x="470" y="592" width="710" height="5" fill="url(#gloss)" opacity=".9"/>
+    <path d="M500 612 L1175 598" stroke="#8fd6f2" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M520 604 Q640 594 730 584" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+    <rect x="470" y="638" width="710" height="34" fill="#000" opacity=".25"/>
+    <path d="M760 590 L760 666 M926 580 L926 666" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M761 590 L761 666 M927 580 L927 666" stroke="#8fd6f2" stroke-opacity=".12" stroke-width="1"/>
+  </g>
+  <path d="M748 578 L826 528 Q842 518 880 517 L1004 517 Q1040 518 1062 534 L1098 566 Z" fill="url(#glass)"/>
+  <path d="M922 517 L922 572" stroke="#05090d" stroke-width="9"/>
+  <path d="M800 550 L846 522" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <path d="M476 616 Q478 606 512 603 L520 620 Q490 626 476 624 Z" fill="#e8f6ff"/>
+  <path d="M1164 586 L1179 590 L1178 612 L1166 608 Z" fill="#d4577a"/>
+  <path d="M900 596 L932 596" stroke="#8aa2b3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1060 596 L1092 596" stroke="#8aa2b3" stroke-width="4" stroke-linecap="round"/>
+  <!-- wheels -->
+  <g>
+    <circle cx="596" cy="664" r="62" fill="#04070a"/>
+    <circle cx="596" cy="668" r="52" fill="#121a21"/>
+    <circle cx="596" cy="668" r="34" fill="url(#rim)"/>
+    <g stroke="#3b4c5a" stroke-width="5" stroke-linecap="round"><path d="M596 640 L596 696"/><path d="M572 654 L620 682"/><path d="M572 682 L620 654"/></g>
+    <circle cx="596" cy="668" r="8" fill="#e9f3f9"/>
+    <circle cx="1062" cy="664" r="62" fill="#04070a"/>
+    <circle cx="1062" cy="668" r="52" fill="#121a21"/>
+    <circle cx="1062" cy="668" r="34" fill="url(#rim)"/>
+    <g stroke="#3b4c5a" stroke-width="5" stroke-linecap="round"><path d="M1062 640 L1062 696"/><path d="M1038 654 L1086 682"/><path d="M1038 682 L1086 654"/></g>
+    <circle cx="1062" cy="668" r="8" fill="#e9f3f9"/>
+  </g>
+  <!-- sparkle -->
+  <g fill="#fff">
+    <path d="M706 556 L711 576 L731 581 L711 586 L706 606 L701 586 L681 581 L701 576 Z"/>
+    <path d="M1018 492 L1021 504 L1033 507 L1021 510 L1018 522 L1015 510 L1003 507 L1015 504 Z" opacity=".9"/>
+    <path d="M1148 590 L1151 600 L1161 603 L1151 606 L1148 616 L1145 606 L1135 603 L1145 600 Z" opacity=".8"/>
+  </g>
+</svg>

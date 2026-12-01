@@ -229,6 +229,96 @@
    "source": "/myhandylocksmithfullsite",
    "destination": "/myhandylocksmithfullsite/",
    "permanent": false
+  },
+  {
+   "source": "/sadetailing",
+   "destination": "/sadetailing/",
+   "permanent": false
+  },
+  {
+   "source": "/sadetailingfullsite",
+   "destination": "/sadetailingfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/palmatlantic",
+   "destination": "/palmatlantic/",
+   "permanent": false
+  },
+  {
+   "source": "/palmatlanticfullsite",
+   "destination": "/palmatlanticfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/westpalmmechanic",
+   "destination": "/westpalmmechanic/",
+   "permanent": false
+  },
+  {
+   "source": "/westpalmmechanicfullsite",
+   "destination": "/westpalmmechanicfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/allkeyslost",
+   "destination": "/allkeyslost/",
+   "permanent": false
+  },
+  {
+   "source": "/allkeyslostfullsite",
+   "destination": "/allkeyslostfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/southfltile",
+   "destination": "/southfltile/",
+   "permanent": false
+  },
+  {
+   "source": "/southfltilefullsite",
+   "destination": "/southfltilefullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/adrywall",
+   "destination": "/adrywall/",
+   "permanent": false
+  },
+  {
+   "source": "/adrywallfullsite",
+   "destination": "/adrywallfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/chrisandmark",
+   "destination": "/chrisandmark/",
+   "permanent": false
+  },
+  {
+   "source": "/chrisandmarkfullsite",
+   "destination": "/chrisandmarkfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/caupholstery",
+   "destination": "/caupholstery/",
+   "permanent": false
+  },
+  {
+   "source": "/caupholsteryfullsite",
+   "destination": "/caupholsteryfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/appliancepro",
+   "destination": "/appliancepro/",
+   "permanent": false
+  },
+  {
+   "source": "/applianceprofullsite",
+   "destination": "/applianceprofullsite/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -479,6 +569,150 @@
   {
    "source": "/bighossfullsite/:f*",
    "destination": "/landings/bighoss/:f*"
+  },
+  {
+   "source": "/sadetailing/",
+   "destination": "/landings/sadetailing/"
+  },
+  {
+   "source": "/sadetailing/:f*",
+   "destination": "/landings/sadetailing/:f*"
+  },
+  {
+   "source": "/sadetailingfullsite/",
+   "destination": "/landings/sadetailing/full.html"
+  },
+  {
+   "source": "/sadetailingfullsite/:f*",
+   "destination": "/landings/sadetailing/:f*"
+  },
+  {
+   "source": "/palmatlantic/",
+   "destination": "/landings/palmatlantic/"
+  },
+  {
+   "source": "/palmatlantic/:f*",
+   "destination": "/landings/palmatlantic/:f*"
+  },
+  {
+   "source": "/palmatlanticfullsite/",
+   "destination": "/landings/palmatlantic/full.html"
+  },
+  {
+   "source": "/palmatlanticfullsite/:f*",
+   "destination": "/landings/palmatlantic/:f*"
+  },
+  {
+   "source": "/westpalmmechanic/",
+   "destination": "/landings/westpalmmechanic/"
+  },
+  {
+   "source": "/westpalmmechanic/:f*",
+   "destination": "/landings/westpalmmechanic/:f*"
+  },
+  {
+   "source": "/westpalmmechanicfullsite/",
+   "destination": "/landings/westpalmmechanic/full.html"
+  },
+  {
+   "source": "/westpalmmechanicfullsite/:f*",
+   "destination": "/landings/westpalmmechanic/:f*"
+  },
+  {
+   "source": "/allkeyslost/",
+   "destination": "/landings/allkeyslost/"
+  },
+  {
+   "source": "/allkeyslost/:f*",
+   "destination": "/landings/allkeyslost/:f*"
+  },
+  {
+   "source": "/allkeyslostfullsite/",
+   "destination": "/landings/allkeyslost/full.html"
+  },
+  {
+   "source": "/allkeyslostfullsite/:f*",
+   "destination": "/landings/allkeyslost/:f*"
+  },
+  {
+   "source": "/southfltile/",
+   "destination": "/landings/southfltile/"
+  },
+  {
+   "source": "/southfltile/:f*",
+   "destination": "/landings/southfltile/:f*"
+  },
+  {
+   "source": "/southfltilefullsite/",
+   "destination": "/landings/southfltile/full.html"
+  },
+  {
+   "source": "/southfltilefullsite/:f*",
+   "destination": "/landings/southfltile/:f*"
+  },
+  {
+   "source": "/adrywall/",
+   "destination": "/landings/adrywall/"
+  },
+  {
+   "source": "/adrywall/:f*",
+   "destination": "/landings/adrywall/:f*"
+  },
+  {
+   "source": "/adrywallfullsite/",
+   "destination": "/landings/adrywall/full.html"
+  },
+  {
+   "source": "/adrywallfullsite/:f*",
+   "destination": "/landings/adrywall/:f*"
+  },
+  {
+   "source": "/chrisandmark/",
+   "destination": "/landings/chrisandmark/"
+  },
+  {
+   "source": "/chrisandmark/:f*",
+   "destination": "/landings/chrisandmark/:f*"
+  },
+  {
+   "source": "/chrisandmarkfullsite/",
+   "destination": "/landings/chrisandmark/full.html"
+  },
+  {
+   "source": "/chrisandmarkfullsite/:f*",
+   "destination": "/landings/chrisandmark/:f*"
+  },
+  {
+   "source": "/caupholstery/",
+   "destination": "/landings/caupholstery/"
+  },
+  {
+   "source": "/caupholstery/:f*",
+   "destination": "/landings/caupholstery/:f*"
+  },
+  {
+   "source": "/caupholsteryfullsite/",
+   "destination": "/landings/caupholstery/full.html"
+  },
+  {
+   "source": "/caupholsteryfullsite/:f*",
+   "destination": "/landings/caupholstery/:f*"
+  },
+  {
+   "source": "/appliancepro/",
+   "destination": "/landings/appliancepro/"
+  },
+  {
+   "source": "/appliancepro/:f*",
+   "destination": "/landings/appliancepro/:f*"
+  },
+  {
+   "source": "/applianceprofullsite/",
+   "destination": "/landings/appliancepro/full.html"
+  },
+  {
+   "source": "/applianceprofullsite/:f*",
+   "destination": "/landings/appliancepro/:f*"
   },
   {
    "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
@@ -1290,6 +1524,330 @@
   },
   {
    "source": "/myhandylocksmithfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailing/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailing",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailingfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailingfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlantic/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlantic",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlanticfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlanticfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanic/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanic",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanicfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanicfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslost/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslost",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslostfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslostfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltile/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltile",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltilefullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltilefullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywall/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywall",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywallfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywallfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmark/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmark",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmarkfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmarkfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholstery/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholstery",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholsteryfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholsteryfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/appliancepro/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/appliancepro",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/applianceprofullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/applianceprofullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",

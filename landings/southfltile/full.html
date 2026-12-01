@@ -1,0 +1,484 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>South FL. Tile</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: a tile board. Every section sits on a grid whose gutters are grout joints; the hero is a herringbone floor being laid. */
+:root{
+  --porcelain:#F1F4F2;      /* page ground, a glazed white with a green bias */
+  --bisque:#E3E9E5;         /* unglazed body, secondary surface */
+  --grout:#C9D2CC;          /* joints and rules */
+  --ink:#10292A;            /* deep slate-green text */
+  --ink-soft:#4A5F5C;
+  --glaze:#1E6B58;          /* zellige green, the one accent */
+  --glaze-ink:#FFFFFF;
+  --brass:#A8823E;          /* trim strip, used for small marks only */
+  --tile-a:#F7F9F8; --tile-b:#E6ECE8; --tile-c:#D6E0DA; --tile-d:#2B7A66;
+  --band:#DCEAE3; --band-ink:#10292A;
+  --deep:#10292A; --deep-ink:#F1F4F2; --deep-soft:#A9BDB7; --deep-rule:#2E4A48; --deep-accent:#C9A35A;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --credit:"Martian Mono",ui-monospace,Menlo,monospace;
+  --substrate:#D9D5CC; --thinset:#B7BCB7; --chalk:#3D78C2; --slab:#FBFCFB;
+  --joint:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --porcelain:#0E1D1C; --bisque:#152927; --grout:#24403C; --ink:#E9F0EC; --ink-soft:#A3B8B2;
+  --glaze:#3FAE8F; --glaze-ink:#06201A; --brass:#D2AA62;
+  --tile-a:#1B3532; --tile-b:#16302C; --tile-c:#203C38; --tile-d:#3FAE8F;
+  --band:#1E3A36; --band-ink:#E9F0EC;
+  --deep:#17332F; --deep-ink:#E9F0EC; --deep-soft:#A3B8B2; --deep-rule:#2C4D48; --deep-accent:#D9B46E; --substrate:#0B1514; --thinset:#26322F; --chalk:#6EA3E0; --slab:#22403B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --porcelain:#0E1D1C; --bisque:#152927; --grout:#24403C; --ink:#E9F0EC; --ink-soft:#A3B8B2;
+  --glaze:#3FAE8F; --glaze-ink:#06201A; --brass:#D2AA62;
+  --tile-a:#1B3532; --tile-b:#16302C; --tile-c:#203C38; --tile-d:#3FAE8F;
+  --band:#1E3A36; --band-ink:#E9F0EC;
+  --deep:#17332F; --deep-ink:#E9F0EC; --deep-soft:#A3B8B2; --deep-rule:#2C4D48; --deep-accent:#D9B46E; --substrate:#0B1514; --thinset:#26322F; --chalk:#6EA3E0; --slab:#22403B; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--porcelain);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--band)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glaze);outline-offset:3px;border-radius:4px}
+
+/* credit band, shared across the studio's concepts */
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--band-ink) 35%,transparent);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark-grid{display:grid;grid-template-columns:repeat(2,11px);gap:2px}
+.mark-grid i{width:11px;height:11px;background:var(--ink);display:block}
+.mark-grid i:nth-child(2){background:var(--glaze)}
+.mark-name{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1}
+.mark-name span{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:15px 22px;font-family:var(--body);font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.1,1),background .4s}
+.btn-glaze{background:var(--glaze);color:var(--glaze-ink)}
+.btn-glaze:hover{transform:translateY(-2px)}
+.btn-line{border-color:var(--grout);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--ink)}
+.nav .btn{padding:11px 18px;font-size:15px;color:var(--glaze-ink)}
+
+/* landing: the floor gets laid and the name is set into it */
+.landing{position:relative;overflow:hidden;background:var(--deep);color:var(--deep-ink);display:flex;flex-direction:column;--t:16px}
+.landing > .lay{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.landing > .top,.landing > .land-body{position:relative;z-index:1;width:100%;max-width:1148px}
+.land-body{display:flex;flex-direction:column;padding-bottom:clamp(24px,3vw,40px)}
+.lockup{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1280/612;background:var(--slab);overflow:hidden;border-radius:12px}
+.lockup video{display:block;width:100%;height:100%;object-fit:cover}
+.lockup-text{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(48px,9vw,132px);line-height:.92;letter-spacing:-.025em;text-align:center;text-transform:uppercase;color:var(--glaze)}
+.landing.tiled .lockup-text{visibility:hidden}
+.slab{width:100%;max-width:1100px;margin:0 auto;background:transparent;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.6vw,56px);align-items:center;padding:clamp(28px,3.2vw,44px) 0 0}
+.landing.tiled .slab{background:transparent}
+.slab-side{display:flex;flex-direction:column;gap:22px}
+.slab-main{display:flex;flex-direction:column;gap:14px}
+.sub{font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--ink-soft);max-width:34ch;margin:0}
+.sub .sig{display:block;margin-top:10px;font-family:var(--display);font-stretch:110%;font-weight:700;letter-spacing:.01em}
+.landing .mark-grid i{background:var(--deep-ink)}
+.landing .mark-grid i:nth-child(2){background:var(--deep-accent)}
+.landing .mark-name span,.landing .nav a{color:var(--deep-soft)}
+.landing .nav a:hover{color:var(--deep-ink)}
+.landing h1,.landing .sub,.landing .lede{color:var(--deep-ink)}
+.landing h1 em{color:var(--deep-accent)}
+.landing .sub .sig{color:var(--deep-ink)}
+
+/* Nov 30: the video runs edge to edge; the quote sits right of the headline with Kevin on the line under it */
+.lockup{width:100vw;max-width:none;margin-left:calc(50% - 50vw);border-radius:0;max-height:max(320px,calc(100svh - 300px))}
+.slab{grid-template-columns:auto minmax(0,1fr);align-items:end}
+.slab h1{white-space:nowrap}
+.slab .sub{max-width:none;font-size:clamp(16px,1.25vw,18px)}
+@media (min-width:1100px){.sub .q{white-space:nowrap}}
+@media (max-width:980px){.slab h1{white-space:normal}.slab h1 br{display:none}}
+
+.btn-open{background:transparent;color:var(--deep-ink);border-color:color-mix(in srgb,var(--deep-ink) 55%,transparent);transition:background .4s,color .4s,border-color .4s}
+.btn-open:hover{background:var(--deep-accent);border-color:var(--deep-accent);color:var(--deep)}
+h1{font-family:var(--display);font-stretch:118%;font-weight:850;font-size:clamp(30px,3.1vw,46px);line-height:1;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--glaze)}
+.lede{font-size:clamp(16px,1.25vw,18px);color:var(--ink-soft);max-width:36ch;margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stars{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink-soft)}
+.stars b{font-family:var(--display);font-stretch:100%;font-size:22px;color:var(--ink);letter-spacing:0}
+.stars svg{display:block}
+.facts-wrap{padding-top:clamp(28px,3.5vw,44px)}
+
+/* facts strip: four tiles */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--joint);padding-bottom:var(--joint)}
+.fact{background:var(--bisque);padding:28px 26px;display:flex;flex-direction:column;gap:6px}
+.fact strong{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:clamp(26px,2.6vw,36px);line-height:1;letter-spacing:-.02em}
+.fact span{font-size:15px;color:var(--ink-soft);line-height:1.45}
+
+/* sections */
+section{padding-block:clamp(52px,6vw,88px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+h2{font-family:var(--display);font-stretch:115%;font-weight:800;font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.022em;margin:0;text-wrap:balance}
+.sec-head p{margin:0;color:var(--ink-soft);max-width:46ch;justify-self:end}
+
+/* pattern board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--joint);background:var(--grout);padding:var(--joint)}
+.cell{background:var(--porcelain);display:grid;grid-template-rows:180px auto}
+.cell canvas{width:100%;height:180px;display:block}
+.cell-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px}
+.cell h3{font-family:var(--display);font-stretch:108%;font-weight:750;font-size:22px;letter-spacing:-.01em;margin:0;line-height:1.15}
+.cell p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.cell .spec{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--glaze)}
+
+/* process: a real sequence */
+.process{background:var(--deep);color:var(--deep-ink)}
+.process h2{color:var(--deep-ink)}
+.process .sec-head p{color:var(--deep-soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--joint);counter-reset:s}
+.step{border-top:2px solid var(--deep-accent);padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.step .n{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--deep-accent)}
+.step h3{font-family:var(--display);font-stretch:108%;font-weight:750;font-size:22px;margin:0;line-height:1.15;color:var(--deep-ink)}
+.step p{margin:0;font-size:15.5px;color:var(--deep-soft)}
+.step q{display:block;font-style:normal;font-size:15px;color:var(--deep-ink);border-left:2px solid var(--deep-rule);padding-left:14px;margin-top:4px}
+.step q::before,.step q::after{content:none}
+.step cite{display:block;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--deep-soft);margin-top:8px}
+
+/* reviews */
+.reviews-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--joint)}
+.rev{background:var(--bisque);padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.rev blockquote{margin:0;font-family:var(--display);font-stretch:100%;font-weight:560;font-size:clamp(20px,2vw,27px);line-height:1.28;letter-spacing:-.01em;text-wrap:pretty}
+.rev.big{grid-column:span 7;background:var(--glaze);color:var(--glaze-ink)}
+.rev.big blockquote{font-size:clamp(24px,2.7vw,36px);font-weight:650}
+.rev.side{grid-column:span 5}
+.rev.half{grid-column:span 6}
+.who{display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:13px;letter-spacing:.05em}
+.who .sq{display:inline-flex;gap:3px}
+.who .sq i{width:9px;height:9px;background:currentColor;display:block;opacity:.85}
+.rev.big .who{color:var(--glaze-ink)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--joint);background:var(--grout);padding:var(--joint)}
+.contact > div{background:var(--porcelain);padding:clamp(32px,4.6vw,64px)}
+.contact h2{margin-bottom:20px}
+.phone{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.02em;line-height:1;margin:28px 0 24px;user-select:all;font-variant-numeric:tabular-nums}
+.copy-note{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--glaze);min-height:18px;margin-top:12px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th{text-align:left;font-weight:500;padding:13px 0;border-bottom:1px solid var(--grout);font-size:15.5px}
+.hours td{text-align:right;padding:13px 0;border-bottom:1px solid var(--grout);font-family:var(--mono);font-size:14px;color:var(--ink-soft)}
+.hours tr.today th,.hours tr.today td{color:var(--glaze)}
+.area{margin-top:28px;font-size:15.5px;color:var(--ink-soft)}
+.area strong{color:var(--ink);font-weight:600}
+
+footer{padding-block:40px 56px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+
+/* reveal: content rests visible; it only settles into place */
+.rise{transition:transform 1.3s cubic-bezier(.16,.8,.12,1),opacity 1.3s ease}
+.rise.pre{transform:translateY(34px);opacity:.3}
+@media (prefers-reduced-motion:reduce){.rise,.rise.pre{transition:none;transform:none;opacity:1}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .slab{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .rev.big,.rev.side,.rev.half{grid-column:span 12}
+  .contact{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .sec-head p{justify-self:start}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .nav{display:none}
+  .top{justify-content:center}
+  .slab-main{align-items:center}
+  .sub{margin-inline:auto}
+  .top{padding-block:16px}
+  .slab{padding:24px 0 0;text-align:center;justify-items:center}
+  .slab-side{align-items:center}
+  .lede{margin-inline:auto}
+  .ctas{justify-content:center;width:100%}
+  .ctas .btn{flex:1 1 100%}
+  .fact{align-items:center;text-align:center;padding:24px 14px}
+  .board{grid-template-columns:1fr}
+  .cell{grid-template-rows:150px auto}
+  .cell canvas{height:150px}
+  .cell-body{align-items:center;text-align:center}
+  .sec-head{text-align:center;justify-items:center;margin-bottom:36px}
+  .sec-head p{justify-self:center}
+  .steps{grid-template-columns:1fr;row-gap:34px}
+  .step{align-items:center;text-align:center}
+  .step q{border-left:0;padding-left:0}
+  .rev{text-align:center;align-items:center}
+  .who{flex-direction:column;gap:10px}
+  .contact > div{text-align:center}
+  .phone{font-size:clamp(32px,10vw,44px)}
+  .contact .ctas{justify-content:center}
+  .foot{justify-content:center;text-align:center}
+  section{padding-block:48px}
+}
+</style>
+
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<div class="landing" id="top">
+  <header class="wrap top">
+    <a class="mark" href="#top" aria-label="South FL. Tile Installation and Restoration, home">
+      <span class="mark-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="mark-name">South FL. Tile<span>Installation &amp; Restoration</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">The work</a>
+      <a href="#process">How a job runs</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+  </header>
+
+  <div class="wrap land-body">
+    <div class="lockup" id="lockup"><video id="floor" src="south-fl-tile.mp4" poster="south-fl-tile.jpg" autoplay muted loop playsinline preload="auto" aria-label="Hands sponging a green and cream mosaic that spells South FL. Tile"></video></div>
+    <div class="slab" id="slab">
+      <div class="slab-main">
+        <h1>One man handles<br> <em>everything.</em></h1>
+      </div>
+      <div class="slab-side">
+        <p class="sub"><span class="q">&ldquo;A single point of contact means one man from estimate to grout.&rdquo;</span><span class="sig">&ndash; Kevin</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap facts-wrap">
+    <div class="facts">
+      <div class="fact rise"><strong>3½ weeks</strong><span>Two bathrooms and a kitchen backsplash, start to finish, for one client</span></div>
+      <div class="fact rise"><strong>Every day</strong><span>Progress photos sent at the end of each work day</span></div>
+      <div class="fact rise"><strong>In writing</strong><span>The full scope and the price, with no surprise extras later</span></div>
+      <div class="fact rise"><strong>29 of 30</strong><span>Google reviews at five stars</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <h2>Six kinds of job. One set of hands.</h2>
+        <p>Most of what clients hire Kevin for starts in the bathroom. The same eye for a straight line carries through to floors, kitchens and the fixtures around them.</p>
+      </div>
+      <div class="board">
+        <article class="cell rise"><canvas data-pattern="stack" aria-hidden="true"></canvas><div class="cell-body"><span class="spec">Most requested</span><h3>Bathroom remodels</h3><p>Full tear-out to finished room, with help picking the tile and several layout options before anything is set.</p></div></article>
+        <article class="cell rise"><canvas data-pattern="herring" aria-hidden="true"></canvas><div class="cell-body"><span class="spec">Walls and pans</span><h3>Shower tile</h3><p>Shower walls and floors, the part of a bathroom that gets looked at, and used, every single day.</p></div></article>
+        <article class="cell rise"><canvas data-pattern="subway" aria-hidden="true"></canvas><div class="cell-body"><span class="spec">Kitchens</span><h3>Backsplashes</h3><p>Kitchen backsplash tile, done alongside a bathroom remodel the way one client had it, or on its own.</p></div></article>
+        <article class="cell rise"><canvas data-pattern="large" aria-hidden="true"></canvas><div class="cell-body"><span class="spec">Whole rooms</span><h3>Tile floors</h3><p>Floor tile for whole rooms, set flat so the light runs across it without a ripple.</p></div></article>
+        <article class="cell rise"><canvas data-pattern="basket" aria-hidden="true"></canvas><div class="cell-body"><span class="spec">Out with the old</span><h3>Carpet out, tile in</h3><p>Old carpet pulled up, the floor made ready, and tile laid in its place.</p></div></article>
+        <article class="cell rise"><canvas data-pattern="hex" aria-hidden="true"></canvas><div class="cell-body"><span class="spec">The finishing work</span><h3>Fixtures and drywall</h3><p>The drywall and plumbing fixtures that frame the tile, handled so the job finishes as one piece.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <h2>How a job runs, in the order clients describe it.</h2>
+        <p>Four steps, the same on a backsplash or a full bathroom.</p>
+      </div>
+      <div class="steps">
+        <div class="step rise"><span class="n">STEP 1</span><h3>A written estimate</h3><p>The scope and the cost on paper before work starts.</p><q>Kevin gave us written detail of the work to be done and the cost.</q><cite>Fran H.</cite></div>
+        <div class="step rise"><span class="n">STEP 2</span><h3>Choosing the look</h3><p>Material advice and a few layouts to pick from.</p><q>Always presented several options in the design.</q><cite>Nhi N.</cite></div>
+        <div class="step rise"><span class="n">STEP 3</span><h3>Photos every day</h3><p>You see the progress even when you are not home.</p><q>He sent pictures each day to show the work progress.</q><cite>Fran H.</cite></div>
+        <div class="step rise"><span class="n">STEP 4</span><h3>Done on the date</h3><p>Surprises behind the old tile get handled inside the schedule.</p><q>He started on time and finished on time.</q><cite>Fran H.</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <h2>Thirty reviews. Twenty-nine at five stars.</h2>
+        <p>Homeowners and a general contractor, in their own words, from Google.</p>
+      </div>
+      <div class="reviews-grid">
+        <figure class="rev big rise"><blockquote>From the estimate to do the work to the finished product, it was 100% a professional job.</blockquote><figcaption class="who"><span>FRAN H. · TWO BATHS AND A BACKSPLASH</span><span class="sq" aria-label="5 stars"><i></i><i></i><i></i><i></i><i></i></span></figcaption></figure>
+        <figure class="rev side rise"><blockquote>South FL tile ranks among the very best.</blockquote><figcaption class="who"><span>SPENCER W. · GENERAL CONTRACTOR</span><span class="sq" aria-label="5 stars"><i></i><i></i><i></i><i></i><i></i></span></figcaption></figure>
+        <figure class="rev half rise"><blockquote>He pays a lot of attention to details, and the quality is excellent.</blockquote><figcaption class="who"><span>NHI N. · BATHROOM REMODEL</span><span class="sq" aria-label="5 stars"><i></i><i></i><i></i><i></i><i></i></span></figcaption></figure>
+        <figure class="rev half rise"><blockquote>The workmanship was excellent. I highly recommend South Fl. Tile Installation &amp; Restoration.</blockquote><figcaption class="who"><span>FRAN H.</span><span class="sq" aria-label="5 stars"><i></i><i></i><i></i><i></i><i></i></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div class="rise">
+          <h2>Tell Kevin about the room.</h2>
+          <p style="margin:0;color:var(--ink-soft);max-width:40ch">Call to set up a visit. You get the work and the price in writing before anything comes off the wall.</p>
+          <div class="phone" id="phone">561-596-6988</div>
+          <div class="ctas">
+            <a class="btn btn-glaze" href="tel:+15615966988">Call now</a>
+            <button class="btn btn-line" type="button" id="copy">Copy number</button>
+          </div>
+          <div class="copy-note" id="copy-note" aria-live="polite"></div>
+        </div>
+        <div class="rise">
+          <table class="hours" aria-label="Hours">
+            <tbody>
+              <tr data-d="1"><th>Monday</th><td>8:00 – 4:30</td></tr>
+              <tr data-d="2"><th>Tuesday</th><td>8:00 – 4:30</td></tr>
+              <tr data-d="3"><th>Wednesday</th><td>8:00 – 4:30</td></tr>
+              <tr data-d="4"><th>Thursday</th><td>8:00 – 4:30</td></tr>
+              <tr data-d="5"><th>Friday</th><td>8:00 – 4:30</td></tr>
+              <tr data-d="6"><th>Saturday</th><td>8:30 – 2:00</td></tr>
+              <tr data-d="0"><th>Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="area"><strong>Based in Lake Worth.</strong> Working in homes across Palm Beach County.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot"><span>South FL. Tile Installation &amp; Restoration LLC</span><span>Lake Worth, Florida</span></div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function palette(){return {a:css('--tile-a'),b:css('--tile-b'),c:css('--tile-c'),d:css('--tile-d'),g:css('--grout'),brass:css('--brass')};}
+  function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+
+  /* tile shapes for a pattern, each {x,y,w,h,rot?,poly?} in px */
+  function tiles(type,W,H){
+    var out=[],j=4,i,k;
+    if(type==='herring'){
+      /* 2:1 planks on the lattice (1,1),(2,-2): one upright, one flat per cell */
+      var u=Math.max(22,Math.min(W,H)/10),D=(W+H)*0.75,A=Math.ceil(D/u)+3,B=Math.ceil(D/(2*u))+3,rot=Math.PI/4,cs=Math.cos(rot),sn=Math.sin(rot);
+      for(var a=-A;a<=A;a++)for(var b=-B;b<=B;b++){
+        var ox=(a+2*b)*u,oy=(a-2*b)*u;
+        if(Math.abs(ox)>D+2*u||Math.abs(oy)>D+2*u)continue;
+        var r1={x:ox,y:oy,w:u,h:2*u},r2={x:ox+u,y:oy,w:2*u,h:u};
+        [r1,r2].forEach(function(r){var cx=r.x+r.w/2,cy=r.y+r.h/2;r.t=cx*cs-cy*sn;out.push(r);});
+      }
+      return {list:out,joint:3,rot:rot,centered:true};
+    }
+    if(type==='subway'){
+      var w=Math.max(54,W/7),h=w/2.6;
+      for(i=0;i*h<H+h;i++)for(k=-1;k*w<W+w;k++)out.push({x:k*w+(i%2?w/2:0),y:i*h,w:w,h:h,t:i+k*.3});
+      return {list:out,joint:3};
+    }
+    if(type==='large'){
+      var s=Math.max(80,W/4.2);
+      for(i=0;i*s<H+s;i++)for(k=0;k*s<W+s;k++)out.push({x:k*s,y:i*s,w:s,h:s,t:i+k});
+      return {list:out,joint:3};
+    }
+    if(type==='basket'){
+      var b=Math.max(44,W/8);
+      for(i=0;i*b<H+b;i++)for(k=0;k*b<W+b;k++){
+        if((i+k)%2){out.push({x:k*b,y:i*b,w:b/2,h:b,t:i+k});out.push({x:k*b+b/2,y:i*b,w:b/2,h:b,t:i+k+.2});}
+        else{out.push({x:k*b,y:i*b,w:b,h:b/2,t:i+k});out.push({x:k*b,y:i*b+b/2,w:b,h:b/2,t:i+k+.2});}
+      }
+      return {list:out,joint:3};
+    }
+    if(type==='hex'){
+      var r=Math.max(18,W/16),hw=Math.sqrt(3)*r;
+      for(i=-1;i*r*1.5<H+r*2;i++)for(k=-1;k*hw<W+hw;k++){
+        var cx=k*hw+(i%2?hw/2:0),cy=i*r*1.5,p=[];
+        for(var a=0;a<6;a++){var ang=Math.PI/180*(60*a-30);p.push([cx+(r-1.5)*Math.cos(ang),cy+(r-1.5)*Math.sin(ang)]);}
+        out.push({poly:p,t:i+k*.5});
+      }
+      return {list:out,joint:0};
+    }
+    /* stack */
+    var q=Math.max(40,W/9);
+    for(i=0;i*q<H+q;i++)for(k=0;k*q<W+q;k++)out.push({x:k*q,y:i*q,w:q,h:q,t:i+k});
+    return {list:out,joint:3};
+  }
+
+  function shade(P,r){var v=r();return v<.08?P.d:v<.42?P.c:v<.74?P.b:P.a;}
+
+  function paint(cv,type,progress,seed){
+    var dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+    if(!W||!H)return;
+    if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+    var ctx=cv.getContext('2d'),P=palette(),r=rnd(seed||7);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle=P.g;ctx.fillRect(0,0,W,H);
+    var T=tiles(type,W,H),list=T.list,jt=T.joint;
+    if(T.rot){ctx.save();ctx.translate(W/2,H/2);ctx.rotate(T.rot);}
+    var maxT=0;list.forEach(function(t){if(t.t>maxT)maxT=t.t;});
+    var minT=Infinity;list.forEach(function(t){if(t.t<minT)minT=t.t;});
+    var span=maxT-minT||1;
+    list.forEach(function(t){
+      var col=shade(P,r);
+      var local=progress>=1?1:Math.max(0,Math.min(1,(progress*1.25)-((t.t-minT)/span)));
+      if(local<=0)return;
+      var e=1-Math.pow(1-local,3);
+      ctx.globalAlpha=e;ctx.fillStyle=col;
+      if(t.poly){
+        var cx=0,cy=0;t.poly.forEach(function(p){cx+=p[0];cy+=p[1];});cx/=t.poly.length;cy/=t.poly.length;
+        var s=0.86+0.14*e;
+        ctx.beginPath();
+        t.poly.forEach(function(p,ix){var x=cx+(p[0]-cx)*s,y=cy+(p[1]-cy)*s;ix?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+        ctx.closePath();ctx.fill();
+      }else{
+        var lift=(1-e)*8;
+        ctx.fillRect(t.x+jt/2,t.y+jt/2-lift,t.w-jt,t.h-jt);
+      }
+    });
+    ctx.globalAlpha=1;
+    if(T.rot)ctx.restore();
+    /* a soft glaze sheen across the field */
+    var g=ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'rgba(255,255,255,0.10)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,0.06)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+
+  var cells=[].slice.call(document.querySelectorAll('canvas[data-pattern]'));
+  function drawAll(){cells.forEach(function(c,i){paint(c,c.dataset.pattern,1,23+i*7);});}
+
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawAll);}else{drawAll();}
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawAll,120);});
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawAll);}catch(e){}
+  new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  /* unhurried settle-in for what sits below the first screen */
+  if(!reduce&&'IntersectionObserver' in window){
+    var els=[].slice.call(document.querySelectorAll('.rise'));
+    var fold=window.innerHeight;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.remove('pre');},el.dataset.delay||0);io.unobserve(el);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){
+      if(el.getBoundingClientRect().top>fold){
+        var sib=[].slice.call(el.parentNode.children).filter(function(n){return n.classList&&n.classList.contains('rise');});
+        el.dataset.delay=Math.min(3,sib.indexOf(el))*140;
+        el.classList.add('pre');io.observe(el);
+      }
+    });
+  }
+
+  /* today's hours */
+  var d=new Date().getDay(),row=document.querySelector('.hours tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+
+  /* copy number */
+  var btn=document.getElementById('copy'),note=document.getElementById('copy-note');
+  btn.addEventListener('click',function(){
+    var n='561-596-6988';
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('phone'));var s=getSelection();s.removeAllRanges();s.addRange(r);note.textContent='Selected. Copy it from here.';}
+    try{navigator.clipboard.writeText(n).then(function(){note.textContent='Number copied';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+
+<script>
+/* the landing: the real floor, sponged clean. Muted until the first tap, then its own sound */
+(function(){
+  var v=document.getElementById('floor');if(!v)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+})();
+</script>
+
+</body></html>

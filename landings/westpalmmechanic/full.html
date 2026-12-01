@@ -1,0 +1,489 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>West Palm Mobile Mechanic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: the shop that drives to you. A 24-hour dial in the hero, three case files lifted
+   from real reviews, a photo-report walk-through, then a text-CJ composer as the close. */
+:root{
+  --steel:#E7ECEF; --plate:#F6F8F9; --ink:#0C1A27; --ink-2:#45566A; --ink-3:#6E7E8F;
+  --night:#0C1A27; --night-2:#132838; --coolant:#00927B; --glow:#22D3B0;
+  --rule:rgba(12,26,39,.12); --rule-n:rgba(231,236,239,.14);
+  --band:#D3ECE6; --band-ink:#0B3A33;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--steel);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coolant);outline-offset:3px}
+
+/* concept band (shared spec) */
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:rgba(11,58,51,.35);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+
+/* header */
+.top{background:var(--night);color:var(--steel)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:20px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark svg{flex:none}
+.mark b{font:900 22px/0.95 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.mark b span{color:var(--glow)}
+nav{display:flex;align-items:center;gap:28px}
+nav a{text-decoration:none;font:600 15px/1 var(--body);color:rgba(231,236,239,.78)}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:15px 22px;font:700 15px/1 var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .35s ease,background .35s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-go{background:var(--glow);color:var(--night)}
+.btn-line{border-color:rgba(231,236,239,.35);color:var(--steel);background:none}
+.btn-dark{background:var(--ink);color:var(--plate)}
+nav .btn{padding:12px 18px;color:var(--night)}
+.menu-btn{display:none;background:none;border:1.5px solid rgba(231,236,239,.3);color:var(--steel);border-radius:12px;padding:10px 14px;font:600 14px/1 var(--body)}
+.sheet{position:fixed;inset:0;z-index:80;background:var(--night);color:var(--steel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:max(24px,env(safe-area-inset-top,0px)) 24px}
+.sheet a{font:800 40px/1 var(--display);text-transform:uppercase;text-decoration:none}
+.sheet button{margin-top:10px}
+
+/* hero */
+.hero{background:var(--night);color:var(--steel);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:56px 88px}
+.hero h1{font:900 clamp(62px,9.6vw,138px)/.86 var(--display);text-transform:uppercase;letter-spacing:-.005em;margin:0 0 26px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:rgba(231,236,239,.8);max-width:34ch;margin:0 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:26px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--rule-n)}
+.proof div{display:grid;gap:4px}
+.proof b{font:800 34px/1 var(--display);letter-spacing:.01em}
+.proof span{font:400 12px/1.4 var(--mono);letter-spacing:.06em;color:rgba(231,236,239,.62);text-transform:uppercase}
+.dial{width:100%;max-width:470px;justify-self:center;aspect-ratio:1}
+.dial svg{width:100%;height:100%;display:block;overflow:visible}
+.orbit{transform-origin:250px 250px;animation:orbit 48s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.tick{transition:opacity .4s}
+.hero-floor{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--glow) 0 26px,transparent 26px 44px);opacity:.55}
+
+/* sections */
+section{padding-block:104px}
+h2{font:900 clamp(44px,6vw,84px)/.9 var(--display);text-transform:uppercase;margin:0 0 22px;text-wrap:balance}
+.lede{font-size:clamp(18px,1.5vw,20px);color:var(--ink-2);max-width:56ch;margin:0}
+.head{display:grid;gap:6px;margin-bottom:56px}
+
+/* case files */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.case{background:var(--plate);border-radius:20px;padding:30px 28px 28px;display:grid;gap:18px;align-content:start;min-width:0;box-shadow:0 1px 0 var(--rule),0 24px 48px -32px rgba(12,26,39,.35)}
+.case-art{height:150px;border-radius:14px;background:var(--steel);display:grid;place-items:center}
+.case h3{font:800 32px/.95 var(--display);text-transform:uppercase;margin:0}
+.case p{margin:0;color:var(--ink-2);font-size:16px}
+.case q{display:block;font:600 17px/1.45 var(--body);color:var(--ink);quotes:"\201C" "\201D"}
+.who{font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.case .tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 13px/1 var(--body);padding:8px 11px;border-radius:12px;background:var(--steel);color:var(--ink-2)}
+
+/* photo report */
+.report{background:var(--night);color:var(--steel)}
+.report-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.report h2 em{font-style:normal;color:var(--glow)}
+.report .lede{color:rgba(231,236,239,.75)}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:4px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-top:1px solid var(--rule-n)}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:800 30px/1 var(--display);color:var(--glow)}
+.steps b{display:block;font:700 18px/1.3 var(--body);margin-bottom:4px}
+.steps span{color:rgba(231,236,239,.7);font-size:16px}
+.phone-shot{justify-self:center;width:min(380px,100%);background:#0A1520;border-radius:40px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(231,236,239,.12)}
+.screen{background:var(--plate);color:var(--ink);border-radius:28px;overflow:hidden}
+.screen-h{background:var(--night-2);color:var(--steel);padding:18px 20px 16px;display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--glow);color:var(--night);display:grid;place-items:center;font:900 18px/1 var(--display)}
+.screen-h b{display:block;font:700 15px/1.2 var(--body)}
+.screen-h small{font:400 12px/1 var(--mono);color:rgba(231,236,239,.6)}
+.thread{padding:18px 16px 20px;display:grid;gap:10px}
+.bub{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.4}
+.bub.me{justify-self:end;background:var(--coolant);color:#fff;border-bottom-right-radius:6px}
+.bub.cj{background:var(--steel);border-bottom-left-radius:6px}
+.snap{border-radius:14px;overflow:hidden;background:var(--steel)}
+.snap svg{display:block;width:100%;height:auto}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.svc div{padding:26px 22px 28px 0;border-bottom:1px solid var(--rule);display:grid;gap:8px;min-width:0}
+.svc div:not(:nth-child(5n+1)){padding-left:22px;border-left:1px solid var(--rule)}
+.svc b{font:800 28px/1 var(--display);text-transform:uppercase}
+.svc span{font-size:15px;color:var(--ink-2)}
+
+/* reviews */
+.reviews{background:var(--plate)}
+.score{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:48px}
+.score b{font:900 clamp(110px,14vw,190px)/.78 var(--display);letter-spacing:-.02em}
+.score div{padding-bottom:8px}
+.stars{display:flex;gap:4px;color:var(--coolant);margin-bottom:8px}
+.score span{font:400 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.wall figure{margin:0;background:var(--steel);border-radius:18px;padding:26px;display:grid;gap:16px;align-content:space-between;grid-column:span 3;min-width:0}
+.wall figure:nth-child(1),.wall figure:nth-child(2){grid-column:span 3}
+.wall blockquote{margin:0;font:500 19px/1.45 var(--body)}
+.wall figure:nth-child(1) blockquote,.wall figure:nth-child(2) blockquote{font:800 clamp(28px,3vw,38px)/1 var(--display);text-transform:uppercase}
+
+/* contact */
+.call{background:var(--night);color:var(--steel)}
+.call-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.call h2 em{font-style:normal;color:var(--glow)}
+.num{font:900 clamp(48px,6.6vw,90px)/1 var(--display);letter-spacing:.01em;margin:26px 0 18px;user-select:all;font-variant-numeric:tabular-nums}
+.facts{display:grid;gap:0;margin-top:34px}
+.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule-n)}
+.facts dt{font:400 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(231,236,239,.58)}
+.facts dd{margin:0}
+.composer{background:var(--night-2);border-radius:24px;padding:30px;display:grid;gap:20px;box-shadow:inset 0 0 0 1px var(--rule-n)}
+.composer h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:0}
+.composer label{font:600 14px/1 var(--body);color:rgba(231,236,239,.72);display:block;margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{appearance:none;border:1.5px solid rgba(231,236,239,.22);background:none;color:var(--steel);font:600 14px/1 var(--body);padding:11px 14px;border-radius:12px;cursor:pointer;transition:background .3s,border-color .3s}
+.opt[aria-pressed="true"]{background:var(--glow);border-color:var(--glow);color:var(--night)}
+.field{width:100%;background:rgba(231,236,239,.06);border:1.5px solid rgba(231,236,239,.18);color:var(--steel);border-radius:12px;padding:14px 16px;font:500 16px/1.2 var(--body)}
+.preview{background:var(--coolant);color:#fff;border-radius:18px 18px 6px 18px;padding:16px 18px;font-size:16px;line-height:1.45;min-height:76px}
+.copied{font:400 12px/1.4 var(--mono);letter-spacing:.04em;color:rgba(231,236,239,.65);min-height:17px}
+
+footer{background:var(--night);color:rgba(231,236,239,.6);border-top:1px solid var(--rule-n)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:30px;font-size:14px}
+
+/* reveals: visible at rest, settle into place */
+.rv{transition:transform 1.4s cubic-bezier(.16,.8,.24,1),opacity 1.4s ease}
+.js .rv:not(.in){transform:translateY(34px);opacity:.3}
+@media (prefers-reduced-motion:reduce){.rv,.js .rv:not(.in){transform:none;opacity:1;transition:none}.orbit{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .hero .wrap,.report-grid,.call-grid{grid-template-columns:minmax(0,1fr)}
+  .cases{grid-template-columns:minmax(0,1fr)}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc div:not(:nth-child(5n+1)){padding-left:0;border-left:0}
+  .svc div:nth-child(2n){padding-left:22px;border-left:1px solid var(--rule)}
+  .wall{grid-template-columns:minmax(0,1fr)}
+  .wall figure,.wall figure:nth-child(1),.wall figure:nth-child(2){grid-column:auto}
+}
+@media (max-width:760px){
+  nav{display:none}.menu-btn{display:inline-flex}
+  .hero .wrap{padding-block:40px 72px;text-align:center;justify-items:center}
+  .hero p{margin-inline:auto}
+  .cta,.proof{justify-content:center}
+  .dial{max-width:330px}
+  section{padding-block:76px}
+  .head{text-align:center;justify-items:center}
+  .lede{margin-inline:auto}
+  .case{text-align:center;justify-items:center}
+  .case .tagrow{justify-content:center}
+  .report-grid>div:first-child{text-align:center}
+  .steps li{text-align:left}
+  .svc{grid-template-columns:minmax(0,1fr);text-align:center}
+  .svc div,.svc div:nth-child(2n){padding:22px 0;border-left:0}
+  .score{justify-content:center;text-align:center}
+  .stars{justify-content:center}
+  .wall figure{text-align:center}
+  .call-grid>div:first-child{text-align:center}
+  .call-grid>div:first-child .cta{justify-content:center}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:4px;text-align:center}
+  .opts{justify-content:center}
+  .composer{text-align:center}
+  footer .wrap{justify-content:center;text-align:center}
+}
+</style>
+
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="West Palm Mobile Mechanic, home">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="#22D3B0" stroke-width="2.5"/><path d="M12 25l9-9m0 0a4.5 4.5 0 1 0 2.4-6.6l-2.6 2.6 1.2 3 3 1.2 2.6-2.6A4.5 4.5 0 0 1 21 16z" fill="none" stroke="#E7ECEF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>West Palm<br><span>Mobile Mechanic</span></b>
+    </a>
+    <nav aria-label="Main">
+      <a href="#jobs">Real jobs</a>
+      <a href="#visit">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#jobs">Real jobs</a><a href="#visit">How it works</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#call">Get CJ out</a>
+  <button class="btn btn-line" id="menuClose" type="button">Close</button>
+</div>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="rv in">
+      <h1>The shop <em>drives</em> to you.</h1>
+      <p>CJ brings the tools, the diagnosis and the fix to your driveway, your office lot or wherever the car gave up. Any hour of the day.</p>
+      <div class="proof">
+        <div><b>5.0</b><span>57 Google reviews</span></div>
+        <div><b>24 hrs</b><span>Every day</span></div>
+        <div><b>Gas + diesel</b><span>Engine work</span></div>
+      </div>
+    </div>
+    <div class="dial" aria-label="A 24-hour dial with every hour lit, because the shop never closes">
+      <svg viewBox="0 0 500 500" role="img">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22D3B0" stop-opacity=".22"/><stop offset="1" stop-color="#22D3B0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="250" cy="250" r="240" fill="url(#g)"/>
+        <circle cx="250" cy="250" r="196" fill="none" stroke="rgba(231,236,239,.12)" stroke-width="1"/>
+        <g id="ticks"></g>
+        <g id="hours" font-family="Martian Mono, monospace" font-size="13" fill="rgba(231,236,239,.55)" text-anchor="middle"></g>
+        <g class="orbit">
+          <g transform="translate(250 54)">
+            <rect x="-22" y="-11" width="44" height="22" rx="8" fill="#22D3B0"/>
+            <rect x="-12" y="-17" width="24" height="10" rx="4" fill="#22D3B0"/>
+            <circle cx="-12" cy="11" r="5" fill="#0C1A27" stroke="#22D3B0" stroke-width="2"/>
+            <circle cx="12" cy="11" r="5" fill="#0C1A27" stroke="#22D3B0" stroke-width="2"/>
+          </g>
+        </g>
+        <text x="250" y="262" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="150" fill="#E7ECEF">24</text>
+        <text x="250" y="304" text-anchor="middle" font-family="Martian Mono, monospace" font-size="14" letter-spacing="3" fill="#22D3B0">OPEN EVERY HOUR</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-floor" aria-hidden="true"></div>
+</section>
+
+<section id="jobs">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Three jobs customers wrote home about</h2>
+      <p class="lede">Every story here comes from a five-star Google review.</p>
+    </div>
+    <div class="cases">
+      <article class="case rv">
+        <div class="case-art" aria-hidden="true">
+          <svg width="150" height="120" viewBox="0 0 150 120"><circle cx="75" cy="60" r="46" fill="none" stroke="#0C1A27" stroke-width="9"/><circle cx="75" cy="60" r="11" fill="#00927B"/><path d="M33 52h31M86 52h31M75 71v34" stroke="#0C1A27" stroke-width="9" stroke-linecap="round"/><path d="M40 22c6-8 2-12 8-18M104 18c6-8 2-12 8-18M72 14c6-8 2-12 8-14" stroke="#00927B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <h3>The wheel the sun melted</h3>
+        <p>Maryna's Tesla Model S steering wheel gave out to the Florida heat. CJ replaced it with a carbon-fiber wheel.</p>
+        <div class="tagrow"><span class="chip">Tesla Model S</span><span class="chip">Interior</span></div>
+      </article>
+      <article class="case rv">
+        <div class="case-art" aria-hidden="true">
+          <svg width="160" height="110" viewBox="0 0 160 110"><path d="M10 72l16-30c4-8 10-12 20-12h56c10 0 18 5 24 12l20 22c4 4 4 8 4 12v8H10z" fill="#0C1A27"/><path d="M48 38h28v22H38zM84 38h20c6 0 10 2 14 6l12 16H84z" fill="#E7ECEF"/><circle cx="44" cy="84" r="15" fill="#E7ECEF" stroke="#0C1A27" stroke-width="7"/><circle cx="122" cy="84" r="15" fill="#E7ECEF" stroke="#0C1A27" stroke-width="7"/><path d="M114 30l8-14 6 10 10-14" stroke="#00927B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Accident to factory-new</h3>
+        <q>indistinguishable from the factory finish</q>
+        <p>Dmitriy V. needed bodywork and paint after an accident. CJ also found the hidden suspension damage and fixed it.</p>
+        <div class="tagrow"><span class="chip">Body + paint</span><span class="chip">Suspension</span></div>
+      </article>
+      <article class="case rv">
+        <div class="case-art" aria-hidden="true">
+          <svg width="150" height="110" viewBox="0 0 150 110"><rect x="18" y="28" width="114" height="68" rx="10" fill="#0C1A27"/><rect x="34" y="16" width="20" height="14" rx="3" fill="#0C1A27"/><rect x="96" y="16" width="20" height="14" rx="3" fill="#0C1A27"/><path d="M38 23h12M99 23h14M106 16v14" stroke="#E7ECEF" stroke-width="3" stroke-linecap="round"/><path d="M80 40L62 66h16l-6 22 22-30H78l8-18z" fill="#22D3B0"/></svg>
+        </div>
+        <h3>The BMW that wouldn't start</h3>
+        <p>CJ got Rita H.'s BMW running and waited while she bought a new battery, then finished the job.</p>
+        <div class="tagrow"><span class="chip">Electrical</span><span class="chip">Battery</span><span class="chip">Rated a reasonable price</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="report" id="visit">
+  <div class="wrap report-grid">
+    <div class="rv">
+      <h2>You see what <em>CJ sees</em></h2>
+      <p class="lede">No mystery line items. Gabriella T. said CJ explained the issue and even showed her photos. That is how every visit should go.</p>
+      <ol class="steps">
+        <li><div><b>Send the problem</b><span>A text with the car and what it's doing. CJ answers quickly.</span></div></li>
+        <li><div><b>CJ comes to you</b><span>To your home or wherever the car is parked. Open around the clock.</span></div></li>
+        <li><div><b>Diagnosis, with pictures</b><span>You get the cause in plain words and photos of the part.</span></div></li>
+        <li><div><b>Fixed where it sits</b><span>The repair happens in your driveway. You get on with your day.</span></div></li>
+      </ol>
+    </div>
+    <div class="phone-shot rv" aria-label="An example text thread with CJ, showing a photo of a worn part">
+      <div class="screen">
+        <div class="screen-h"><span class="av">CJ</span><div><b>CJ · West Palm Mobile</b><small>Example thread</small></div></div>
+        <div class="thread">
+          <div class="bub me">Car won't start in the garage. Clicking sound.</div>
+          <div class="bub cj">On my way. Should be quick.</div>
+          <div class="snap">
+            <svg viewBox="0 0 320 170" role="img" aria-label="Annotated photo of a corroded battery terminal">
+              <rect width="320" height="170" fill="#C9D3DA"/>
+              <rect x="40" y="52" width="240" height="104" rx="10" fill="#2A3B4A"/>
+              <rect x="72" y="34" width="44" height="24" rx="4" fill="#47596A"/>
+              <rect x="204" y="34" width="44" height="24" rx="4" fill="#47596A"/>
+              <circle cx="94" cy="40" r="20" fill="#B8E6C9" opacity=".85"/><circle cx="104" cy="32" r="11" fill="#D9F3E2" opacity=".9"/>
+              <circle cx="94" cy="40" r="34" fill="none" stroke="#22D3B0" stroke-width="4"/>
+              <path d="M128 30h66" stroke="#22D3B0" stroke-width="3"/>
+              <rect x="194" y="14" width="112" height="30" rx="8" fill="#0C1A27"/>
+              <text x="250" y="34" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700" fill="#E7ECEF">Corroded terminal</text>
+            </svg>
+          </div>
+          <div class="bub cj">Here's the problem. Cleaning it up and testing the battery now.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>What rides in the van</h2>
+      <p class="lede">The services listed on CJ's Google profile, from a quick battery swap to engine work on gas and diesel.</p>
+    </div>
+    <div class="svc rv">
+      <div><b>Diagnostics</b><span>Warning lights and mystery noises, found.</span></div>
+      <div><b>Battery</b><span>Testing, jump, install where you're parked.</span></div>
+      <div><b>Brakes</b><span>Pads, rotors and the squeal that started it.</span></div>
+      <div><b>Electrical</b><span>Starting, charging and wiring faults.</span></div>
+      <div><b>Oil + filters</b><span>Changed in your driveway, not a waiting room.</span></div>
+      <div><b>Steering + suspension</b><span>Including the damage you can't see.</span></div>
+      <div><b>A/C</b><span>Because this is Florida.</span></div>
+      <div><b>Body + trim</b><span>Panels, paint and interior parts.</span></div>
+      <div><b>Exhaust</b><span>Leaks, rattles and replacements.</span></div>
+      <div><b>Engine</b><span>Gas and diesel.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="score rv">
+      <b>5.0</b>
+      <div>
+        <div class="stars" aria-label="Five stars">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg>
+        </div>
+        <span>57 reviews on Google · every one five stars</span>
+      </div>
+    </div>
+    <div class="wall">
+      <figure class="rv"><blockquote>&ldquo;Very professional and honest.&rdquo;</blockquote><figcaption class="who">Anna B.</figcaption></figure>
+      <figure class="rv"><blockquote>&ldquo;And even showed me photos.&rdquo;</blockquote><figcaption class="who">Gabriella T.</figcaption></figure>
+      <figure class="rv"><blockquote>&ldquo;Indistinguishable from the factory finish.&rdquo;</blockquote><figcaption class="who">Dmitriy V.</figcaption></figure>
+      <figure class="rv"><blockquote>&ldquo;CJ answered quickly and came to my home for a battery install.&rdquo;</blockquote><figcaption class="who">Google review</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div class="wrap call-grid">
+    <div class="rv">
+      <h2>Stuck right now? <em>Text CJ.</em></h2>
+      <p class="lede" style="color:rgba(231,236,239,.75)">Day or night. Tell him the car and what it's doing, and he'll tell you what happens next.</p>
+      <div class="num" id="num">(561) 562-9542</div>
+      <div class="cta">
+        <button class="btn btn-go" type="button" id="copyNum">Copy number</button>
+        <a class="btn btn-line" href="sms:+15615629542">Open messages</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Hours</dt><dd>Open 24 hours, every day</dd></div>
+        <div><dt>Based</dt><dd>West Palm Beach, FL 33411</dd></div>
+        <div><dt>Comes to</dt><dd>Your home, or wherever the car is parked</dd></div>
+      </dl>
+    </div>
+    <form class="composer rv" id="composer" autocomplete="off">
+      <h3>Write the text for you</h3>
+      <div>
+        <label id="lbl-issue">What's it doing?</label>
+        <div class="opts" role="group" aria-labelledby="lbl-issue" id="issues">
+          <button class="opt" type="button" aria-pressed="true" data-v="won't start">Won't start</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="has a warning light on">Warning light</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="is making a noise when I brake">Brakes</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="is blowing warm air">A/C</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="needs body work after an accident">Accident damage</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="is due for an oil change">Oil change</button>
+        </div>
+      </div>
+      <div>
+        <label for="car">The car</label>
+        <input class="field" id="car" type="text" placeholder="2019 Honda Accord" maxlength="60">
+      </div>
+      <div>
+        <label for="where">Where it is</label>
+        <input class="field" id="where" type="text" placeholder="My driveway in Wellington" maxlength="70">
+      </div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+      <button class="btn btn-go" type="submit">Copy message</button>
+      <div class="copied" id="copied"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>West Palm Mobile Mechanic · West Palm Beach, FL</span><span>5.0 on Google · 57 reviews</span></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  var NS="http://www.w3.org/2000/svg";
+  var ticks=document.getElementById("ticks"), hours=document.getElementById("hours");
+  for(var i=0;i<24;i++){
+    var a=(i/24)*Math.PI*2-Math.PI/2;
+    var r1=168,r2=i%6===0?204:194;
+    var l=document.createElementNS(NS,"line");
+    l.setAttribute("x1",250+Math.cos(a)*r1);l.setAttribute("y1",250+Math.sin(a)*r1);
+    l.setAttribute("x2",250+Math.cos(a)*r2);l.setAttribute("y2",250+Math.sin(a)*r2);
+    l.setAttribute("stroke","#22D3B0");l.setAttribute("stroke-width",i%6===0?6:4);l.setAttribute("stroke-linecap","round");
+    l.setAttribute("class","tick");
+    ticks.appendChild(l);
+    if(i%6===0){
+      var t=document.createElementNS(NS,"text");
+      var lab=["12 AM","6 AM","12 PM","6 PM"][i/6];
+      t.setAttribute("x",250+Math.cos(a)*226);t.setAttribute("y",250+Math.sin(a)*226+5);
+      t.textContent=lab;hours.appendChild(t);
+    }
+  }
+  /* the current hour glows brightest */
+  try{
+    var h=new Date().getHours();
+    var all=ticks.querySelectorAll("line");
+    for(var k=0;k<all.length;k++){ all[k].style.opacity = k===h ? 1 : .55; }
+  }catch(e){}
+
+  /* reveals */
+  var els=[].slice.call(document.querySelectorAll(".rv:not(.in)"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -12% 0px",threshold:.08});
+    els.forEach(function(el,i){ el.style.transitionDelay=(i%3)*0.18+"s"; io.observe(el); });
+  } else { els.forEach(function(el){el.classList.add("in");}); }
+
+  /* menu sheet */
+  var sheet=document.getElementById("sheet"), open=document.getElementById("menuOpen");
+  function setMenu(on){ sheet.hidden=!on; open.setAttribute("aria-expanded",on?"true":"false"); document.body.style.overflow=on?"hidden":""; }
+  open.addEventListener("click",function(){setMenu(true);});
+  document.getElementById("menuClose").addEventListener("click",function(){setMenu(false);});
+  sheet.addEventListener("click",function(e){ if(e.target.tagName==="A") setMenu(false); });
+
+  /* copy helpers */
+  function copy(text,done,node){
+    try{ navigator.clipboard.writeText(text).then(function(){done("Copied. Paste it into a text to CJ.");},function(){sel(node);done("Selected. Copy it from here.");}); }
+    catch(e){ sel(node); done("Selected. Copy it from here."); }
+  }
+  function sel(node){ try{var r=document.createRange();r.selectNodeContents(node);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){} }
+  var numBtn=document.getElementById("copyNum");
+  numBtn.addEventListener("click",function(){ copy("(561) 562-9542",function(){numBtn.textContent="Copied";setTimeout(function(){numBtn.textContent="Copy number";},1600);},document.getElementById("num")); });
+
+  /* composer */
+  var issue="won't start", issues=document.getElementById("issues"), car=document.getElementById("car"), where=document.getElementById("where"), prev=document.getElementById("preview"), note=document.getElementById("copied");
+  function build(){
+    var c=car.value.trim()||"my car", w=where.value.trim();
+    var msg="Hi CJ, "+c+" "+issue+"."+(w?" It's at "+w.replace(/^at\s+/i,"")+".":"")+" When could you come take a look?";
+    prev.textContent=msg.charAt(0).toUpperCase()+msg.slice(1);
+    return prev.textContent;
+  }
+  issues.addEventListener("click",function(e){
+    var b=e.target.closest(".opt"); if(!b) return;
+    [].forEach.call(issues.querySelectorAll(".opt"),function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
+    issue=b.getAttribute("data-v"); build();
+  });
+  car.addEventListener("input",build); where.addEventListener("input",build);
+  document.getElementById("composer").addEventListener("submit",function(e){ e.preventDefault(); copy(build(),function(m){note.textContent=m;},prev); });
+  build();
+})();
+</script>
+
+</body></html>

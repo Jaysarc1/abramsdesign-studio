@@ -1,0 +1,795 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>A Drywall &amp; Finish</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,400..900&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: an editorial page set on a wall. The hero is a lit wall whose patch disappears as the light crosses it; below, a ruled ledger, a numbered repair list, a finish-level ladder, a sealed-off plastic band, and the call. */
+:root{
+  --paper:#FFFFFF;        /* white page */
+  --wall:#E6E3DD;         /* drywall face paper grey */
+  --board:#D8CDBA;        /* drywall face paper */
+  --mud:#F1EDE5;          /* joint compound */
+  --tapepaper:#E6DAC3;
+  --ink:#212D37;          /* compound blue-grey ink */
+  --ink-soft:#55626B;
+  --tape:#2C6CCB;         /* painter's tape blue */
+  --tape-ink:#FFFFFF;
+  --rule:rgba(33,45,55,.18);
+  --glow:#FFFFFF; --shade:#5E5141;
+  --deep:#1F2A33; --deep-ink:#F2EEE6; --deep-soft:#B3BDC4; --deep-rule:rgba(242,238,230,.18);
+  --band:#E3D9C6; --band-ink:#212D37;
+  --display:"Big Shoulders","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --body:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --credit:"Martian Mono",ui-monospace,Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#121920; --wall:#17212A; --board:#2A3540; --mud:#3A4651; --tapepaper:#33404B;
+  --ink:#EEE9DF; --ink-soft:#A8B2B9; --tape:#5E9DF2; --tape-ink:#0A1420; --rule:rgba(238,233,223,.16);
+  --glow:#A9C0D4; --shade:#000000;
+  --deep:#1D2933; --deep-ink:#EEE9DF; --deep-soft:#A8B2B9; --deep-rule:rgba(238,233,223,.16);
+  --band:#202D39; --band-ink:#EEE9DF; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--band)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tape);outline-offset:3px;border-radius:4px}
+
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--band-ink) 35%,transparent);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark svg{display:block;flex:none;width:42px;height:34px}
+.mark b{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.top nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+.top nav a:not(.btn){text-decoration:none;color:var(--ink-soft)}
+.top nav a:not(.btn):hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:15px 24px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:none;color:inherit;transition:background-color .5s,border-color .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.btn-tape{background:var(--tape);color:var(--tape-ink)}
+.btn-tape:hover{transform:translateY(-2px)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.top .btn{padding:11px 18px;font-size:15px}
+
+/* hero wall */
+.hero{position:relative;min-height:max(520px,74vh);display:flex;align-items:flex-end;overflow:hidden;border-block:1px solid var(--rule);background:var(--wall)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero canvas.over{z-index:2;pointer-events:none}
+.hero .wrap{position:relative;width:100%;padding-block:56px 60px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(80px,13.75vw,220px);line-height:.84;letter-spacing:-.01em;text-transform:uppercase;margin:0;max-width:9ch}
+.hero .lede{max-width:44ch;margin:26px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--ink-soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stars{display:flex;align-items:center;gap:10px;margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+.stars i{display:inline-flex;gap:3px;font-style:normal;color:var(--tape)}
+
+/* ledger */
+.ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.ledger div{padding:30px 26px 32px;border-left:1px solid var(--rule)}
+.ledger div:first-child{border-left:0;padding-left:0}
+.ledger b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(34px,3.6vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:.005em}
+.ledger span{display:block;margin-top:8px;font-size:15px;color:var(--ink-soft)}
+
+section{padding-block:clamp(56px,6vw,92px)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.88;letter-spacing:-.005em;text-transform:uppercase;margin:0;text-wrap:balance}
+.intro{color:var(--ink-soft);max-width:46ch;margin:22px 0 0;font-size:18px}
+
+/* repairs */
+.repairs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.repairs .head{position:sticky;top:110px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:30px 0 32px;border-bottom:1px solid var(--rule)}
+.row .n{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--tape);padding-top:8px}
+.row h3{font-family:var(--display);font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:.98;text-transform:uppercase;margin:0 0 10px;letter-spacing:.005em}
+.row p{margin:0;color:var(--ink-soft)}
+.row .src{display:block;margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--ink)}
+
+/* levels */
+.levels{border-top:1px solid var(--rule)}
+.lv-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:56px}
+.swatch{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--board);box-shadow:0 1px 0 var(--rule),0 30px 60px -40px color-mix(in srgb,var(--shade) 55%,transparent)}
+.swatch canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.picker span{display:block;text-align:center;border-radius:12px;border:1.5px solid var(--rule);color:var(--ink);font-family:var(--display);font-weight:800;font-size:28px;line-height:1;padding:14px 0;transition:background-color .9s,border-color .9s,color .9s}
+.picker span[aria-pressed="true"]{background:var(--tape);border-color:var(--tape);color:var(--tape-ink)}
+.lv-copy{margin-top:30px;min-height:190px}
+.lv-copy .k{font-family:var(--mono);font-size:13px;color:var(--tape)}
+.lv-copy h3{font-family:var(--display);font-weight:800;font-size:clamp(40px,4vw,60px);line-height:.9;text-transform:uppercase;margin:8px 0 14px}
+.lv-copy p{margin:0;color:var(--ink-soft);max-width:40ch}
+.ask{margin-top:24px;font-weight:600}
+.ask a{color:var(--tape);text-underline-offset:4px}
+
+/* plastic */
+.sealed{position:relative;background:var(--deep);color:var(--deep-ink);overflow:hidden;padding-block:clamp(60px,7vw,104px)}
+.sealed .sheet{position:absolute;inset:-10% -5%;opacity:.55;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 52px,transparent 52px 118px,rgba(255,255,255,.08) 118px 121px,transparent 121px 170px),
+    repeating-linear-gradient(90deg,transparent 0 210px,rgba(255,255,255,.06) 210px 260px,transparent 260px 380px),
+    linear-gradient(180deg,rgba(255,255,255,.07),transparent 40%,rgba(255,255,255,.05) 80%,transparent);
+  animation:breathe 26s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:translateX(-60px) skewX(-1.2deg)}}
+.sealed .wrap{position:relative}
+.sealed blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(40px,5.6vw,86px);line-height:.94;text-transform:uppercase;max-width:17ch}
+.sealed blockquote span{color:color-mix(in srgb,var(--tape) 60%,var(--deep-ink))}
+.sealed .more{max-width:52ch;margin:30px 0 0;font-size:19px;color:var(--deep-soft)}
+.sealed .who{display:block;margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--deep-ink)}
+
+/* reviews */
+.quotes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:56px}
+.q{margin:0;border-top:1px solid var(--ink);padding-top:24px}
+.q blockquote{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(26px,2.4vw,36px);line-height:1.04;text-transform:uppercase;letter-spacing:.005em}
+.q figcaption{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+.q1{grid-column:1/8}.q2{grid-column:8/13}.q3{grid-column:1/6}.q4{grid-column:6/13}
+.q1 blockquote{font-size:clamp(34px,3.6vw,54px)}
+
+/* call */
+.call{border-top:1px solid var(--rule)}
+.call-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end}
+.phone{display:block;font-family:var(--display);font-weight:800;font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.005em;margin:28px 0 30px;user-select:all;font-variant-numeric:tabular-nums}
+.copy-note{min-height:22px;margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--tape)}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours caption{text-align:left;font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;padding-bottom:12px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--rule)}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:14px}
+.hours tr.today td{color:var(--tape);font-weight:700}
+
+footer{border-top:1px solid var(--rule);padding-block:34px 56px;font-size:14px;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* everything centered */
+.top{flex-direction:column;justify-content:center;gap:12px;padding-block:24px 18px}
+.top nav{justify-content:center}
+.hero .wrap{text-align:center}
+h1{margin-inline:auto}
+.hero .lede{margin-inline:auto}
+.stars{justify-content:center}
+.ledger{text-align:center}
+.ledger div:first-child{padding-left:26px}
+.repairs{grid-template-columns:1fr;justify-items:center;text-align:center}
+.repairs .head{position:static;max-width:920px}
+.intro{margin-inline:auto}
+.rows{width:100%;max-width:880px}
+.row{grid-template-columns:1fr;gap:6px;text-align:center}
+.row .n{padding-top:0}
+.top-copy{text-align:center}
+.lv-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+.swatch{width:100%;max-width:760px}
+.lv-grid>div:last-child{width:100%;max-width:640px}
+.lv-copy p{margin-inline:auto}
+.sealed{text-align:center}
+.sealed blockquote,.sealed .more{margin-inline:auto}
+.quotes{max-width:980px;margin-inline:auto}
+.q{text-align:center}
+.q1,.q2,.q3,.q4{grid-column:1/-1}
+.call-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+.call-grid>div{width:100%;max-width:640px}
+.hours caption{text-align:center}
+footer .wrap{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+@media (min-width:961px){
+  body{font-size:20px;font-weight:600}
+  .top nav{font-size:17px;font-weight:700}
+  .hero .lede{font-size:25px}
+  .stars{font-size:16px;font-weight:600}
+  .ledger span{font-size:18px}
+  .intro{font-size:23px;max-width:40ch}
+  .row h3{font-size:46px}
+  .row p{font-size:20px}
+  .row .src,.lv-copy .k,.sealed .who,.q figcaption{font-size:16px;font-weight:600}
+  .lv-copy p{font-size:21px}
+  .sealed .more{font-size:23px}
+  .hours{font-size:20px}
+  .hours td:last-child{font-size:17px}
+  footer{font-size:17px}
+}
+
+/* reveal: rests visible; slides in sideways like a trowel pass */
+.pass{transition:transform 1.4s cubic-bezier(.22,.7,.1,1),opacity 1.4s ease}
+.pass.pre{transform:translateX(-30px);opacity:.3}
+@media (prefers-reduced-motion:reduce){.pass,.pass.pre{transition:none;transform:none;opacity:1}.sealed .sheet{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:960px){
+  .top nav{display:none}
+  .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger div:nth-child(3){border-left:0;padding-left:0}
+  .ledger div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .repairs,.lv-grid,.call-grid{grid-template-columns:1fr}
+  .repairs .head{position:static}
+  .q1,.q2,.q3,.q4{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top{padding-block:14px}
+  .mark b{font-size:21px}
+  .hero{min-height:0;text-align:center}
+  .hero .wrap{padding-block:40px 44px}
+  h1{margin-inline:auto}
+  .hero .lede{margin-inline:auto}
+  .ctas{justify-content:center}
+  .ctas .btn{flex:1 1 100%}
+  .stars{justify-content:center}
+  .ledger{text-align:center}
+  .ledger div,.ledger div:first-child,.ledger div:nth-child(3){padding:24px 10px;border-left:0}
+  .ledger div:nth-child(even){border-left:1px solid var(--rule)}
+  section{padding-block:52px}
+  .head,.levels .wrap>.top-copy,.call-grid>div:first-child{text-align:center}
+  .intro{margin-inline:auto}
+  .row{grid-template-columns:1fr;gap:6px;text-align:center}
+  .row .n{padding-top:0}
+  .picker{gap:6px}
+  .picker span{font-size:24px;padding:12px 0}
+  .lv-copy{text-align:center;min-height:0}
+  .lv-copy p{margin-inline:auto}
+  .sealed{text-align:center}
+  .sealed blockquote,.sealed .more{margin-inline:auto}
+  .q{text-align:center}
+  footer .wrap{justify-content:center;text-align:center}
+}
+
+/* headline lockup on wider screens: LIKE, then NOTHING and EVER turned on their side, HAPPENED across the bottom; the script fits the sizes to the font */
+@media (min-width:641px){
+  h1.lk{display:grid;width:max-content;max-width:none;letter-spacing:0;line-height:1;font-size:clamp(175px,23.75vw,375px);font-variation-settings:"opsz" 72}
+  h1.lk .r1{display:flex;align-items:flex-start}
+  h1.lk .w{display:block;line-height:1;white-space:nowrap}
+  h1.lk .col{display:flex;align-items:flex-start}
+  h1.lk .v{writing-mode:vertical-rl;transform:rotate(180deg)}
+  h1.lk .dot{display:none}
+}
+</style>
+
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<header class="wrap top">
+  <a class="mark" href="#top" aria-label="A Drywall and Finish, home">
+    <svg width="42" height="34" viewBox="0 0 42 34" aria-hidden="true"><path d="M9 7.2 L40 1.2 L40 27 L9 27 Z" fill="#86A7BE"/><path d="M38.6 1.5 L40 1.2 L40 27 L38.6 27 Z" fill="#5E8299"/><path d="M1.5 11.6 L35 5.4 L35 32.5 L1.5 32.5 Z" fill="#ECE5DD" stroke="#C9BFB3" stroke-width=".7"/><path fill="#16294A" fill-rule="evenodd" d="M10.2 29.15 L16.1 12.05 L20.4 12.05 L26.3 29.15 L22.4 29.15 L21.3 25.65 L15.2 25.65 L14.1 29.15 Z M16.2 22.45 L20.3 22.45 L18.25 15.85 Z"/></svg>
+    <b>Drywall &amp; Finish</b>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#repairs">Repairs</a>
+    <a href="#levels">Finish levels</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1><span class="r1"><span class="w big">Like</span> <span class="col"><span class="w v">nothing</span> <span class="w v">ever</span></span></span> <span class="w hap">happened<span class="dot">.</span></span></h1>
+      <p class="lede">Ceiling and wall repairs by Noe.</p>
+      <div class="stars"><i aria-hidden="true">★★★★★</i>5 stars on Google</div>
+    </div>
+    <canvas class="over" id="patch" aria-hidden="true"></canvas>
+    <button class="mute" id="mute" type="button" aria-label="Sound" aria-pressed="false" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 7h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="wave" d="M12 6.2a4 4 0 0 1 0 5.6M14 4.3a6.6 6.6 0 0 1 0 9.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="x" d="M12 6.5l4 5M16 6.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <div class="wrap ledger" role="list">
+    <div role="listitem" class="pass"><b>124 / 125</b><span>five-star Google reviews</span></div>
+    <div role="listitem" class="pass"><b>Floor to ceiling</b><span>plastic around the work area</span></div>
+    <div role="listitem" class="pass"><b>Every day</b><span>cleaned up before they leave</span></div>
+    <div role="listitem" class="pass"><b>Mon to Sat</b><span>open six days a week</span></div>
+  </div>
+
+  <section id="repairs">
+    <div class="wrap repairs">
+      <div class="head pass">
+        <h2>The damage people call about.</h2>
+        <p class="intro">Straight from the reviews: a leak, a roof job gone wrong, an old plaster ceiling, the corners that never looked right.</p>
+      </div>
+      <div class="rows">
+        <article class="row pass"><span class="n">01</span><div><h3>Ceilings after a leak or a roof job</h3><p>Cut out, replaced and finished so the ceiling reads as one surface again.</p><span class="src">Alex S., after roofers damaged a ceiling</span></div></article>
+        <article class="row pass"><span class="n">02</span><div><h3>Plaster ceilings in older homes</h3><p>Damaged plaster cut back, new drywall set in, and blended into what is left.</p><span class="src">C. W., two patches in one ceiling</span></div></article>
+        <article class="row pass"><span class="n">03</span><div><h3>Corners and baseboards</h3><p>The edges that show every flaw, squared up and finished.</p><span class="src">Alex S., on a second job</span></div></article>
+        <article class="row pass"><span class="n">04</span><div><h3>Painting to close it out</h3><p>House painting comes up in reviews too, so ask about it when you call about the repair.</p></div></article>
+        <article class="row pass"><span class="n">05</span><div><h3>Texture, when you ask for it</h3><p>Smooth is the starting point. If you want texture matched, say so upfront, the way one reviewer advises.</p><span class="src">C. W.</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="levels" class="levels">
+    <div class="wrap">
+      <div class="top-copy pass">
+        <h2>Every wall has a finish level.</h2>
+        <p class="intro">Drywall finish runs from 0 to 5. The one a room needs depends on the paint and the light that hits it. Here are all six.</p>
+      </div>
+      <div class="lv-grid">
+        <div class="swatch pass"><canvas id="swatch" aria-hidden="true"></canvas></div>
+        <div class="pass">
+          <div class="picker" aria-hidden="true">
+            <span data-l="0" aria-pressed="false">0</span><span data-l="1" aria-pressed="false">1</span><span data-l="2" aria-pressed="false">2</span><span data-l="3" aria-pressed="false">3</span><span data-l="4" aria-pressed="false">4</span><span data-l="5" aria-pressed="true">5</span>
+          </div>
+          <div class="lv-copy">
+            <div class="k" id="lv-k">Level 5</div>
+            <h3 id="lv-h">Full skim</h3>
+            <p id="lv-p">Level 4 plus a thin skim over the whole wall. For glossy paint and walls that catch hard side light.</p>
+          </div>
+          <p class="ask">Not sure which one your room needs? <a href="#call">Ask Noe.</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sealed">
+    <div class="sheet" aria-hidden="true"></div>
+    <div class="wrap pass">
+      <blockquote>“They blocked off the area that they worked in with <span>plastic from floor to ceiling</span>”</blockquote>
+      <p class="more">“…preventing dust from transferring throughout the house and they cleaned up before the end of each work day.”</p>
+      <span class="who">C. W., Google review</span>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2 class="pass">125 reviews. 124 at five stars.</h2>
+      <div class="quotes">
+        <figure class="q q1 pass"><blockquote>“Noe and his wife did an excellent job patching my ceiling in two different places.”</blockquote><figcaption>C. W.</figcaption></figure>
+        <figure class="q q2 pass"><blockquote>“They’re here quick, did a perfect and excellent job”</blockquote><figcaption>Maria S.</figcaption></figure>
+        <figure class="q q3 pass"><blockquote>“They are clean and respectful”</blockquote><figcaption>Alex S.</figcaption></figure>
+        <figure class="q q4 pass"><blockquote>“Noe and his team did an exceptional job for me on two different occasions.”</blockquote><figcaption>Alex S.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" class="call">
+    <div class="wrap call-grid">
+      <div class="pass">
+        <h2>Tell Noe what happened.</h2>
+        <p class="intro">A leak, a roof job, an old plaster ceiling. Call and describe what you are looking at.</p>
+        <span class="phone" id="phone">561-598-4931</span>
+      </div>
+      <div class="pass">
+        <table class="hours" id="hours">
+          <caption>Hours</caption>
+          <tbody>
+            <tr data-d="1"><td>Monday</td><td>7 AM to 6 PM</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>7 AM to 6 PM</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>7 AM to 6 PM</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>7 AM to 6 PM</td></tr>
+            <tr data-d="5"><td>Friday</td><td>7 AM to 6 PM</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>8:30 AM to 5 PM</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>A Drywall &amp; Finish LLC</span><span>Drywall repair and finishing · South Florida</span></div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function clamp(v){return v<0?0:v>1?1:v;}
+  function ease(v){return 1-Math.pow(1-v,3);}
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+
+  /* hero: the patch shows under raking light, then fades as the light crosses */
+  var wall=document.getElementById('wall'),wx=wall.getContext('2d'),W=0,H=0,dpr=1,bumps=[],patch=null,t0=null,raf=0,onscreen=true,colors={};
+  function readColors(){colors={ink:css('--ink'),inksoft:css('--ink-soft'),wall:css('--wall'),glow:css('--glow'),shade:css('--shade'),tape:css('--tape'),board:css('--board'),mud:css('--mud'),tapepaper:css('--tapepaper')};colors.dark=isDark(colors.wall);}
+  function isDark(h){var m=/^#?([0-9a-f]{6})$/i.exec(String(h).trim());if(!m)return false;var v=parseInt(m[1],16);return ((v>>16)*.3+((v>>8)&255)*.59+(v&255)*.11)<110;}
+
+  /* fit the headline lockup: every size comes from the font's own measurements so the block locks square */
+  var H1=document.querySelector('.hero h1'),LKQ=window.matchMedia?window.matchMedia('(min-width:641px)'):null,LKM=null,mctx=document.createElement('canvas').getContext('2d');
+  function fitHead(){
+    LKM=null;if(!H1)return;
+    var ws=H1.querySelectorAll('.w'),col=H1.querySelector('.col');if(ws.length<4||!col)return;
+    for(var i=0;i<4;i++)ws[i].style.cssText='';col.style.cssText='';H1.style.fontSize='';
+    var wrap=H1.parentNode,wcs=getComputedStyle(wrap),aw=wrap.clientWidth-(parseFloat(wcs.paddingLeft)||0)-(parseFloat(wcs.paddingRight)||0);
+    if(!LKQ||!LKQ.matches){
+      /* phone: the headline is set a quarter bigger and eased down only if its longest word would run past the screen */
+      H1.classList.remove('lk');
+      var mw=0,k0=1,fs0=parseFloat(getComputedStyle(H1).fontSize);for(i=0;i<4;i++)mw=Math.max(mw,ws[i].getBoundingClientRect().width);
+      if(aw>0&&mw>aw)k0=aw/mw*.98;
+      /* and the whole hero stays in view on a short phone */
+      var hr0=wrap.parentNode.getBoundingClientRect(),hh=H1.getBoundingClientRect().height,
+          ah0=(window.innerHeight||0)-(hr0.top+(window.scrollY||window.pageYOffset||0))-(wrap.getBoundingClientRect().height-hh)-6;
+      if(ah0>0&&hh*k0>ah0)k0=ah0/hh;
+      if(k0<1&&fs0>0)H1.style.fontSize=Math.max(48,fs0*k0)+'px';
+      return;
+    }
+    H1.classList.add('lk');
+    var cs=getComputedStyle(H1),A=parseFloat(cs.fontSize);
+    mctx.font='800 100px '+cs.fontFamily;var mm=mctx.measureText('LIKE');
+    if(!(mm.fontBoundingBoxAscent>0)||!(mm.actualBoundingBoxAscent>0)){H1.classList.remove('lk');return;}
+    var fa=mm.fontBoundingBoxAscent/100,fd=mm.fontBoundingBoxDescent/100,cap=mm.actualBoundingBoxAscent/100;
+    var pr=document.createElement('span');pr.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';H1.appendChild(pr);
+    function wid(t){pr.textContent=t;return pr.getBoundingClientRect().width/100;}
+    var uL=wid('Like'),uN=wid('Nothing'),uE=wid('Ever'),uH=wid('Happened');
+    H1.removeChild(pr);
+    /* NOTHING and EVER both run the height of LIKE, so EVER sets bigger; HAPPENED runs the full width of the line above */
+    function dims(A){var capA=cap*A,f=capA/uN,fE=capA/uE,capF=cap*f,capE=cap*fE,gap=capA*.08,cg=capF*.22,row=uL*A+gap+capF+cg+capE,B=row/uH,rg=capA*.1;
+      return {A:A,capA:capA,f:f,fE:fE,gap:gap,cg:cg,row:row,B:B,rg:rg,h:capA+rg+cap*B};}
+    var d=dims(A);
+    /* the whole hero stays in view: ease the lockup down only where the screen is too narrow or too short */
+    var hero=wrap.parentNode,top=hero.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0),
+        other=wrap.getBoundingClientRect().height-H1.getBoundingClientRect().height,ah=(window.innerHeight||0)-top-other-6;
+    var k=1;if(aw>0)k=Math.min(k,aw/d.row);if(ah>0)k=Math.min(k,ah/d.h);
+    if(k<1)d=dims(Math.max(96,A*k));
+    function tr(S){var base=(1-(fa+fd))/2*S+fa*S;return {t:base-cap*S,b:S-base};}
+    var tA=tr(d.A),tF=tr(d.f),tE=tr(d.fE),tB=tr(d.B);
+    ws[0].style.cssText='font-size:'+d.A+'px;margin:'+(-tA.t)+'px 0 '+(-tA.b)+'px';
+    col.style.cssText='margin-left:'+d.gap+'px';
+    ws[1].style.cssText='font-size:'+d.f+'px;margin-left:'+(-tF.t)+'px;margin-right:'+(-tF.b)+'px';
+    ws[2].style.cssText='font-size:'+d.fE+'px;margin-left:'+(d.cg-tE.t)+'px;margin-right:'+(-tE.b)+'px';
+    ws[3].style.cssText='font-size:'+d.B+'px;margin:'+(d.rg-tB.t)+'px 0 '+(-tB.b)+'px';
+    LKM={tA:tA,tF:tF,tE:tE,tB:tB,gap:d.gap,rg:d.rg,capA:d.capA,capB:cap*d.B};
+  }
+  /* the patch over the headline: new board, paper tape, two coats, a sanding, then paint */
+  var pc=document.getElementById('patch'),px=pc.getContext('2d'),PR=null,dust=[],knife=[],screws=[],cleared=false;
+  function patchRect(){
+    var hero=wall.parentNode,hr=hero.getBoundingClientRect(),ws=hero.querySelectorAll('h1 .w');
+    if(ws.length<4)return null;
+    var r0=ws[0].getBoundingClientRect(),r1=ws[1].getBoundingClientRect(),r2=ws[2].getBoundingClientRect(),r3=ws[3].getBoundingClientRect();
+    if(LKM){
+      /* lockup: the patch takes the back of LIKE, all of NOTHING and EVER, and the top of HAPPENED */
+      var pd=LKM.gap*.45,capTop=r0.top+LKM.tA.t-hr.top,hapTop=r3.top+LKM.tB.t-hr.top;
+      var lx0=Math.max(8,r0.left-hr.left+r0.width*.52),lx1=Math.min(hr.width-8,r2.right-hr.left-LKM.tE.b+pd),
+          ly0=Math.max(8,capTop-pd),ly1=hapTop+LKM.capB*.42;
+      return {x:lx0,y:ly0,w:lx1-lx0,h:ly1-ly0,fs:LKM.capA*.55};
+    }
+    /* phone: the patch takes the bottom of the first line, the middle words whole and the top of HAPPENED */
+    var fs=parseFloat(getComputedStyle(ws[0]).fontSize)||100,R=[r0,r1,r2,r3];
+    var x0=Infinity,x1=-Infinity;R.forEach(function(r){x0=Math.min(x0,r.left);x1=Math.max(x1,r.right);});
+    x0=Math.max(8,x0-hr.left-fs*.1);x1=Math.min(hr.width-8,x1-hr.left+fs*.1);
+    var y0=(r0.top+r0.bottom)/2-hr.top-fs*.12,y1=(r3.top+r3.bottom)/2-hr.top+fs*.02;
+    if(y1-y0<fs*.8)y1=y0+fs*.8;
+    return {x:x0,y:y0,w:x1-x0,h:y1-y0,fs:fs*.85};
+  }
+  function preparePatch(){
+    PR=patchRect();cleared=false;if(!PR)return;
+    var P=PR;seed=21;knife=[];dust=[];screws=[];u=Math.max(14,P.fs*.3);
+    for(var i=0;i<9;i++)knife.push({y:P.y+rnd()*P.h,b:(rnd()-.5)*P.h*.12,a:.5+rnd()*.5});
+    for(i=0;i<54;i++)dust.push({x:P.x+rnd()*P.w,y:P.y+P.h*(.3+rnd()*.7),vx:(rnd()-.5)*30,vy:10+rnd()*30,d:rnd()*.7,r:.6+rnd()*1.4});
+    var ix=Math.min(P.w*.12,P.fs*.18),iy=Math.min(P.h*.12,P.fs*.18);
+    [[ix,iy],[P.w/2,iy],[P.w-ix,iy],[ix,P.h-iy],[P.w/2,P.h-iy],[P.w-ix,P.h-iy]].forEach(function(s,k){screws.push({x:P.x+s[0],y:P.y+s[1],t:.25+k*.11});});
+  }
+
+  /* the tool for each step, no hands, no tape */
+  var u=14,SK='#C68A62',SKL='#DCA47C',SKD='#9C6844',MET='#B4BBC1',METD='#6E777F';
+  function rr(x,y,w,h,r){px.beginPath();px.moveTo(x+r,y);px.arcTo(x+w,y,x+w,y+h,r);px.arcTo(x+w,y+h,x,y+h,r);px.arcTo(x,y+h,x,y,r);px.arcTo(x,y,x+w,y,r);px.closePath();}
+  function drill(tx,ty,a){
+    if(a<=0)return;var r=.45;px.save();px.globalAlpha=a;px.translate(tx,ty);px.rotate(r);
+    px.strokeStyle=METD;px.lineCap='round';px.lineWidth=Math.max(1.5,u*.07);px.beginPath();px.moveTo(0,0);px.lineTo(.55*u,0);px.stroke();
+    px.fillStyle=MET;rr(.5*u,-.17*u,.32*u,.34*u,.06*u);px.fill();
+    px.fillStyle=colors.tape;rr(.8*u,-.36*u,1.5*u,.72*u,.24*u);px.fill();
+    rr(1.55*u,.1*u,.5*u,1.35*u,.16*u);px.fill();
+    px.fillStyle=colors.ink;rr(1.35*u,1.38*u,.95*u,.42*u,.1*u);px.fill();
+    px.fillStyle='rgba(255,255,255,.28)';rr(.92*u,-.3*u,1.25*u,.15*u,.07*u);px.fill();
+    px.restore();
+  }
+  function blade(cx,cy,L,bang,hang,arm,a){
+    if(a<=0)return;var bx=Math.cos(bang),by=Math.sin(bang),hx=Math.cos(hang),hy=Math.sin(hang),fx=cx+hx*.55*u,fy=cy+hy*.55*u;
+    px.save();px.globalAlpha=a;
+    var g=px.createLinearGradient(cx,cy,fx,fy);g.addColorStop(0,'#DDE1E4');g.addColorStop(1,METD);px.fillStyle=g;
+    px.beginPath();px.moveTo(cx-bx*L,cy-by*L);px.lineTo(cx+bx*L,cy+by*L);px.lineTo(fx+bx*.22*u,fy+by*.22*u);px.lineTo(fx-bx*.22*u,fy-by*.22*u);px.closePath();px.fill();
+    px.globalAlpha=a*.5;px.strokeStyle=METD;px.lineWidth=1;px.stroke();px.globalAlpha=a;
+    px.translate(fx,fy);px.rotate(hang);px.fillStyle=colors.inksoft;rr(0,-.17*u,1.6*u,.34*u,.17*u);px.fill();
+    px.restore();
+  }
+  function sander(x,y,a){
+    if(a<=0)return;px.save();px.globalAlpha=a;
+    px.fillStyle=METD;rr(x-1*u,y+.3*u,2*u,.24*u,.08*u);px.fill();
+    px.fillStyle=colors.tape;rr(x-.98*u,y-.42*u,1.96*u,.78*u,.16*u);px.fill();
+    px.restore();
+  }
+  function roller(cx,y,rw,a){
+    /* the roll lies across, the frame comes off its right end and the handle hangs straight down from the middle */
+    if(a<=0)return;px.save();px.globalAlpha=a;
+    var h=.56*u,x0=cx-rw/2,x1=cx+rw/2;
+    var g=px.createLinearGradient(0,y-h/2,0,y+h/2);g.addColorStop(0,'#E4E0D8');g.addColorStop(.4,'#FFFFFF');g.addColorStop(1,'#D9D4CB');
+    px.fillStyle=g;rr(x0,y-h/2,rw,h,.24*u);px.fill();
+    px.globalAlpha=a*.45;px.strokeStyle=colors.inksoft;px.lineWidth=1;px.stroke();px.globalAlpha=a;
+    px.strokeStyle=METD;px.lineWidth=Math.max(2,u*.1);px.lineCap='round';px.lineJoin='round';
+    px.beginPath();px.moveTo(x1,y);px.lineTo(x1+.22*u,y);px.lineTo(x1+.22*u,y+h/2+.32*u);px.lineTo(cx,y+h/2+.32*u);px.lineTo(cx,y+h/2+.62*u);px.stroke();
+    px.fillStyle=colors.inksoft;rr(cx-.18*u,y+h/2+.58*u,.36*u,1.7*u,.18*u);px.fill();
+    px.restore();
+  }
+  function ease2(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+  function paintPatch(t){
+    if(cleared)return;
+    px.setTransform(dpr,0,0,dpr,0,0);px.clearRect(0,0,W,H);
+    if(!PR||reduce||t>=7.2){cleared=true;return;}
+    var P=PR,c=colors,fs=P.fs,m=fs*.2,lw=Math.max(1.2,fs*.012);
+
+    /* the words under the patch stay hidden until the patch is done: a copy of the bare wall covers them, then lets go */
+    var cv=1-clamp((t-6.45)/.7);
+    if(cv>0){var ex2=Math.max(4,fs*.06),X=Math.max(0,Math.floor((P.x-ex2)*dpr)),Y=Math.max(0,Math.floor((P.y-ex2)*dpr)),
+      Wd=Math.min(wall.width-X,Math.ceil((P.w+2*ex2)*dpr)),Hd=Math.min(wall.height-Y,Math.ceil((P.h+2*ex2)*dpr));
+      px.save();px.setTransform(1,0,0,1,0,0);px.globalAlpha=cv;px.drawImage(wall,X,Y,Wd,Hd,X,Y,Wd,Hd);px.restore();}
+    if(t>=6.45){px.globalAlpha=1;return;}
+    if(t<0){
+      var bp=ease(clamp((t+.7)/.6)),off=(1-bp)*fs*.6;
+      px.globalAlpha=bp;px.fillStyle=c.board;px.fillRect(P.x,P.y+off,P.w,P.h);
+      px.globalAlpha=.6*bp;px.strokeStyle=c.shade;px.lineWidth=lw*1.6;px.strokeRect(P.x,P.y+off,P.w,P.h);
+      px.globalAlpha=1;return;
+    }
+    var m1=clamp((t-2.1)/.85),m2=clamp((t-3.0)/.85),sand=clamp((t-3.9)/.9),paint=clamp((t-4.85)/1.4);
+    /* the roller goes up one strip and down the next, side by side, until the patch is covered */
+    var L=P.x-m-fs*.12,R=P.x+P.w+m+fs*.12,T=P.y-m-fs*.12,Bt=P.y+P.h+m+fs*.12,nc=Math.max(2,Math.round((R-L)/(fs*1.15))),rw=(R-L)/nc;
+    var kc=Math.min(nc-1,Math.floor(paint*nc)),kp=paint>=1?1:ease2(paint*nc-kc),up=kc%2===0,yE=up?Bt-(Bt-T)*kp:T+(Bt-T)*kp,cxE=L+rw*(kc+.5);
+    px.save();
+    if(paint>0){px.beginPath();px.rect(L+rw*(kc+1),-10,W+20,H+20);if(up)px.rect(L+rw*kc-1,-10,rw+2,yE+10);else px.rect(L+rw*kc-1,yE,rw+2,H+20-yE);px.clip();}
+    if(m2<1){
+      px.globalAlpha=1;px.fillStyle=c.board;px.fillRect(P.x,P.y,P.w,P.h);
+      px.globalAlpha=.6;px.strokeStyle=c.shade;px.lineWidth=lw*1.6;px.strokeRect(P.x,P.y,P.w,P.h);
+      px.globalAlpha=.5;px.strokeStyle=c.glow;px.lineWidth=lw;px.strokeRect(P.x+lw*1.5,P.y+lw*1.5,P.w-lw*3,P.h-lw*3);
+      screws.forEach(function(s){var a=clamp((t-s.t)/.12);if(a<=0)return;px.globalAlpha=a*.75;px.fillStyle=c.shade;px.beginPath();px.arc(s.x,s.y,Math.max(1.6,fs*.018)*(1+(1-a)*.8),0,6.283);px.fill();});
+      var tw=Math.max(8,fs*.11);
+      [[P.x,P.y,P.w,0],[P.x+P.w,P.y,0,P.h],[P.x+P.w,P.y+P.h,-P.w,0],[P.x,P.y+P.h,0,-P.h]].forEach(function(S,k){
+        var a=ease(clamp((t-.95-k*.26)/.34));if(a<=0)return;
+        var r=S[3]===0?[Math.min(S[0],S[0]+S[2]*a)-tw/2,S[1]-tw/2,Math.abs(S[2]*a)+tw,tw]:[S[0]-tw/2,Math.min(S[1],S[1]+S[3]*a)-tw/2,tw,Math.abs(S[3]*a)+tw];
+        px.globalAlpha=.96;px.fillStyle=c.tapepaper;px.fillRect(r[0],r[1],r[2],r[3]);
+        px.globalAlpha=.22;px.strokeStyle=c.shade;px.lineWidth=1;px.strokeRect(r[0],r[1],r[2],r[3]);
+      });
+    }
+    function coat(prog,ex,alpha){
+      /* the knife pulls each coat from the top of the patch down to the bottom */
+      if(prog<=0)return;
+      var x=P.x-ex,y=P.y-ex,w=P.w+2*ex,h=P.h+2*ex,f=ex*.9,sy=y-f+ease(prog)*(h+2*f);
+      px.save();px.beginPath();px.rect(x-f-2,y-f-2,w+2*f+4,sy-(y-f-2));px.clip();
+      px.fillStyle=c.mud;px.globalAlpha=alpha;px.fillRect(x,y,w,h);
+      for(var k=1;k<=6;k++){var e=f*k/6;px.globalAlpha=alpha*.17;px.fillRect(x-e,y-e,w+2*e,h+2*e);}
+      px.restore();
+      if(prog<1){
+        px.lineWidth=lw;
+        px.globalAlpha=.5;px.strokeStyle=c.glow;px.beginPath();px.moveTo(x-f*.5,sy-lw);px.lineTo(x+w+f*.5,sy-lw);px.stroke();
+        px.globalAlpha=.3;px.strokeStyle=c.shade;px.beginPath();px.moveTo(x-f*.5,sy+lw*.5);px.lineTo(x+w+f*.5,sy+lw*.5);px.stroke();
+      }
+    }
+    coat(m1,m*.45,.6);coat(m2,m,1);
+    /* knife marks, sanded away */
+    var tex=clamp((t-2.95)/.3)*(1-sand);
+    if(tex>0){
+      px.lineWidth=Math.max(1,fs*.02);
+      knife.forEach(function(k){
+        var x0=P.x-m*.4,x1=P.x+P.w+m*.4,mx=P.x+P.w/2;
+        px.globalAlpha=tex*.22*k.a;px.strokeStyle=c.glow;px.beginPath();px.moveTo(x0,k.y);px.quadraticCurveTo(mx,k.y+k.b,x1,k.y);px.stroke();
+        px.globalAlpha=tex*.14*k.a;px.strokeStyle=c.shade;px.beginPath();px.moveTo(x0,k.y+lw*1.5);px.quadraticCurveTo(mx,k.y+k.b+lw*1.5,x1,k.y+lw*1.5);px.stroke();
+      });
+    }
+    if(t>3.9&&t<5.4){
+      px.fillStyle=c.board;
+      dust.forEach(function(d){var s=t-3.9-d.d;if(s<0||s>1.2)return;px.globalAlpha=(1-s/1.2)*.7;px.beginPath();px.arc(d.x+d.vx*s,d.y+d.vy*s+60*s*s,d.r,0,6.283);px.fill();});
+    }
+    px.restore();
+    /* wet paint sheen just behind the roller */
+    if(paint>0&&paint<1){var bw=fs*.7,y2=up?yE+bw:yE-bw,g=px.createLinearGradient(0,y2,0,yE);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,c.glow);px.globalAlpha=.28;px.fillStyle=g;px.fillRect(cxE-rw/2,Math.min(yE,y2),rw,bw);}
+
+    /* the tools for each step */
+    function fade(a,b){return clamp((t-a)/.15)*clamp((b-t)/.15);}
+    var da=fade(.1,.92);
+    if(da>0){
+      var q=(t-.25)/.11,k=Math.max(0,Math.min(5,Math.floor(q))),f=q-Math.floor(q),A=screws[k],B=screws[Math.min(5,k+1)],X=A.x,Y=A.y;
+      if(q<0){var o=Math.min(1,-q)*u*1.5;X+=o;Y+=o;}
+      else if(q<5&&f>=.55){var e=ease((f-.55)/.45);X+=(B.x-A.x)*e;Y+=(B.y-A.y)*e;}
+      drill(X,Y,da);
+    }
+    var ta=fade(.95,2.07);
+    if(ta>0){
+      var sides=[[P.x,P.y,P.w,0],[P.x+P.w,P.y,0,P.h],[P.x+P.w,P.y+P.h,-P.w,0],[P.x,P.y+P.h,0,-P.h]],j=0;
+      for(var i=1;i<4;i++)if(t>=.95+i*.26)j=i;
+      var S=sides[j],a2=ease(clamp((t-.95-j*.26)/.34));
+      blade(S[0]+S[2]*a2,S[1]+S[3]*a2,.42*u,Math.atan2(S[3],S[2])+Math.PI/2,.95,1.45,ta);
+    }
+    [[m1,m*.45,fade(2.09,2.97)],[m2,m,fade(2.99,3.87)]].forEach(function(C){
+      /* knife head across, handle straight up, moving down the patch */
+      if(C[2]<=0)return;var ex=C[1],f2=ex*.9,sy=P.y-ex-f2+ease(C[0])*(P.h+2*ex+2*f2);
+      blade(P.x+P.w/2,sy,P.w/2+f2*.6,0,-Math.PI/2,1.05,C[2]);
+    });
+    var sa=fade(3.89,4.82);
+    if(sa>0){var sp=clamp((t-3.9)/.9);sander(P.x+P.w*(.5+.36*Math.sin(sp*6.283*2.2)),P.y+P.h*(.25+.5*sp),sa);}
+    roller(cxE,yE,rw*1.02,fade(4.84,6.27));
+    px.globalAlpha=1;
+  }
+
+
+  /* drywall face paper: a cloudy tone, a fine paper grain and fibres, and one taped and mudded board joint with its screws */
+  var grain=null;
+  function makeGrain(){
+    grain=document.createElement('canvas');grain.width=wall.width;grain.height=wall.height;
+    var g=grain.getContext('2d');if(!g)return;var sd=seed;seed=31;
+    g.setTransform(dpr,0,0,dpr,0,0);
+    for(var i=0;i<46;i++){var x=rnd()*W,y=rnd()*H,r=(.08+rnd()*.3)*Math.max(W,H),lt=rnd()<.5,rg=g.createRadialGradient(x,y,0,x,y,r);
+      rg.addColorStop(0,lt?'rgba(255,255,255,.07)':'rgba(70,60,50,.045)');rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(x-r,y-r,2*r,2*r);}
+    var n=256,tile=document.createElement('canvas');tile.width=n;tile.height=n;var tg=tile.getContext('2d');
+    if(tg){var id=tg.createImageData(n,n),dd=id.data;
+      for(var p=0;p<n*n;p++){var v=rnd(),o=p*4,lt2=v<.5,a=Math.abs(v-.5)*2;dd[o]=dd[o+1]=dd[o+2]=lt2?255:40;dd[o+3]=Math.round(a*a*34);}
+      tg.putImageData(id,0,0);g.save();g.setTransform(1,0,0,1,0,0);var pt=g.createPattern(tile,'repeat');if(pt){g.fillStyle=pt;g.fillRect(0,0,grain.width,grain.height);}g.restore();}
+    g.lineCap='round';
+    for(i=0;i<W*H/1400;i++){var fx=rnd()*W,fy=rnd()*H,an=rnd()*6.283,ln=2+rnd()*7;
+      g.globalAlpha=.05+rnd()*.06;g.strokeStyle=rnd()<.5?'#FFFFFF':'#4A4036';g.lineWidth=.5+rnd()*.5;
+      g.beginPath();g.moveTo(fx,fy);g.quadraticCurveTo(fx+Math.cos(an+.6)*ln*.5,fy+Math.sin(an+.6)*ln*.5,fx+Math.cos(an)*ln,fy+Math.sin(an)*ln);g.stroke();}
+    g.globalAlpha=1;
+    if(W>=640){
+      var jx=W*.9,bw=Math.max(70,W*.07),jg=g.createLinearGradient(jx-bw,0,jx+bw,0);
+      jg.addColorStop(0,'rgba(255,255,255,0)');jg.addColorStop(.3,'rgba(255,255,255,.12)');jg.addColorStop(.5,'rgba(255,255,255,.18)');jg.addColorStop(.7,'rgba(255,255,255,.12)');jg.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=jg;g.fillRect(jx-bw,0,2*bw,H);
+      g.globalAlpha=.1;g.strokeStyle='#4A4036';g.lineWidth=1;g.beginPath();g.moveTo(jx+.5,0);g.lineTo(jx+.5,H);g.stroke();g.globalAlpha=1;
+      var sp=Math.max(90,H/5),sr=Math.max(2.4,W*.0022);
+      [jx-bw*.2,jx+bw*.2].forEach(function(cx){for(var y=sp*.45;y<H;y+=sp){
+        g.fillStyle='rgba(255,255,255,.32)';g.beginPath();g.arc(cx,y,sr*1.6,0,6.283);g.fill();
+        g.fillStyle='rgba(74,64,54,.12)';g.beginPath();g.arc(cx+sr*.35,y+sr*.35,sr*.7,0,6.283);g.fill();}});
+    }
+    seed=sd;
+  }
+
+  function layout(){
+    fitHead();
+    dpr=Math.min(2,window.devicePixelRatio||1);W=wall.clientWidth;H=wall.clientHeight;
+    wall.width=Math.round(W*dpr);wall.height=Math.round(H*dpr);pc.width=wall.width;pc.height=wall.height;
+    var m=W<640;
+    preparePatch();
+    patch=PR?{x:PR.x,y:PR.y,w:PR.w,h:PR.h}:(m?{x:W*.2,y:H*.05,w:W*.6,h:H*.19}:{x:W*.55,y:H*.14,w:W*.3,h:H*.42});
+    seed=7;bumps=[];
+    for(var i=0;i<170;i++){
+      var side=Math.floor(rnd()*5),x,y,p=patch;
+      if(side===0){x=p.x+rnd()*p.w;y=p.y+(rnd()-.5)*18;}
+      else if(side===1){x=p.x+rnd()*p.w;y=p.y+p.h+(rnd()-.5)*18;}
+      else if(side===2){x=p.x+(rnd()-.5)*18;y=p.y+rnd()*p.h;}
+      else if(side===3){x=p.x+p.w+(rnd()-.5)*18;y=p.y+rnd()*p.h;}
+      else{x=p.x+rnd()*p.w;y=p.y+rnd()*p.h;}
+      bumps.push({x:x,y:y,r:1.2+rnd()*3.4,s:.6+rnd()*.8});
+    }
+    readColors();makeGrain();
+  }
+  function paintWall(t){
+    var sweep=reduce?1:clamp((t-.3)/6.2),p=reduce?1:ease(clamp((t-2.6)/3.6));
+    var lx=-W*.3+ease(sweep)*W*1.05;
+    if(!reduce&&t>6.5)lx=W*(.75+.06*Math.sin((t-6.5)*.18));
+    wx.setTransform(dpr,0,0,dpr,0,0);
+    wx.globalAlpha=1;wx.fillStyle=colors.wall;wx.fillRect(0,0,W,H);
+    if(grain&&grain.width){wx.save();wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=colors.dark?.45:1;wx.drawImage(grain,0,0);wx.restore();}
+    var g=wx.createLinearGradient(lx-W*.7,0,lx+W*.8,0);
+    wx.globalAlpha=.55;g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.47,colors.glow);g.addColorStop(1,'rgba(0,0,0,0)');
+    wx.fillStyle=g;wx.fillRect(0,0,W,H);
+    var s=wx.createLinearGradient(0,0,W,H*.4);wx.globalAlpha=.05;s.addColorStop(0,'rgba(0,0,0,0)');s.addColorStop(1,colors.shade);wx.fillStyle=s;wx.fillRect(0,0,W,H);
+    var left=1-p;if(left<=.002)return;
+    function vis(x){var d=(x-lx)/(W*.45);return .35+.9*Math.exp(-d*d);}
+    var P=patch;
+    /* seams: a shadow line on the far side of each joint and a lit line on the near side */
+    [[P.x,P.y,P.x+P.w,P.y],[P.x,P.y+P.h,P.x+P.w,P.y+P.h],[P.x,P.y,P.x,P.y+P.h],[P.x+P.w,P.y,P.x+P.w,P.y+P.h]].forEach(function(L){
+      var a=left*.7*vis((L[0]+L[2])/2);
+      wx.lineWidth=2;wx.lineCap='round';
+      wx.globalAlpha=a;wx.strokeStyle=colors.shade;wx.beginPath();wx.moveTo(L[0]+1.5,L[1]+1.5);wx.lineTo(L[2]+1.5,L[3]+1.5);wx.stroke();
+      wx.globalAlpha=a*.9;wx.strokeStyle=colors.glow;wx.beginPath();wx.moveTo(L[0]-1,L[1]-1);wx.lineTo(L[2]-1,L[3]-1);wx.stroke();
+    });
+    bumps.forEach(function(b){
+      var a=left*.55*vis(b.x)*b.s;
+      wx.globalAlpha=a;wx.fillStyle=colors.glow;wx.beginPath();wx.arc(b.x-b.r*.4,b.y,b.r,Math.PI*.5,Math.PI*1.5);wx.fill();
+      wx.fillStyle=colors.shade;wx.beginPath();wx.arc(b.x+b.r*.4,b.y,b.r,-Math.PI*.5,Math.PI*.5);wx.fill();
+    });
+  }
+  /* a quiet sound for each step, from the visitor's first tap */
+  var AC=null,MG=null,NB=null,muted=false,lastT=-9,SEC=1.35;
+  function audioInit(){
+    try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
+    MG=AC.createGain();MG.gain.value=.6;MG.connect(AC.destination);
+    var n=AC.sampleRate*2;NB=AC.createBuffer(1,n,AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+  }
+  function nz(t,dur,type,f,Q){var s=AC.createBufferSource();s.buffer=NB;s.loop=true;var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=Q||1;var g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(MG);s.start(t,Math.random()*1.5);s.stop(t+dur+.1);return {f:fl,g:g.gain};}
+  function env(p,t,a,pk,h,r){p.setValueAtTime(0,t);p.linearRampToValueAtTime(pk,t+a);p.setValueAtTime(pk,t+a+h);p.linearRampToValueAtTime(0,t+a+h+r);}
+  function am(param,t,dur,hz,depth,type){var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=hz;g.gain.value=depth;o.connect(g);g.connect(param);o.start(t);o.stop(t+dur+.1);}
+  var SND={
+    thud:function(t){var o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(42,t+.25);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.35);
+      var b=nz(t,.2,'lowpass',420,.7);env(b.g,t,.004,.3,.01,.14);},
+    stick:function(t){var a=nz(t,.12,'bandpass',2600,.8);env(a.g,t,.004,.3,.015,.07);var b=nz(t+.05,.1,'bandpass',3400,1.2);env(b.g,t+.05,.003,.12,.01,.05);},
+    drill:function(t,d){var o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(120,t);o.frequency.linearRampToValueAtTime(240,t+d*.5);lp.type='lowpass';lp.frequency.value=1100;o.connect(lp);lp.connect(g);g.connect(MG);env(g.gain,t,.02,.09,d*.7,.06);o.start(t);o.stop(t+d+.1);
+      var w=nz(t,d,'bandpass',1800,2);env(w.g,t,.02,.06,d*.7,.06);var c=nz(t+d*.85,.06,'highpass',3000,.7);env(c.g,t+d*.85,.002,.18,.005,.03);},
+    paper:function(t,d){var a=nz(t,d,'bandpass',2800,.7);a.f.frequency.setValueAtTime(2400,t);a.f.frequency.linearRampToValueAtTime(3600,t+d);env(a.g,t,d*.25,.13,d*.4,d*.35);},
+    mud:function(t,d){var a=nz(t,d,'bandpass',650,1.3);env(a.g,t,d*.3,.42,d*.4,d*.3);am(a.f.frequency,t,d,11,220);
+      var b=nz(t,d,'highpass',4200,.6);env(b.g,t,d*.3,.035,d*.4,d*.3);},
+    sand:function(t,d){var n=4,sd=d/n;for(var i=0;i<n;i++){var a=nz(t+i*sd,sd,'highpass',2300,.5);env(a.g,t+i*sd,sd*.4,.26,0,sd*.55);}},
+    roll:function(t,d){var a=nz(t,d,'lowpass',520,.7);env(a.g,t,.12,.22,d-.3,.18);var b=nz(t,d,'bandpass',1500,3);env(b.g,t,.12,.05,d-.3,.18);am(b.g,t,d,28,.04,'square');},
+    peel:function(t,d){var a=nz(t,d,'bandpass',1200,1.5);a.f.frequency.setValueAtTime(1200,t);a.f.frequency.exponentialRampToValueAtTime(4200,t+d);env(a.g,t,.03,.34,d*.6,d*.3);am(a.g,t,d,70,.12,'square');}
+  };
+  var EV=[[-.42,'thud',0],[-.34,'stick',0],[-.18,'stick',0]];
+  [0,1,2,3,4,5].forEach(function(k){EV.push([.25+k*.11,'drill',.09]);});
+  [0,1,2,3].forEach(function(k){EV.push([.95+k*.26,'paper',.3]);});
+  EV.push([2.1,'mud',.85],[3.0,'mud',.85],[3.9,'sand',.9],[4.85,'roll',1.4]);
+  function sfx(tt){
+    if(AC&&!muted&&AC.state==='running')EV.forEach(function(e){if(lastT<e[0]&&tt>=e[0]&&tt-e[0]<.3)SND[e[1]](AC.currentTime+.01,Math.max(.08,e[2]*SEC));});
+    lastT=tt;
+  }
+  function loop(ts){if(!t0)t0=ts;var tt=(ts-t0)/1000/SEC-.7;paintWall(tt);paintPatch(tt);sfx(tt);if(!reduce&&onscreen)raf=requestAnimationFrame(loop);}
+  var muteBtn=document.getElementById('mute');
+  function firstTap(){
+    window.removeEventListener('pointerdown',firstTap,true);
+    audioInit();if(!AC)return;try{AC.resume();}catch(e){}
+    if(muteBtn&&muteBtn.removeAttribute)muteBtn.removeAttribute('hidden');
+    /* if the wall is already finished and in view, play it again so the sounds land */
+    if(cleared&&onscreen&&!reduce){cleared=false;t0=null;lastT=-9;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+  }
+  window.addEventListener('pointerdown',firstTap,true);
+  if(muteBtn)muteBtn.addEventListener('click',function(){muted=!muted;if(MG)MG.gain.value=muted?0:.6;muteBtn.setAttribute('aria-pressed',muted?'true':'false');muteBtn.classList.toggle('off',muted);});
+  function startWall(){layout();cancelAnimationFrame(raf);if(reduce){paintWall(99);paintPatch(99);}else raf=requestAnimationFrame(loop);}
+
+  /* finish-level swatch */
+  var sw=document.getElementById('swatch'),sx=sw.getContext('2d'),SW=0,SH=0,cur=[1,1,1,1,1],goal=[1,1,1,1,1],anim=0,sc={};
+  function readSw(){sc={board:css('--board'),mud:css('--mud'),tp:css('--tapepaper'),shade:css('--shade'),glow:css('--glow'),ink:css('--ink')};}
+  function sizeSw(){SW=sw.clientWidth;SH=sw.clientHeight;sw.width=Math.round(SW*dpr);sw.height=Math.round(SH*dpr);readSw();}
+  function band(cx,w,a){
+    if(a<=0)return;var g=sx.createLinearGradient(cx-w/2,0,cx+w/2,0);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.2,sc.mud);g.addColorStop(.8,sc.mud);g.addColorStop(1,'rgba(0,0,0,0)');
+    sx.globalAlpha=a;sx.fillStyle=g;sx.fillRect(cx-w/2,0,w,SH);
+  }
+  function paintSw(){
+    var tape=cur[0],c1=cur[1],c2=cur[2],c3=cur[3],skim=cur[4],cx=SW/2;
+    sx.setTransform(dpr,0,0,dpr,0,0);sx.globalAlpha=1;sx.fillStyle=sc.board;sx.fillRect(0,0,SW,SH);
+    sx.globalAlpha=(1-tape)*.8;sx.fillStyle=sc.shade;sx.fillRect(cx-1.5,0,3,SH);
+    sx.globalAlpha=tape*.95;sx.fillStyle=sc.tp;sx.fillRect(cx-SW*.03,0,SW*.06,SH);
+    sx.globalAlpha=tape*.35;sx.fillStyle=sc.shade;sx.fillRect(cx-SW*.03,0,1,SH);sx.fillRect(cx+SW*.03-1,0,1,SH);
+    band(cx,SW*.14,c1);band(cx,SW*.26,c2);band(cx,SW*.4,c3);
+    var cols=[SW*.14,SW*.86],rows=5;
+    for(var r=0;r<rows;r++)for(var k=0;k<2;k++){
+      var x=cols[k],y=SH*(r+.5)/rows,spot=4+c1*5+c2*4+c3*5;
+      if(c1>0){sx.globalAlpha=c1*.95;sx.fillStyle=sc.mud;sx.beginPath();sx.arc(x,y,spot,0,6.283);sx.fill();}
+      sx.globalAlpha=(1-c1)*.75;sx.fillStyle=sc.ink;sx.beginPath();sx.arc(x,y,2.6,0,6.283);sx.fill();
+    }
+    sx.globalAlpha=skim*.97;sx.fillStyle=sc.mud;sx.fillRect(0,0,SW,SH);
+    var g=sx.createLinearGradient(0,0,SW,0);sx.globalAlpha=.32;g.addColorStop(0,sc.glow);g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(1,sc.shade);sx.fillStyle=g;sx.fillRect(0,0,SW,SH);
+  }
+  function tween(){
+    var done=true;
+    for(var i=0;i<5;i++){var d=goal[i]-cur[i];if(Math.abs(d)>.004){cur[i]+=d*.09;done=false;}else cur[i]=goal[i];}
+    paintSw();if(!done)anim=requestAnimationFrame(tween);
+  }
+  var LV=[
+    ['Bare board','No tape and no compound. Temporary work, or a wall that is not decided yet.'],
+    ['Tape set','Tape bedded in compound at the joints. For spaces nobody sees, like above a ceiling.'],
+    ['One coat','Tape plus a single coat over the joints and screws. Garages, storage rooms and walls going under tile.'],
+    ['Two coats','A second coat over the joints and screws. For walls that will get a heavy texture.'],
+    ['Three coats','A third, wider coat feathered out. The usual finish for flat paint and light texture in a home.'],
+    ['Full skim','Level 4 plus a thin skim over the whole wall. For glossy paint and walls that catch hard side light.']
+  ];
+  function setLevel(l){
+    goal=[l>=1?1:0,l>=2?1:0,l>=3?1:0,l>=4?1:0,l>=5?1:0];
+    [].forEach.call(document.querySelectorAll('.picker span'),function(b){b.setAttribute('aria-pressed',+b.dataset.l===l?'true':'false');});
+    document.getElementById('lv-k').textContent='Level '+l;document.getElementById('lv-h').textContent=LV[l][0];document.getElementById('lv-p').textContent=LV[l][1];
+    cancelAnimationFrame(anim);if(reduce){cur=goal.slice();paintSw();}else anim=requestAnimationFrame(tween);
+  }
+  var lvl=5,lvTimer=0;
+  if(!reduce&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){if(!lvTimer){lvl=0;setLevel(0);lvTimer=setInterval(function(){lvl=(lvl+1)%6;setLevel(lvl);},3200);}}
+      else{clearInterval(lvTimer);lvTimer=0;}
+    },{threshold:.4}).observe(sw);
+  }
+
+  function all(){startWall();sizeSw();paintSw();}
+  all();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();if(reduce){paintWall(99);paintPatch(99);}sizeSw();paintSw();},140);});
+  function retheme(){readColors();readSw();paintSw();if(reduce)paintWall(99);}
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);}catch(e){}
+  new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if('IntersectionObserver' in window&&!reduce){
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!onscreen){onscreen=true;raf=requestAnimationFrame(loop);}onscreen=v;}).observe(wall);
+  }
+
+  /* sideways pass into place, only for what starts below the first screen */
+  if(!reduce&&'IntersectionObserver' in window){
+    var fold=window.innerHeight;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.remove('pre');},+el.dataset.delay||0);io.unobserve(el);}});},{rootMargin:'0px 0px -6% 0px'});
+    [].slice.call(document.querySelectorAll('.pass')).forEach(function(el){
+      if(el.getBoundingClientRect().top>fold){
+        var sib=[].slice.call(el.parentNode.children).filter(function(n){return n.classList&&n.classList.contains('pass');});
+        el.dataset.delay=Math.min(3,sib.indexOf(el))*150;el.classList.add('pre');io.observe(el);
+      }
+    });
+  }
+
+  var row=document.querySelector('#hours tr[data-d="'+new Date().getDay()+'"]');if(row)row.classList.add('today');
+})();
+</script>
+
+</body></html>
