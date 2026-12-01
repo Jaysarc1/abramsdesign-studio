@@ -331,13 +331,33 @@
    "permanent": false
   },
   {
+   "source": "/apr",
+   "destination": "/apr/",
+   "permanent": false
+  },
+  {
    "source": "/appliancepro",
-   "destination": "/appliancepro/",
+   "destination": "/apr/",
+   "permanent": false
+  },
+  {
+   "source": "/appliancepro/",
+   "destination": "/apr/",
+   "permanent": false
+  },
+  {
+   "source": "/aprfullsite",
+   "destination": "/aprfullsite/",
    "permanent": false
   },
   {
    "source": "/applianceprofullsite",
-   "destination": "/applianceprofullsite/",
+   "destination": "/aprfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/applianceprofullsite/",
+   "destination": "/aprfullsite/",
    "permanent": false
   },
   {
@@ -729,19 +749,19 @@
    "destination": "/landings/caupholstery/:f*"
   },
   {
-   "source": "/appliancepro/",
+   "source": "/apr/",
    "destination": "/landings/appliancepro/"
   },
   {
-   "source": "/appliancepro/:f*",
+   "source": "/apr/:f*",
    "destination": "/landings/appliancepro/:f*"
   },
   {
-   "source": "/applianceprofullsite/",
+   "source": "/aprfullsite/",
    "destination": "/landings/appliancepro/full.html"
   },
   {
-   "source": "/applianceprofullsite/:f*",
+   "source": "/aprfullsite/:f*",
    "destination": "/landings/appliancepro/:f*"
   },
   {
@@ -1866,7 +1886,7 @@
    ]
   },
   {
-   "source": "/appliancepro/(.*)",
+   "source": "/apr/(.*)",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1875,7 +1895,7 @@
    ]
   },
   {
-   "source": "/appliancepro",
+   "source": "/apr",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1884,7 +1904,7 @@
    ]
   },
   {
-   "source": "/applianceprofullsite/(.*)",
+   "source": "/aprfullsite/(.*)",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1893,7 +1913,7 @@
    ]
   },
   {
-   "source": "/applianceprofullsite",
+   "source": "/aprfullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",
