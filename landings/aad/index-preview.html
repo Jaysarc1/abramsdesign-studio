@@ -339,6 +339,10 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
   .hero .sandy h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:400}
 }
 
+/* Dec 1: review colors swapped, all widths */
+.hero .sandy-q blockquote{color:var(--logo-pink)}
+.hero .sandy-q figcaption{color:var(--logo-navy)}
+.hero .sandy-q .stars{color:var(--logo-navy)}
 /* Dec 1 (v61): phones only. Undo the one-screen squeeze on phones and scale the hero up half again: bigger logo and nav, the film larger, the calendar on its own line, Sandy centered under it */
 @media (max-width:760px){
   header.hero{height:auto;min-height:0;overflow:visible;overflow-x:clip;display:block;padding:0 0 50svh}
@@ -348,25 +352,25 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
   .mark img{width:143px}
   .mark-sub{width:calc(143px * .8945);font-size:15.3px;line-height:18px;margin-top:3px}
   .hero .film{width:130%;margin:calc(16px - 6.2vw) -15% 0}
-  .hero .cal{width:min(76vw,400px);margin:calc(6.2vw - 4px) auto 0}
-  .cal-hd{margin-bottom:min(2vw,10.5px)}
-  .cal-hd b{font-size:min(6vw,31.6px)}
-  .cal-g{gap:min(1.18vw,6.2px)}
-  .cal-w{font-size:clamp(12px,3.6vw,18.9px)}
-  .cal-d{font-size:clamp(12px,3.6vw,18.9px);border-radius:12px}
-  .cal-k{justify-content:center;gap:min(4.7vw,24.8px);margin-top:min(2.82vw,14.9px);font-size:clamp(12px,3.6vw,18.9px)}
-  .cal-k i{width:clamp(12px,3.6vw,18.9px);height:clamp(12px,3.6vw,18.9px);border-radius:min(1.2vw,6.2px)}
+  .hero .cal{width:min(80.56vw,424px);margin:calc(6.2vw - 4px) auto 0}
+  .cal-hd{margin-bottom:min(2.12vw,11.1px)}
+  .cal-hd b{font-size:min(6.36vw,33.5px)}
+  .cal-g{gap:min(1.25vw,6.6px)}
+  .cal-w{font-size:clamp(12.7px,3.82vw,20px)}
+  .cal-d{font-size:clamp(12.7px,3.82vw,20px);border-radius:12px}
+  .cal-k{justify-content:center;gap:min(4.98vw,26.3px);margin-top:min(2.99vw,15.8px);font-size:clamp(12.7px,3.82vw,20px)}
+  .cal-k i{width:clamp(12.7px,3.82vw,20px);height:clamp(12.7px,3.82vw,20px);border-radius:min(1.27vw,6.6px)}
   .hero .sandy{display:block;position:relative;top:auto;left:auto;width:auto;margin:36px auto 0;padding-inline:12px;text-align:center}
-  .hero .sandy-id{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-  .sandy-id .sandy-nm{text-align:center}
+  .hero .sandy-id{flex-direction:row;align-items:center;justify-content:center;gap:18px;text-align:left}
+  .sandy-id .sandy-nm{text-align:left}
   img.sandy-av.sandy-circ{width:117px}
   .sandy-id b{font-size:30px}
   .sandy-id .sandy-nm span{font-size:19px}
   .sandy-nm .tap{font-size:18px}
-  .hero .sandy h1{max-width:none;margin:22px auto 0;font-size:min(29.6px,calc((100vw - 24px) / 15.9));line-height:1.3;text-align:center;text-wrap:balance}
-  .hero .sandy-q{display:block;margin:20px auto 0;text-align:center}
-  .hero .sandy-q blockquote{font-size:18px}
-  .hero .sandy-q figcaption{font-size:16px;margin-top:6px}
+  .hero .sandy h1{max-width:none;margin:12px auto 0;font-size:min(29.6px,calc((100vw - 24px) / 15.9));line-height:1.3;text-align:center;text-wrap:balance}
+  .hero .sandy-q{display:block;margin:23px auto 0;text-align:center}
+  .hero .sandy-q blockquote{font-size:18px;color:var(--logo-pink)}
+  .hero .sandy-q figcaption{font-size:16px;margin-top:6px;color:var(--logo-navy)}
   .hero .sandy-q .stars{font-size:14px}
 }
 </style>
@@ -757,13 +761,14 @@ h1 em{font-style:italic}
       ck.forEach((li, i) => li.classList.toggle('on', p >= at[i] && p < .97));
     }
     if (rm){ paint(.96); return; }
-    const t0 = performance.now(); let raf = 0;
+    const t0 = performance.now(); let raf = 0, vis = false, walking = false;
+    const walk = w => { if (w !== walking){ walking = w; window.dogWalk && window.dogWalk(w); } };
     function tick(){
       const a = ap.getAnimations ? ap.getAnimations()[0] : null;
       const t = a && a.currentTime != null ? a.currentTime : performance.now() - t0;
-      paint((t % 15000) / 15000); raf = requestAnimationFrame(tick);
+      const p = (t % 15000) / 15000; paint(p); walk(vis && p >= .20 && p < .84); raf = requestAnimationFrame(tick);
     }
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(raf); if (e.isIntersecting) tick(); })).observe(R.querySelector('.app'));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(raf); vis = e.isIntersecting; if (vis) tick(); else walk(false); })).observe(R.querySelector('.app'));
     else tick();
   })();
 })();
@@ -943,6 +948,12 @@ const hit=e=>{for(const n of e.composedPath()){if(n.nodeType!==1)continue;if(n.m
 let last=null;
 addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const n=hit(e);if(n&&n!==last)tick();last=n},true);
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&hit(e))setTimeout(()=>tick(.03675),30)},true);
+/* the walk: soft, muffled footsteps under the Walkie-Walkie timer while it counts, only with sound on */
+let walkOn=false,stepT=0,sn=0,nb=null;
+function noise(){if(nb)return nb;const n=Math.floor(ctx.sampleRate*.07),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);return nb=b}
+function step(){if(!on||!walkOn||!ctx||ctx.state!=='running')return;const t=ctx.currentTime,s=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+ s.buffer=noise();lp.type='lowpass';lp.frequency.value=(sn++%2)?520:430;g.gain.value=.012;s.connect(lp);lp.connect(g);g.connect(ctx.destination);s.start(t)}
+window.dogWalk=w=>{walkOn=w;if(w&&!stepT)stepT=setInterval(step,310);else if(!w&&stepT){clearInterval(stepT);stepT=0}};
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()})})();
 </script>
 </body></html>
