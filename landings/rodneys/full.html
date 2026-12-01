@@ -467,6 +467,8 @@ footer.site .snd-credit{display:block;margin-top:14px;font:500 12px/1.5 var(--te
 .stg button[aria-pressed="true"]{color:var(--teal);border-color:rgba(13,56,54,.32);transform:translateY(2px);box-shadow:0 1px 0 rgba(13,56,54,.14)}
 .stg button[aria-pressed="true"] i{background:var(--cherry);box-shadow:0 0 0 4px rgba(214,65,42,.16),0 0 12px rgba(214,65,42,.8)}
 .pg[hidden]{display:none}
+#stages{scroll-margin-top:calc(var(--ch,34px) + 12px)}
+.stg button:focus:not(:focus-visible){outline:none}
 .pg{animation:pgIn .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .pg-lead{text-align:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(28px,4vw,48px)}
