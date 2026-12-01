@@ -215,9 +215,9 @@ body{font-feature-settings:"ss01"}
 .btn-hot{color:var(--plum)}
 .sheet{color:var(--plum)}
 .sheet .btn{border-color:var(--plum);color:var(--plum)}
-.hero h1{font-size:clamp(68px,10vw,164px);line-height:.84}
+.hero h1{font-size:clamp(64px,8vw,128px);line-height:.84}
 .lhero .hero h1{font-size:max(52px,min(10vw,19svh,164px))}
-.hero h1 span{display:table;color:var(--plum);background:var(--lime);padding:.02em .1em 0;margin:.06em 0 0 -.06em;border-radius:12px;transform:rotate(-1.5deg)}
+.hero h1 span{display:table;white-space:nowrap;color:var(--plum);background:var(--lime);padding:.02em .1em 0;margin:.06em 0 0 -.06em;border-radius:12px;transform:rotate(-1.5deg)}
 .proof b{font-size:36px}
 .ba .knob{color:var(--plum)}
 .ba .knob path{stroke:var(--plum)}
@@ -227,7 +227,10 @@ body{font-feature-settings:"ss01"}
 .step::before{color:var(--plum);-webkit-text-stroke:0;text-shadow:4px 4px 0 var(--lime)}
 .reno{background:var(--lime);color:var(--plum)}
 .reno-grid{align-items:center}
-.reno .side blockquote{margin:22px 0 8px;font-size:clamp(34px,4.4vw,60px);line-height:.92;font-weight:900;text-transform:uppercase}
+.reno .side{color:#fff;align-self:center}
+.reno .side b{color:var(--lime)}
+.reno .side blockquote{margin:14px 0 4px;color:#fff;font-size:clamp(34px,4.4vw,60px);line-height:.92;font-weight:900;text-transform:uppercase}
+.reno .side blockquote::before{color:var(--lime);font-size:96px;margin-bottom:6px}
 .reno .side cite{font-style:normal;font-weight:600;opacity:.75}
 .gb-photo{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(18,20,16,.6);aspect-ratio:1079/1182;max-height:640px}
 .gb-photo img{display:block;width:100%;height:100%;object-fit:cover}
