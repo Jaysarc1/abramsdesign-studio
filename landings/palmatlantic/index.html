@@ -370,7 +370,7 @@ html.pa-chat .hw .tb{animation-play-state:paused}
   var ph=document.createElement('div');ph.className='pa-ph';ph.setAttribute('aria-hidden','true');
   ph.innerHTML='<div class="scr"><span class="isl"></span><div class="hd"><span class="av">Z</span><span class="nm">Zach</span></div><div class="ms"></div><div class="in"><span>Text message</span><b></b></div></div>';
   var ms=ph.querySelector('.ms'),els=[],ty=document.createElement('div');ty.className='ty';ty.innerHTML='<i></i><i></i><i></i>';
-  T.forEach(function(m){var e=document.createElement('div');e.className=m[0]==='dv'?'dv':'b '+m[0];e.textContent=m[1];if(m[0]!=='dv')e.style.display='none';ms.appendChild(e);els.push(e)});
+  T.forEach(function(m){var e=document.createElement('div');e.className=m[0]==='dv'?'dv':'b '+m[0];e.textContent=m[1];e.style.display='none';ms.appendChild(e);els.push(e)});
   ms.appendChild(ty);
   var ov=null,timers=[],done=false,started=false,sk=null;
   function off(e){var y=0,x=0;while(e&&e!==L){y+=e.offsetTop;x+=e.offsetLeft;e=e.offsetParent}return {x:x,y:y}}
@@ -384,7 +384,7 @@ html.pa-chat .hw .tb{animation-play-state:paused}
     ph.style.display='';ph.style.setProperty('--w',Math.round(W)+'px');ph.style.left=x+'px';ph.style.top=Math.round(t+(b-t-H)/2)+'px';
   }
   function ping(k){try{window.paPing&&window.paPing(k)}catch(e){}}
-  function show(i){var e=els[i];if(e.className==='dv'){e.classList.add('on');return}ty.classList.remove('on');e.style.display='';requestAnimationFrame(function(){e.classList.add('on')});ping(e.classList.contains('me')?'sent':'recv')}
+  function show(i){var e=els[i];if(e.className==='dv'){e.style.display='';requestAnimationFrame(function(){e.classList.add('on')});return}ty.classList.remove('on');e.style.display='';requestAnimationFrame(function(){e.classList.add('on')});ping(e.classList.contains('me')?'sent':'recv')}
   function typing(){ms.appendChild(ty);ty.classList.add('on')}
   function at(ms_,fn){timers.push(setTimeout(fn,ms_))}
   function headline(){if(done)return;done=true;timers.forEach(clearTimeout);sk&&sk.remove();
