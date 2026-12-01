@@ -378,6 +378,9 @@ html.wm-peek.wm-walk .lhero{transform:none;filter:none;transition:transform 1.6s
 .wmg.ask .wmg-ask{opacity:1;transform:none;transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .wmg.thru .wmg-ask{opacity:0;transform:scale(2.6);transition:opacity .7s ease .15s,transform 1.3s cubic-bezier(.6,0,.4,1)}
 .wmg.thru{opacity:0;transition:opacity .8s ease .55s}
+@media (min-width:881px){
+  .wmg-wash .wmg-panel{height:auto;min-height:calc(100svh - var(--ch,34px) - clamp(16px,3.2svh,36px))}
+}
 @media (max-width:880px){
   .wmg-wash .wmg-panel{min-height:calc(100svh - var(--ch,34px) - 12px);align-content:space-evenly}
 }
