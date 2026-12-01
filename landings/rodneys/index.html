@@ -386,6 +386,33 @@ html.wm-peek.wm-walk .lhero{transform:none;filter:none;transition:transform 1.6s
   .wmg-wash .wmg-panel{min-height:calc(100svh - var(--ch,34px) - 12px);align-content:space-evenly}
 }
 </style>
+<style>
+/* Dec 1 round 3: the window stays the same size; water leaks out of the closed door until the drum is empty and "Need a repair?" shows on the inside, then the door opens and we fly through */
+.wmg-wash .wmg-front{z-index:1}
+.tub .note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.04em;pointer-events:none;
+  font:900 calc(var(--dd)*.135)/.86 var(--display);text-transform:uppercase;letter-spacing:.005em;text-align:center;color:rgba(246,240,227,.94);text-shadow:0 2px 0 rgba(6,27,26,.35);opacity:0}
+.tub .note span:last-child{color:#ff8a70}
+.wmg.leak .tub .note{opacity:1;transition:opacity 3.4s ease .7s}
+.wmg.leak .tub .wat{animation:wmSlosh 2.6s ease-in-out infinite alternate}
+.wmg.leak .tub .drum2{animation-play-state:paused}
+.wmg.leak .tub .wat i{top:130%;transition:top 4.2s cubic-bezier(.3,.05,.55,1)}
+.wmg.leak .tub .wat i.b{top:134%}
+.wmg-door .leak{position:absolute;left:50%;top:calc(50% + var(--dd)*.455);width:0;height:0;z-index:2;pointer-events:none}
+.wmg-door .leak i{position:absolute;top:0;height:110svh;border-radius:0 0 6px 6px;clip-path:inset(0 0 100% 0);
+  background:repeating-linear-gradient(180deg,rgba(226,242,237,.9) 0 9px,rgba(38,122,116,.82) 9px 24px,rgba(150,206,198,.86) 24px 40px);
+  box-shadow:0 0 8px rgba(38,122,116,.3);animation:wmFlow .45s linear infinite}
+.wmg-door .leak i:nth-child(1){left:calc(var(--dd)*-.14);top:calc(var(--dd)*-.022);width:calc(var(--dd)*.008 + 2px);--dl:.5s}
+.wmg-door .leak i:nth-child(2){left:calc(var(--dd)*-.045);top:calc(var(--dd)*-.003);width:calc(var(--dd)*.014 + 3px);--dl:0s}
+.wmg-door .leak i:nth-child(3){left:calc(var(--dd)*.05);top:calc(var(--dd)*-.003);width:calc(var(--dd)*.011 + 3px);--dl:.25s}
+.wmg-door .leak i:nth-child(4){left:calc(var(--dd)*.12);top:calc(var(--dd)*-.016);width:calc(var(--dd)*.007 + 2px);--dl:.8s}
+@keyframes wmFlow{to{background-position:0 40px}}
+.wmg.leak .wmg-door .leak i{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.55,0,.85,.55) var(--dl)}
+.wmg.leak.empty .wmg-door .leak i{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.5,0,.8,.6) var(--dl)}
+.wmg.leak .wmg-spill{visibility:visible}
+.wmg.leak .wmg-spill .sw{transform:translateY(91%);transition:transform 4.6s cubic-bezier(.3,0,.3,1) .9s}
+.wmg.leak.thru .wmg-spill .sw{transform:translateY(118%);transition:transform 1.2s cubic-bezier(.5,0,.8,.5)}
+.wmg.open .wmg-wash .wmg-door .ring{transform:rotateY(-108deg)}
+</style>
 <div class="wmg" id="wmg" role="dialog" aria-label="Washer control panel. Press start or turn the dial to open the site.">
   <div class="wmg-cam">
   <div class="wmg-wash">
@@ -435,8 +462,9 @@ html.wm-peek.wm-walk .lhero{transform:none;filter:none;transition:transform 1.6s
     <i class="hng a" aria-hidden="true"></i><i class="hng b" aria-hidden="true"></i>
     <div class="wmg-door" aria-hidden="true">
       <div class="gasket"></div>
-      <div class="tub"><div class="drum2"></div><div class="wat"><i></i><i class="b"></i></div></div>
+      <div class="tub"><div class="drum2"></div><div class="note"><span>Need a</span><span>repair?</span></div><div class="wat"><i></i><i class="b"></i></div></div>
       <div class="ring"><div class="glass"></div><i class="hdl"></i></div>
+      <div class="leak"><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
   <div class="wmg-kick" aria-hidden="true"></div>
@@ -908,20 +936,30 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
       later(function(){ g.classList.add('shake'); play('rumble',.9); humPhase=true; humOn(); },120);
       later(spin,530);
       later(function(){ g.classList.remove('shake'); led(1); scr.textContent='WASH'; camTo(cx,cy,1,2000,'cubic-bezier(.65,0,.35,1)'); sloPhase=true; sloshOn(); },1300);
-      later(function(){ g.classList.add('agit'); led(2); camTo(cx,cy,s,1600,'cubic-bezier(.6,0,.25,1)'); },3450);
-      later(burst,6300);
+      later(function(){ g.classList.add('agit'); led(2); },3450);
+      later(leak,4300);
     });
   }
+  /* Dec 1 round 3: the closed door leaks until the drum is empty and the words show, then it opens and we fly through */
+  var tr=null;
+  function trickle(){ if(muted||!AC) return; try{ var s=AC.createBufferSource(); s.buffer=noise(); s.loop=true; var f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=2300; f.Q.value=1.4;
+    var v=AC.createGain(); v.gain.value=0; var l=AC.createOscillator(), ld=AC.createGain(); l.frequency.value=7; ld.gain.value=700; l.connect(ld); ld.connect(f.frequency);
+    s.connect(f); f.connect(v); v.connect(AC.destination); v.gain.linearRampToValueAtTime(.3,AC.currentTime+.8); s.start(); l.start(); tr={s:s,v:v,l:l}; }catch(e){} }
+  function trickleOff(d){ var o=tr; tr=null; fade(o,d,function(){ try{o.s.stop();o.l.stop()}catch(e){} }); }
+  function leak(){
+    scr.textContent='DRAIN'; sloPhase=false; sloshOff(2.6);
+    g.classList.add('leak'); trickle();
+    later(function(){ g.classList.add('empty'); trickleOff(1.4); },3800);
+    later(burst,4500);
+  }
   function burst(){
-    scr.textContent='DONE'; play('door',.9); humPhase=sloPhase=false; hushHum(1.2); sloshOff(1.0);
-    g.classList.add('burst'); later(gush,350);
-    later(function(){ g.classList.add('drain'); },450);
-    later(function(){ g.classList.add('ask'); R.classList.add('wm-peek'); play('start',.4); },2100);
-    later(function(){ g.classList.add('thru'); R.classList.add('wm-walk'); if(Z) camTo(Z[0],Z[1],Z[2]*3.4,1400,'cubic-bezier(.6,0,.4,1)'); },3900);
-    later(end,5300);
+    scr.textContent='DONE'; led(3); play('door',.9); humPhase=false; hushHum(1.2);
+    g.classList.add('open'); R.classList.add('wm-peek');
+    later(function(){ g.classList.add('thru'); R.classList.add('wm-walk'); if(Z) camTo(Z[0],Z[1],Z[2]*3.4,1500,'cubic-bezier(.6,0,.4,1)'); },950);
+    later(end,2400);
   }
   function end(){
-    if(done) return; done=true; T.forEach(clearTimeout);
+    if(done) return; done=true; T.forEach(clearTimeout); try{ trickleOff(.4); }catch(e){}
     if(hum&&AC){ try{ hum.v.gain.cancelScheduledValues(AC.currentTime); hum.v.gain.setValueAtTime(hum.v.gain.value,AC.currentTime); hum.v.gain.linearRampToValueAtTime(0,AC.currentTime+.6); var hs=hum.s; setTimeout(function(){ try{hs.stop()}catch(e){} },800); }catch(e){} }
     R.classList.remove('wm-gating'); g.setAttribute('aria-hidden','true');
     if(fly&&fly.parentNode) fly.parentNode.removeChild(fly); fly=null;
@@ -933,7 +971,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
   g.addEventListener('pointerdown',function(){ arm(); },true);
   var mb=g.querySelector('.mini[data-k="vol"]'), mbo=mb.querySelector('b');
   mb.style.setProperty('--r','60deg');
-  mb.addEventListener('click',function(){ arm(); muted=!muted; mb.setAttribute('aria-pressed',muted?'true':'false'); mb.setAttribute('aria-label',muted?'Volume knob, sound off':'Volume knob, sound on'); mbo.textContent=muted?'Off':'On'; mb.style.setProperty('--r',muted?'-60deg':'60deg'); window.__rodMute=muted; if(muted){ try{ sloshOff(.2); hushHum(.2); }catch(e){} } else { play('tick',.9); humOn(); if(sloPhase&&!slo) sloshOn(); } });
+  mb.addEventListener('click',function(){ arm(); muted=!muted; mb.setAttribute('aria-pressed',muted?'true':'false'); mb.setAttribute('aria-label',muted?'Volume knob, sound off':'Volume knob, sound on'); mbo.textContent=muted?'Off':'On'; mb.style.setProperty('--r',muted?'-60deg':'60deg'); window.__rodMute=muted; if(muted){ try{ sloshOff(.2); hushHum(.2); trickleOff(.2); }catch(e){} } else { play('tick',.9); humOn(); if(sloPhase&&!slo) sloshOn(); } });
   g.querySelector('.wmg-skip').addEventListener('click',end);
   /* Dec 1: a tap during the intro no longer skips it (it turns sound on); Skip intro skips */
   addEventListener('keydown',function(e){ if(e.key==='Escape') end(); });
