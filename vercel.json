@@ -1,1993 +1,1993 @@
 {
-  "redirects": [
-    {
-      "source": "/mini",
-      "destination": "/mini/",
-      "permanent": false
-    },
-    {
-      "source": "/hub",
-      "destination": "/hub/",
-      "permanent": false
-    },
-    {
-      "source": "/destany",
-      "destination": "/destany/",
-      "permanent": false
-    },
-    {
-      "source": "/destany/books",
-      "destination": "/destany/books/",
-      "permanent": false
-    },
-    {
-      "source": "/americanaircraftsalesfullsite",
-      "destination": "/americanaircraftsalesfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/americanaircraftsales",
-      "destination": "/americanaircraftsales/",
-      "permanent": false
-    },
-    {
-      "source": "/american-aircraftfullsite",
-      "destination": "/american-aircraftfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/handalfullsite",
-      "destination": "/handalfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/harris-hillfullsite",
-      "destination": "/harris-hillfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/rybovichfullsite",
-      "destination": "/rybovichfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/destanyfullsite",
-      "destination": "/destanyfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/bohemiafullsite",
-      "destination": "/bohemiafullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/destany-laplata",
-      "destination": "/destany-laplata/",
-      "permanent": false
-    },
-    {
-      "source": "/destany-impuestos",
-      "destination": "/destany-laplata/",
-      "permanent": false
-    },
-    {
-      "source": "/destany-impuestos/:f*",
-      "destination": "/destany-laplata/",
-      "permanent": false
-    },
-    {
-      "source": "/aaa",
-      "destination": "/aaa/",
-      "permanent": false
-    },
-    {
-      "source": "/amrl",
-      "destination": "/amrl/",
-      "permanent": false
-    },
-    {
-      "source": "/boyd",
-      "destination": "/boyd/",
-      "permanent": false
-    },
-    {
-      "source": "/burlington-rockenbach",
-      "destination": "/burlington-rockenbach/",
-      "permanent": false
-    },
-    {
-      "source": "/compson",
-      "destination": "/compson/",
-      "permanent": false
-    },
-    {
-      "source": "/edwards-air",
-      "destination": "/edwards-air/",
-      "permanent": false
-    },
-    {
-      "source": "/embick",
-      "destination": "/embick/",
-      "permanent": false
-    },
-    {
-      "source": "/garrigues",
-      "destination": "/garrigues/",
-      "permanent": false
-    },
-    {
-      "source": "/gisondo",
-      "destination": "/gisondo/",
-      "permanent": false
-    },
-    {
-      "source": "/harolds",
-      "destination": "/harolds/",
-      "permanent": false
-    },
-    {
-      "source": "/marc-julien",
-      "destination": "/marc-julien/",
-      "permanent": false
-    },
-    {
-      "source": "/mark-timothy",
-      "destination": "/mark-timothy/",
-      "permanent": false
-    },
-    {
-      "source": "/smith-moore",
-      "destination": "/smith-moore/",
-      "permanent": false
-    },
-    {
-      "source": "/steiger",
-      "destination": "/steiger/",
-      "permanent": false
-    },
-    {
-      "source": "/uds",
-      "destination": "/uds/",
-      "permanent": false
-    },
-    {
-      "source": "/burlington",
-      "destination": "/burlington-rockenbach/",
-      "permanent": false
-    },
-    {
-      "source": "/burlington/",
-      "destination": "/burlington-rockenbach/",
-      "permanent": false
-    },
-    {
-      "source": "/poolside",
-      "destination": "/poolside/",
-      "permanent": false
-    },
-    {
-      "source": "/poolsidefullsite",
-      "destination": "/poolsidefullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/poolsidepaws",
-      "destination": "/poolside/",
-      "permanent": false
-    },
-    {
-      "source": "/poolsidepaws/:f*",
-      "destination": "/poolside/",
-      "permanent": false
-    },
-    {
-      "source": "/poolsidepawsfullsite",
-      "destination": "/poolsidefullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/poolsidepawsfullsite/:f*",
-      "destination": "/poolsidefullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/supernova",
-      "destination": "/supernova/",
-      "permanent": false
-    },
-    {
-      "source": "/supernovafullsite",
-      "destination": "/supernovafullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/haroldsoffer",
-      "destination": "/haroldsoffer/",
-      "permanent": false
-    },
-    {
-      "source": "/bighoss",
-      "destination": "/bighoss/",
-      "permanent": false
-    },
-    {
-      "source": "/bighossfullsite",
-      "destination": "/bighossfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/rodneys",
-      "destination": "/rodneys/",
-      "permanent": false
-    },
-    {
-      "source": "/rodneysfullsite",
-      "destination": "/rodneysfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/junkbuddiez",
-      "destination": "/junkbuddiez/",
-      "permanent": false
-    },
-    {
-      "source": "/junkbuddiezfullsite",
-      "destination": "/junkbuddiezfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/myhandylocksmith",
-      "destination": "/myhandylocksmith/",
-      "permanent": false
-    },
-    {
-      "source": "/myhandylocksmithfullsite",
-      "destination": "/myhandylocksmithfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/sadetailing",
-      "destination": "/sadetailing/",
-      "permanent": false
-    },
-    {
-      "source": "/sadetailingfullsite",
-      "destination": "/sadetailingfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/palmatlantic",
-      "destination": "/palmatlantic/",
-      "permanent": false
-    },
-    {
-      "source": "/palmatlanticfullsite",
-      "destination": "/palmatlanticfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/westpalmmechanic",
-      "destination": "/westpalmmechanic/",
-      "permanent": false
-    },
-    {
-      "source": "/westpalmmechanicfullsite",
-      "destination": "/westpalmmechanicfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/allkeyslost",
-      "destination": "/allkeyslost/",
-      "permanent": false
-    },
-    {
-      "source": "/allkeyslostfullsite",
-      "destination": "/allkeyslostfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/southfltile",
-      "destination": "/southfltile/",
-      "permanent": false
-    },
-    {
-      "source": "/southfltilefullsite",
-      "destination": "/southfltilefullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/adrywall",
-      "destination": "/adrywall/",
-      "permanent": false
-    },
-    {
-      "source": "/adrywallfullsite",
-      "destination": "/adrywallfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/chrisandmark",
-      "destination": "/chrisandmark/",
-      "permanent": false
-    },
-    {
-      "source": "/chrisandmarkfullsite",
-      "destination": "/chrisandmarkfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/caupholstery",
-      "destination": "/caupholstery/",
-      "permanent": false
-    },
-    {
-      "source": "/caupholsteryfullsite",
-      "destination": "/caupholsteryfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/apr",
-      "destination": "/apr/",
-      "permanent": false
-    },
-    {
-      "source": "/appliancepro",
-      "destination": "/apr/",
-      "permanent": false
-    },
-    {
-      "source": "/appliancepro/",
-      "destination": "/apr/",
-      "permanent": false
-    },
-    {
-      "source": "/aprfullsite",
-      "destination": "/aprfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/applianceprofullsite",
-      "destination": "/aprfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/applianceprofullsite/",
-      "destination": "/aprfullsite/",
-      "permanent": false
-    },
-    {
-      "source": "/allfourpaws",
-      "destination": "/allfourpaws/",
-      "permanent": false
-    },
-    {
-      "source": "/allfourpawsfullsite",
-      "destination": "/allfourpawsfullsite/",
-      "permanent": false
+ "redirects": [
+  {
+   "source": "/mini",
+   "destination": "/mini/",
+   "permanent": false
+  },
+  {
+   "source": "/hub",
+   "destination": "/hub/",
+   "permanent": false
+  },
+  {
+   "source": "/destany",
+   "destination": "/destany/",
+   "permanent": false
+  },
+  {
+   "source": "/destany/books",
+   "destination": "/destany/books/",
+   "permanent": false
+  },
+  {
+   "source": "/americanaircraftsalesfullsite",
+   "destination": "/americanaircraftsalesfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/americanaircraftsales",
+   "destination": "/americanaircraftsales/",
+   "permanent": false
+  },
+  {
+   "source": "/american-aircraftfullsite",
+   "destination": "/american-aircraftfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/handalfullsite",
+   "destination": "/handalfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/harris-hillfullsite",
+   "destination": "/harris-hillfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/rybovichfullsite",
+   "destination": "/rybovichfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/destanyfullsite",
+   "destination": "/destanyfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/bohemiafullsite",
+   "destination": "/bohemiafullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/destany-laplata",
+   "destination": "/destany-laplata/",
+   "permanent": false
+  },
+  {
+   "source": "/destany-impuestos",
+   "destination": "/destany-laplata/",
+   "permanent": false
+  },
+  {
+   "source": "/destany-impuestos/:f*",
+   "destination": "/destany-laplata/",
+   "permanent": false
+  },
+  {
+   "source": "/aaa",
+   "destination": "/aaa/",
+   "permanent": false
+  },
+  {
+   "source": "/amrl",
+   "destination": "/amrl/",
+   "permanent": false
+  },
+  {
+   "source": "/boyd",
+   "destination": "/boyd/",
+   "permanent": false
+  },
+  {
+   "source": "/burlington-rockenbach",
+   "destination": "/burlington-rockenbach/",
+   "permanent": false
+  },
+  {
+   "source": "/compson",
+   "destination": "/compson/",
+   "permanent": false
+  },
+  {
+   "source": "/edwards-air",
+   "destination": "/edwards-air/",
+   "permanent": false
+  },
+  {
+   "source": "/embick",
+   "destination": "/embick/",
+   "permanent": false
+  },
+  {
+   "source": "/garrigues",
+   "destination": "/garrigues/",
+   "permanent": false
+  },
+  {
+   "source": "/gisondo",
+   "destination": "/gisondo/",
+   "permanent": false
+  },
+  {
+   "source": "/harolds",
+   "destination": "/harolds/",
+   "permanent": false
+  },
+  {
+   "source": "/marc-julien",
+   "destination": "/marc-julien/",
+   "permanent": false
+  },
+  {
+   "source": "/mark-timothy",
+   "destination": "/mark-timothy/",
+   "permanent": false
+  },
+  {
+   "source": "/smith-moore",
+   "destination": "/smith-moore/",
+   "permanent": false
+  },
+  {
+   "source": "/steiger",
+   "destination": "/steiger/",
+   "permanent": false
+  },
+  {
+   "source": "/uds",
+   "destination": "/uds/",
+   "permanent": false
+  },
+  {
+   "source": "/burlington",
+   "destination": "/burlington-rockenbach/",
+   "permanent": false
+  },
+  {
+   "source": "/burlington/",
+   "destination": "/burlington-rockenbach/",
+   "permanent": false
+  },
+  {
+   "source": "/poolside",
+   "destination": "/poolside/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidefullsite",
+   "destination": "/poolsidefullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepaws",
+   "destination": "/poolside/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepaws/:f*",
+   "destination": "/poolside/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepawsfullsite",
+   "destination": "/poolsidefullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepawsfullsite/:f*",
+   "destination": "/poolsidefullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/supernova",
+   "destination": "/supernova/",
+   "permanent": false
+  },
+  {
+   "source": "/supernovafullsite",
+   "destination": "/supernovafullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/haroldsoffer",
+   "destination": "/haroldsoffer/",
+   "permanent": false
+  },
+  {
+   "source": "/bighoss",
+   "destination": "/bighoss/",
+   "permanent": false
+  },
+  {
+   "source": "/bighossfullsite",
+   "destination": "/bighossfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/rodneys",
+   "destination": "/rodneys/",
+   "permanent": false
+  },
+  {
+   "source": "/rodneysfullsite",
+   "destination": "/rodneysfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/junkbuddiez",
+   "destination": "/junkbuddiez/",
+   "permanent": false
+  },
+  {
+   "source": "/junkbuddiezfullsite",
+   "destination": "/junkbuddiezfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/myhandylocksmith",
+   "destination": "/myhandylocksmith/",
+   "permanent": false
+  },
+  {
+   "source": "/myhandylocksmithfullsite",
+   "destination": "/myhandylocksmithfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/sadetailing",
+   "destination": "/sadetailing/",
+   "permanent": false
+  },
+  {
+   "source": "/sadetailingfullsite",
+   "destination": "/sadetailingfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/palmatlantic",
+   "destination": "/palmatlantic/",
+   "permanent": false
+  },
+  {
+   "source": "/palmatlanticfullsite",
+   "destination": "/palmatlanticfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/westpalmmechanic",
+   "destination": "/westpalmmechanic/",
+   "permanent": false
+  },
+  {
+   "source": "/westpalmmechanicfullsite",
+   "destination": "/westpalmmechanicfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/allkeyslost",
+   "destination": "/allkeyslost/",
+   "permanent": false
+  },
+  {
+   "source": "/allkeyslostfullsite",
+   "destination": "/allkeyslostfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/southfltile",
+   "destination": "/southfltile/",
+   "permanent": false
+  },
+  {
+   "source": "/southfltilefullsite",
+   "destination": "/southfltilefullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/adrywall",
+   "destination": "/adrywall/",
+   "permanent": false
+  },
+  {
+   "source": "/adrywallfullsite",
+   "destination": "/adrywallfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/chrisandmark",
+   "destination": "/chrisandmark/",
+   "permanent": false
+  },
+  {
+   "source": "/chrisandmarkfullsite",
+   "destination": "/chrisandmarkfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/caupholstery",
+   "destination": "/caupholstery/",
+   "permanent": false
+  },
+  {
+   "source": "/caupholsteryfullsite",
+   "destination": "/caupholsteryfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/apr",
+   "destination": "/apr/",
+   "permanent": false
+  },
+  {
+   "source": "/appliancepro",
+   "destination": "/apr/",
+   "permanent": false
+  },
+  {
+   "source": "/appliancepro/",
+   "destination": "/apr/",
+   "permanent": false
+  },
+  {
+   "source": "/aprfullsite",
+   "destination": "/aprfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/applianceprofullsite",
+   "destination": "/aprfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/applianceprofullsite/",
+   "destination": "/aprfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/allfourpaws",
+   "destination": "/allfourpaws/",
+   "permanent": false
+  },
+  {
+   "source": "/allfourpawsfullsite",
+   "destination": "/allfourpawsfullsite/",
+   "permanent": false
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/americanaircraftsalesfullsite/",
+   "destination": "/mini/americanaircraftsales-live/"
+  },
+  {
+   "source": "/americanaircraftsalesfullsite/:f*",
+   "destination": "/mini/americanaircraftsales-live/:f*"
+  },
+  {
+   "source": "/americanaircraftsales/",
+   "destination": "/mini/americanaircraftsales-live/landing.html"
+  },
+  {
+   "source": "/americanaircraftsales/:f*",
+   "destination": "/mini/americanaircraftsales-live/:f*"
+  },
+  {
+   "source": "/american-aircraftfullsite/",
+   "destination": "/mini/americanaircraftsales/"
+  },
+  {
+   "source": "/american-aircraftfullsite/:f*",
+   "destination": "/mini/americanaircraftsales/:f*"
+  },
+  {
+   "source": "/handalfullsite/",
+   "destination": "/mini/handal/"
+  },
+  {
+   "source": "/handalfullsite/:f*",
+   "destination": "/mini/handal/:f*"
+  },
+  {
+   "source": "/harris-hillfullsite/",
+   "destination": "/mini/harris-hill-fullsite/"
+  },
+  {
+   "source": "/harris-hillfullsite/:f*",
+   "destination": "/mini/harris-hill-fullsite/:f*"
+  },
+  {
+   "source": "/rybovichfullsite/",
+   "destination": "/mini/rybovich/"
+  },
+  {
+   "source": "/rybovichfullsite/:f*",
+   "destination": "/mini/rybovich/:f*"
+  },
+  {
+   "source": "/destanyfullsite/",
+   "destination": "/mini/destany/"
+  },
+  {
+   "source": "/destanyfullsite/:f*",
+   "destination": "/mini/destany/:f*"
+  },
+  {
+   "source": "/bohemiafullsite/",
+   "destination": "/mini/bohemia/"
+  },
+  {
+   "source": "/bohemiafullsite/:f*",
+   "destination": "/mini/bohemia/:f*"
+  },
+  {
+   "source": "/aaa/",
+   "destination": "/landings/aaa/"
+  },
+  {
+   "source": "/aaa/:f*",
+   "destination": "/landings/aaa/:f*"
+  },
+  {
+   "source": "/amrl/",
+   "destination": "/landings/amrl/"
+  },
+  {
+   "source": "/amrl/:f*",
+   "destination": "/landings/amrl/:f*"
+  },
+  {
+   "source": "/boyd/",
+   "destination": "/landings/boyd/"
+  },
+  {
+   "source": "/boyd/:f*",
+   "destination": "/landings/boyd/:f*"
+  },
+  {
+   "source": "/burlington-rockenbach/",
+   "destination": "/landings/burlington-rockenbach/"
+  },
+  {
+   "source": "/burlington-rockenbach/:f*",
+   "destination": "/landings/burlington-rockenbach/:f*"
+  },
+  {
+   "source": "/compson/",
+   "destination": "/landings/compson/"
+  },
+  {
+   "source": "/compson/:f*",
+   "destination": "/landings/compson/:f*"
+  },
+  {
+   "source": "/edwards-air/",
+   "destination": "/landings/edwards-air/"
+  },
+  {
+   "source": "/edwards-air/:f*",
+   "destination": "/landings/edwards-air/:f*"
+  },
+  {
+   "source": "/embick/",
+   "destination": "/landings/embick/"
+  },
+  {
+   "source": "/embick/:f*",
+   "destination": "/landings/embick/:f*"
+  },
+  {
+   "source": "/garrigues/",
+   "destination": "/landings/garrigues/"
+  },
+  {
+   "source": "/garrigues/:f*",
+   "destination": "/landings/garrigues/:f*"
+  },
+  {
+   "source": "/gisondo/",
+   "destination": "/landings/gisondo/"
+  },
+  {
+   "source": "/gisondo/:f*",
+   "destination": "/landings/gisondo/:f*"
+  },
+  {
+   "source": "/harolds/",
+   "destination": "/landings/harolds/"
+  },
+  {
+   "source": "/harolds/:f*",
+   "destination": "/landings/harolds/:f*"
+  },
+  {
+   "source": "/marc-julien/",
+   "destination": "/landings/marc-julien/"
+  },
+  {
+   "source": "/marc-julien/:f*",
+   "destination": "/landings/marc-julien/:f*"
+  },
+  {
+   "source": "/mark-timothy/",
+   "destination": "/landings/mark-timothy/"
+  },
+  {
+   "source": "/mark-timothy/:f*",
+   "destination": "/landings/mark-timothy/:f*"
+  },
+  {
+   "source": "/smith-moore/",
+   "destination": "/landings/smith-moore/"
+  },
+  {
+   "source": "/smith-moore/:f*",
+   "destination": "/landings/smith-moore/:f*"
+  },
+  {
+   "source": "/steiger/",
+   "destination": "/landings/steiger/"
+  },
+  {
+   "source": "/steiger/:f*",
+   "destination": "/landings/steiger/:f*"
+  },
+  {
+   "source": "/uds/",
+   "destination": "/landings/uds/"
+  },
+  {
+   "source": "/uds/:f*",
+   "destination": "/landings/uds/:f*"
+  },
+  {
+   "source": "/poolside/",
+   "destination": "/landings/poolsidepaws/"
+  },
+  {
+   "source": "/poolside/:f*",
+   "destination": "/landings/poolsidepaws/:f*"
+  },
+  {
+   "source": "/poolsidefullsite/",
+   "destination": "/landings/poolsidepaws/full.html"
+  },
+  {
+   "source": "/poolsidefullsite/:f*",
+   "destination": "/landings/poolsidepaws/:f*"
+  },
+  {
+   "source": "/supernova/",
+   "destination": "/landings/supernova/"
+  },
+  {
+   "source": "/supernova/:f*",
+   "destination": "/landings/supernova/:f*"
+  },
+  {
+   "source": "/supernovafullsite/",
+   "destination": "/landings/supernova/full.html"
+  },
+  {
+   "source": "/supernovafullsite/:f*",
+   "destination": "/landings/supernova/:f*"
+  },
+  {
+   "source": "/haroldsoffer/",
+   "destination": "/landings/haroldsoffer/"
+  },
+  {
+   "source": "/haroldsoffer/:f*",
+   "destination": "/landings/haroldsoffer/:f*"
+  },
+  {
+   "source": "/bighoss/",
+   "destination": "/landings/bighoss/"
+  },
+  {
+   "source": "/bighoss/:f*",
+   "destination": "/landings/bighoss/:f*"
+  },
+  {
+   "source": "/bighossfullsite/",
+   "destination": "/landings/bighoss/full.html"
+  },
+  {
+   "source": "/bighossfullsite/:f*",
+   "destination": "/landings/bighoss/:f*"
+  },
+  {
+   "source": "/sadetailing/",
+   "destination": "/landings/sadetailing/"
+  },
+  {
+   "source": "/sadetailing/:f*",
+   "destination": "/landings/sadetailing/:f*"
+  },
+  {
+   "source": "/sadetailingfullsite/",
+   "destination": "/landings/sadetailing/full.html"
+  },
+  {
+   "source": "/sadetailingfullsite/:f*",
+   "destination": "/landings/sadetailing/:f*"
+  },
+  {
+   "source": "/palmatlantic/",
+   "destination": "/landings/palmatlantic/"
+  },
+  {
+   "source": "/palmatlantic/:f*",
+   "destination": "/landings/palmatlantic/:f*"
+  },
+  {
+   "source": "/palmatlanticfullsite/",
+   "destination": "/landings/palmatlantic/full.html"
+  },
+  {
+   "source": "/palmatlanticfullsite/:f*",
+   "destination": "/landings/palmatlantic/:f*"
+  },
+  {
+   "source": "/westpalmmechanic/",
+   "destination": "/landings/westpalmmechanic/"
+  },
+  {
+   "source": "/westpalmmechanic/:f*",
+   "destination": "/landings/westpalmmechanic/:f*"
+  },
+  {
+   "source": "/westpalmmechanicfullsite/",
+   "destination": "/landings/westpalmmechanic/full.html"
+  },
+  {
+   "source": "/westpalmmechanicfullsite/:f*",
+   "destination": "/landings/westpalmmechanic/:f*"
+  },
+  {
+   "source": "/allkeyslost/",
+   "destination": "/landings/allkeyslost/"
+  },
+  {
+   "source": "/allkeyslost/:f*",
+   "destination": "/landings/allkeyslost/:f*"
+  },
+  {
+   "source": "/allkeyslostfullsite/",
+   "destination": "/landings/allkeyslost/full.html"
+  },
+  {
+   "source": "/allkeyslostfullsite/:f*",
+   "destination": "/landings/allkeyslost/:f*"
+  },
+  {
+   "source": "/southfltile/",
+   "destination": "/landings/southfltile/"
+  },
+  {
+   "source": "/southfltile/:f*",
+   "destination": "/landings/southfltile/:f*"
+  },
+  {
+   "source": "/southfltilefullsite/",
+   "destination": "/landings/southfltile/full.html"
+  },
+  {
+   "source": "/southfltilefullsite/:f*",
+   "destination": "/landings/southfltile/:f*"
+  },
+  {
+   "source": "/adrywall/",
+   "destination": "/landings/adrywall/"
+  },
+  {
+   "source": "/adrywall/:f*",
+   "destination": "/landings/adrywall/:f*"
+  },
+  {
+   "source": "/adrywallfullsite/",
+   "destination": "/landings/adrywall/full.html"
+  },
+  {
+   "source": "/adrywallfullsite/:f*",
+   "destination": "/landings/adrywall/:f*"
+  },
+  {
+   "source": "/chrisandmark/",
+   "destination": "/landings/chrisandmark/"
+  },
+  {
+   "source": "/chrisandmark/:f*",
+   "destination": "/landings/chrisandmark/:f*"
+  },
+  {
+   "source": "/chrisandmarkfullsite/",
+   "destination": "/landings/chrisandmark/full.html"
+  },
+  {
+   "source": "/chrisandmarkfullsite/:f*",
+   "destination": "/landings/chrisandmark/:f*"
+  },
+  {
+   "source": "/caupholstery/",
+   "destination": "/landings/caupholstery/"
+  },
+  {
+   "source": "/caupholstery/:f*",
+   "destination": "/landings/caupholstery/:f*"
+  },
+  {
+   "source": "/caupholsteryfullsite/",
+   "destination": "/landings/caupholstery/full.html"
+  },
+  {
+   "source": "/caupholsteryfullsite/:f*",
+   "destination": "/landings/caupholstery/:f*"
+  },
+  {
+   "source": "/apr/",
+   "destination": "/landings/appliancepro/"
+  },
+  {
+   "source": "/apr/:f*",
+   "destination": "/landings/appliancepro/:f*"
+  },
+  {
+   "source": "/aprfullsite/",
+   "destination": "/landings/appliancepro/full.html"
+  },
+  {
+   "source": "/aprfullsite/:f*",
+   "destination": "/landings/appliancepro/:f*"
+  },
+  {
+   "source": "/allfourpaws/",
+   "destination": "/landings/allfourpaws/"
+  },
+  {
+   "source": "/allfourpaws/:f*",
+   "destination": "/landings/allfourpaws/:f*"
+  },
+  {
+   "source": "/allfourpawsfullsite/",
+   "destination": "/landings/allfourpaws/full.html"
+  },
+  {
+   "source": "/allfourpawsfullsite/:f*",
+   "destination": "/landings/allfourpaws/:f*"
+  },
+  {
+   "source": "/rodneys/",
+   "destination": "/landings/rodneys/"
+  },
+  {
+   "source": "/rodneys/:f*",
+   "destination": "/landings/rodneys/:f*"
+  },
+  {
+   "source": "/rodneysfullsite/",
+   "destination": "/landings/rodneys/full.html"
+  },
+  {
+   "source": "/rodneysfullsite/:f*",
+   "destination": "/landings/rodneys/:f*"
+  },
+  {
+   "source": "/junkbuddiez/",
+   "destination": "/landings/junkbuddiez/"
+  },
+  {
+   "source": "/junkbuddiez/:f*",
+   "destination": "/landings/junkbuddiez/:f*"
+  },
+  {
+   "source": "/junkbuddiezfullsite/",
+   "destination": "/landings/junkbuddiez/full.html"
+  },
+  {
+   "source": "/junkbuddiezfullsite/:f*",
+   "destination": "/landings/junkbuddiez/:f*"
+  },
+  {
+   "source": "/myhandylocksmith/",
+   "destination": "/landings/myhandylocksmith/"
+  },
+  {
+   "source": "/myhandylocksmith/:f*",
+   "destination": "/landings/myhandylocksmith/:f*"
+  },
+  {
+   "source": "/myhandylocksmithfullsite/",
+   "destination": "/landings/myhandylocksmith/full.html"
+  },
+  {
+   "source": "/myhandylocksmithfullsite/:f*",
+   "destination": "/landings/myhandylocksmith/:f*"
+  },
+  {
+   "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
+   "destination": "https://ads-view-phi.vercel.app/$1"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/front-door/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
     }
-  ],
-  "rewrites": [
+   ]
+  },
+  {
+   "source": "/front-door",
+   "headers": [
     {
-      "source": "/americanaircraftsalesfullsite/",
-      "destination": "/mini/americanaircraftsales-live/"
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
     },
     {
-      "source": "/americanaircraftsalesfullsite/:f*",
-      "destination": "/mini/americanaircraftsales-live/:f*"
-    },
-    {
-      "source": "/americanaircraftsales/",
-      "destination": "/mini/americanaircraftsales-live/landing.html"
-    },
-    {
-      "source": "/americanaircraftsales/:f*",
-      "destination": "/mini/americanaircraftsales-live/:f*"
-    },
-    {
-      "source": "/american-aircraftfullsite/",
-      "destination": "/mini/americanaircraftsales/"
-    },
-    {
-      "source": "/american-aircraftfullsite/:f*",
-      "destination": "/mini/americanaircraftsales/:f*"
-    },
-    {
-      "source": "/handalfullsite/",
-      "destination": "/mini/handal/"
-    },
-    {
-      "source": "/handalfullsite/:f*",
-      "destination": "/mini/handal/:f*"
-    },
-    {
-      "source": "/harris-hillfullsite/",
-      "destination": "/mini/harris-hill-fullsite/"
-    },
-    {
-      "source": "/harris-hillfullsite/:f*",
-      "destination": "/mini/harris-hill-fullsite/:f*"
-    },
-    {
-      "source": "/rybovichfullsite/",
-      "destination": "/mini/rybovich/"
-    },
-    {
-      "source": "/rybovichfullsite/:f*",
-      "destination": "/mini/rybovich/:f*"
-    },
-    {
-      "source": "/destanyfullsite/",
-      "destination": "/mini/destany/"
-    },
-    {
-      "source": "/destanyfullsite/:f*",
-      "destination": "/mini/destany/:f*"
-    },
-    {
-      "source": "/bohemiafullsite/",
-      "destination": "/mini/bohemia/"
-    },
-    {
-      "source": "/bohemiafullsite/:f*",
-      "destination": "/mini/bohemia/:f*"
-    },
-    {
-      "source": "/aaa/",
-      "destination": "/landings/aaa/"
-    },
-    {
-      "source": "/aaa/:f*",
-      "destination": "/landings/aaa/:f*"
-    },
-    {
-      "source": "/amrl/",
-      "destination": "/landings/amrl/"
-    },
-    {
-      "source": "/amrl/:f*",
-      "destination": "/landings/amrl/:f*"
-    },
-    {
-      "source": "/boyd/",
-      "destination": "/landings/boyd/"
-    },
-    {
-      "source": "/boyd/:f*",
-      "destination": "/landings/boyd/:f*"
-    },
-    {
-      "source": "/burlington-rockenbach/",
-      "destination": "/landings/burlington-rockenbach/"
-    },
-    {
-      "source": "/burlington-rockenbach/:f*",
-      "destination": "/landings/burlington-rockenbach/:f*"
-    },
-    {
-      "source": "/compson/",
-      "destination": "/landings/compson/"
-    },
-    {
-      "source": "/compson/:f*",
-      "destination": "/landings/compson/:f*"
-    },
-    {
-      "source": "/edwards-air/",
-      "destination": "/landings/edwards-air/"
-    },
-    {
-      "source": "/edwards-air/:f*",
-      "destination": "/landings/edwards-air/:f*"
-    },
-    {
-      "source": "/embick/",
-      "destination": "/landings/embick/"
-    },
-    {
-      "source": "/embick/:f*",
-      "destination": "/landings/embick/:f*"
-    },
-    {
-      "source": "/garrigues/",
-      "destination": "/landings/garrigues/"
-    },
-    {
-      "source": "/garrigues/:f*",
-      "destination": "/landings/garrigues/:f*"
-    },
-    {
-      "source": "/gisondo/",
-      "destination": "/landings/gisondo/"
-    },
-    {
-      "source": "/gisondo/:f*",
-      "destination": "/landings/gisondo/:f*"
-    },
-    {
-      "source": "/harolds/",
-      "destination": "/landings/harolds/"
-    },
-    {
-      "source": "/harolds/:f*",
-      "destination": "/landings/harolds/:f*"
-    },
-    {
-      "source": "/marc-julien/",
-      "destination": "/landings/marc-julien/"
-    },
-    {
-      "source": "/marc-julien/:f*",
-      "destination": "/landings/marc-julien/:f*"
-    },
-    {
-      "source": "/mark-timothy/",
-      "destination": "/landings/mark-timothy/"
-    },
-    {
-      "source": "/mark-timothy/:f*",
-      "destination": "/landings/mark-timothy/:f*"
-    },
-    {
-      "source": "/smith-moore/",
-      "destination": "/landings/smith-moore/"
-    },
-    {
-      "source": "/smith-moore/:f*",
-      "destination": "/landings/smith-moore/:f*"
-    },
-    {
-      "source": "/steiger/",
-      "destination": "/landings/steiger/"
-    },
-    {
-      "source": "/steiger/:f*",
-      "destination": "/landings/steiger/:f*"
-    },
-    {
-      "source": "/uds/",
-      "destination": "/landings/uds/"
-    },
-    {
-      "source": "/uds/:f*",
-      "destination": "/landings/uds/:f*"
-    },
-    {
-      "source": "/poolside/",
-      "destination": "/landings/poolsidepaws/"
-    },
-    {
-      "source": "/poolside/:f*",
-      "destination": "/landings/poolsidepaws/:f*"
-    },
-    {
-      "source": "/poolsidefullsite/",
-      "destination": "/landings/poolsidepaws/full.html"
-    },
-    {
-      "source": "/poolsidefullsite/:f*",
-      "destination": "/landings/poolsidepaws/:f*"
-    },
-    {
-      "source": "/supernova/",
-      "destination": "/landings/supernova/"
-    },
-    {
-      "source": "/supernova/:f*",
-      "destination": "/landings/supernova/:f*"
-    },
-    {
-      "source": "/supernovafullsite/",
-      "destination": "/landings/supernova/full.html"
-    },
-    {
-      "source": "/supernovafullsite/:f*",
-      "destination": "/landings/supernova/:f*"
-    },
-    {
-      "source": "/haroldsoffer/",
-      "destination": "/landings/haroldsoffer/"
-    },
-    {
-      "source": "/haroldsoffer/:f*",
-      "destination": "/landings/haroldsoffer/:f*"
-    },
-    {
-      "source": "/bighoss/",
-      "destination": "/landings/bighoss/"
-    },
-    {
-      "source": "/bighoss/:f*",
-      "destination": "/landings/bighoss/:f*"
-    },
-    {
-      "source": "/bighossfullsite/",
-      "destination": "/landings/bighoss/full.html"
-    },
-    {
-      "source": "/bighossfullsite/:f*",
-      "destination": "/landings/bighoss/:f*"
-    },
-    {
-      "source": "/sadetailing/",
-      "destination": "/landings/sadetailing/"
-    },
-    {
-      "source": "/sadetailing/:f*",
-      "destination": "/landings/sadetailing/:f*"
-    },
-    {
-      "source": "/sadetailingfullsite/",
-      "destination": "/landings/sadetailing/full.html"
-    },
-    {
-      "source": "/sadetailingfullsite/:f*",
-      "destination": "/landings/sadetailing/:f*"
-    },
-    {
-      "source": "/palmatlantic/",
-      "destination": "/landings/palmatlantic/"
-    },
-    {
-      "source": "/palmatlantic/:f*",
-      "destination": "/landings/palmatlantic/:f*"
-    },
-    {
-      "source": "/palmatlanticfullsite/",
-      "destination": "/landings/palmatlantic/full.html"
-    },
-    {
-      "source": "/palmatlanticfullsite/:f*",
-      "destination": "/landings/palmatlantic/:f*"
-    },
-    {
-      "source": "/westpalmmechanic/",
-      "destination": "/landings/westpalmmechanic/"
-    },
-    {
-      "source": "/westpalmmechanic/:f*",
-      "destination": "/landings/westpalmmechanic/:f*"
-    },
-    {
-      "source": "/westpalmmechanicfullsite/",
-      "destination": "/landings/westpalmmechanic/full.html"
-    },
-    {
-      "source": "/westpalmmechanicfullsite/:f*",
-      "destination": "/landings/westpalmmechanic/:f*"
-    },
-    {
-      "source": "/allkeyslost/",
-      "destination": "/landings/allkeyslost/"
-    },
-    {
-      "source": "/allkeyslost/:f*",
-      "destination": "/landings/allkeyslost/:f*"
-    },
-    {
-      "source": "/allkeyslostfullsite/",
-      "destination": "/landings/allkeyslost/full.html"
-    },
-    {
-      "source": "/allkeyslostfullsite/:f*",
-      "destination": "/landings/allkeyslost/:f*"
-    },
-    {
-      "source": "/southfltile/",
-      "destination": "/landings/southfltile/"
-    },
-    {
-      "source": "/southfltile/:f*",
-      "destination": "/landings/southfltile/:f*"
-    },
-    {
-      "source": "/southfltilefullsite/",
-      "destination": "/landings/southfltile/full.html"
-    },
-    {
-      "source": "/southfltilefullsite/:f*",
-      "destination": "/landings/southfltile/:f*"
-    },
-    {
-      "source": "/adrywall/",
-      "destination": "/landings/adrywall/"
-    },
-    {
-      "source": "/adrywall/:f*",
-      "destination": "/landings/adrywall/:f*"
-    },
-    {
-      "source": "/adrywallfullsite/",
-      "destination": "/landings/adrywall/full.html"
-    },
-    {
-      "source": "/adrywallfullsite/:f*",
-      "destination": "/landings/adrywall/:f*"
-    },
-    {
-      "source": "/chrisandmark/",
-      "destination": "/landings/chrisandmark/"
-    },
-    {
-      "source": "/chrisandmark/:f*",
-      "destination": "/landings/chrisandmark/:f*"
-    },
-    {
-      "source": "/chrisandmarkfullsite/",
-      "destination": "/landings/chrisandmark/full.html"
-    },
-    {
-      "source": "/chrisandmarkfullsite/:f*",
-      "destination": "/landings/chrisandmark/:f*"
-    },
-    {
-      "source": "/caupholstery/",
-      "destination": "/landings/caupholstery/"
-    },
-    {
-      "source": "/caupholstery/:f*",
-      "destination": "/landings/caupholstery/:f*"
-    },
-    {
-      "source": "/caupholsteryfullsite/",
-      "destination": "/landings/caupholstery/full.html"
-    },
-    {
-      "source": "/caupholsteryfullsite/:f*",
-      "destination": "/landings/caupholstery/:f*"
-    },
-    {
-      "source": "/apr/",
-      "destination": "/landings/appliancepro/"
-    },
-    {
-      "source": "/apr/:f*",
-      "destination": "/landings/appliancepro/:f*"
-    },
-    {
-      "source": "/aprfullsite/",
-      "destination": "/landings/appliancepro/full.html"
-    },
-    {
-      "source": "/aprfullsite/:f*",
-      "destination": "/landings/appliancepro/:f*"
-    },
-    {
-      "source": "/allfourpaws/",
-      "destination": "/landings/allfourpaws/"
-    },
-    {
-      "source": "/allfourpaws/:f*",
-      "destination": "/landings/allfourpaws/:f*"
-    },
-    {
-      "source": "/allfourpawsfullsite/",
-      "destination": "/landings/allfourpaws/full.html"
-    },
-    {
-      "source": "/allfourpawsfullsite/:f*",
-      "destination": "/landings/allfourpaws/:f*"
-    },
-    {
-      "source": "/rodneys/",
-      "destination": "/landings/rodneys/"
-    },
-    {
-      "source": "/rodneys/:f*",
-      "destination": "/landings/rodneys/:f*"
-    },
-    {
-      "source": "/rodneysfullsite/",
-      "destination": "/landings/rodneys/full.html"
-    },
-    {
-      "source": "/rodneysfullsite/:f*",
-      "destination": "/landings/rodneys/:f*"
-    },
-    {
-      "source": "/junkbuddiez/",
-      "destination": "/landings/junkbuddiez/"
-    },
-    {
-      "source": "/junkbuddiez/:f*",
-      "destination": "/landings/junkbuddiez/:f*"
-    },
-    {
-      "source": "/junkbuddiezfullsite/",
-      "destination": "/landings/junkbuddiez/full.html"
-    },
-    {
-      "source": "/junkbuddiezfullsite/:f*",
-      "destination": "/landings/junkbuddiez/:f*"
-    },
-    {
-      "source": "/myhandylocksmith/",
-      "destination": "/landings/myhandylocksmith/"
-    },
-    {
-      "source": "/myhandylocksmith/:f*",
-      "destination": "/landings/myhandylocksmith/:f*"
-    },
-    {
-      "source": "/myhandylocksmithfullsite/",
-      "destination": "/landings/myhandylocksmith/full.html"
-    },
-    {
-      "source": "/myhandylocksmithfullsite/:f*",
-      "destination": "/landings/myhandylocksmith/:f*"
-    },
-    {
-      "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
-      "destination": "https://ads-view-phi.vercel.app/$1"
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
     }
-  ],
-  "headers": [
-    {
-      "source": "/front-door/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/front-door",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/hub/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/hub",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/mini/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/mini",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/americanaircraftsalesfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/americanaircraftsalesfullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/americanaircraftsales/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/americanaircraftsales/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/american-aircraftfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/american-aircraftfullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/handalfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/handalfullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/harris-hillfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/harris-hillfullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/rybovichfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/rybovichfullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/destanyfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/destanyfullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/bohemiafullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/bohemiafullsite/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/destany-laplata/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/destany-laplata/",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/landings/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/aaa/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/amrl/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/boyd/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/burlington-rockenbach/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/compson/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/edwards-air/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/embick/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/garrigues/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/gisondo/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/harolds/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/marc-julien/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/mark-timothy/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/smith-moore/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/steiger/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/uds/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/aaa",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/amrl",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/boyd",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/burlington-rockenbach",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/compson",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/edwards-air",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/embick",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/garrigues",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/gisondo",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/harolds",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/marc-julien",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/mark-timothy",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/smith-moore",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/steiger",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/uds",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/poolside/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/poolside",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/poolsidefullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/poolsidefullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/supernova/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/supernova",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/supernovafullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/supernovafullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/haroldsoffer/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/haroldsoffer",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/bighoss/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/bighoss",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/bighossfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/bighossfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/rodneys/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/rodneys",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/rodneysfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/rodneysfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/junkbuddiez/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/junkbuddiez",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/junkbuddiezfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/junkbuddiezfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/myhandylocksmith/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/myhandylocksmith",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/myhandylocksmithfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/myhandylocksmithfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/sadetailing/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/sadetailing",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/sadetailingfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/sadetailingfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/palmatlantic/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/palmatlantic",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/palmatlanticfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/palmatlanticfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/westpalmmechanic/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/westpalmmechanic",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/westpalmmechanicfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/westpalmmechanicfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allkeyslost/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allkeyslost",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allkeyslostfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allkeyslostfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/southfltile/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/southfltile",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/southfltilefullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/southfltilefullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/adrywall/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/adrywall",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/adrywallfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/adrywallfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/chrisandmark/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/chrisandmark",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/chrisandmarkfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/chrisandmarkfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/caupholstery/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/caupholstery",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/caupholsteryfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/caupholsteryfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/apr/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/apr",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/aprfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/aprfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allfourpaws/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allfourpaws",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allfourpawsfullsite/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/allfourpawsfullsite",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/landings/allfourpaws/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/play/gleam/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/play/gleam",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/play/gone/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/play/gone",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/play/gruumer/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/play/gruumer",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
+   ]
+  },
+  {
+   "source": "/hub/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
     }
-  ]
+   ]
+  },
+  {
+   "source": "/hub",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/mini/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/mini",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/americanaircraftsalesfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/americanaircraftsalesfullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/americanaircraftsales/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/americanaircraftsales/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/american-aircraftfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/american-aircraftfullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/handalfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/handalfullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/harris-hillfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/harris-hillfullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rybovichfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rybovichfullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/destanyfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/destanyfullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bohemiafullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bohemiafullsite/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/destany-laplata/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/destany-laplata/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/landings/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aaa/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/amrl/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/boyd/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/burlington-rockenbach/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/compson/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/edwards-air/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/embick/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/garrigues/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/gisondo/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/harolds/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/marc-julien/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/mark-timothy/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/smith-moore/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/steiger/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/uds/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aaa",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/amrl",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/boyd",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/burlington-rockenbach",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/compson",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/edwards-air",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/embick",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/garrigues",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/gisondo",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/harolds",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/marc-julien",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/mark-timothy",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/smith-moore",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/steiger",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/uds",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolside/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolside",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolsidefullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolsidefullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernova/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernova",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernovafullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/supernovafullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/haroldsoffer/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    }
+   ]
+  },
+  {
+   "source": "/haroldsoffer",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    }
+   ]
+  },
+  {
+   "source": "/bighoss/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bighoss",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bighossfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/bighossfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneys/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneys",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneysfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneysfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiez/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiez",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiezfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiezfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmith/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmith",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmithfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmithfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailing/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailing",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailingfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/sadetailingfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlantic/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlantic",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlanticfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/palmatlanticfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanic/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanic",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanicfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/westpalmmechanicfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslost/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslost",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslostfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allkeyslostfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltile/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltile",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltilefullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/southfltilefullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywall/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywall",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywallfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/adrywallfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmark/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmark",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmarkfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chrisandmarkfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholstery/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholstery",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholsteryfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/caupholsteryfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/apr/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/apr",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aprfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/aprfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpaws/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpaws",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpawsfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpawsfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/landings/allfourpaws/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/play/gleam/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/play/gleam",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/play/gone/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/play/gone",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/play/gruumer/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/play/gruumer",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  }
+ ]
 }
