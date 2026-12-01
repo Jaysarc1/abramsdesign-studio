@@ -328,6 +328,16 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
   .hero .sandy h1{grid-area:line;margin:10px 0 0}
   .hero .sandy-care{grid-area:care;margin-top:10px;justify-content:center}
 }
+
+/* Dec 1 (v60): phone round. Calendar drops clear of the film; review and care buttons go; the line loses its heavy display face; Sandy's photo a touch larger and Sandy sits on the calendar's middle */
+@media (max-width:760px){
+  header.hero{grid-template-areas:"nav nav" "film film" "id cal" "line line"}
+  .hero .sandy-q,.hero .sandy-care{display:none}
+  .hero .film{margin-bottom:22px}
+  .hero .sandy-id{align-self:center}
+  img.sandy-av.sandy-circ{width:78px}
+  .hero .sandy h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:400}
+}
 </style>
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
 
