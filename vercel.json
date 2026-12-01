@@ -339,6 +339,16 @@
    "source": "/applianceprofullsite",
    "destination": "/applianceprofullsite/",
    "permanent": false
+  },
+  {
+   "source": "/allfourpaws",
+   "destination": "/allfourpaws/",
+   "permanent": false
+  },
+  {
+   "source": "/allfourpawsfullsite",
+   "destination": "/allfourpawsfullsite/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -733,6 +743,22 @@
   {
    "source": "/applianceprofullsite/:f*",
    "destination": "/landings/appliancepro/:f*"
+  },
+  {
+   "source": "/allfourpaws/",
+   "destination": "/landings/allfourpaws/"
+  },
+  {
+   "source": "/allfourpaws/:f*",
+   "destination": "/landings/allfourpaws/:f*"
+  },
+  {
+   "source": "/allfourpawsfullsite/",
+   "destination": "/landings/allfourpaws/full.html"
+  },
+  {
+   "source": "/allfourpawsfullsite/:f*",
+   "destination": "/landings/allfourpaws/:f*"
   },
   {
    "source": "/rodneys/",
@@ -1868,6 +1894,51 @@
   },
   {
    "source": "/applianceprofullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpaws/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpaws",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpawsfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/allfourpawsfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/landings/allfourpaws/(.*)",
    "headers": [
     {
      "key": "X-Robots-Tag",
