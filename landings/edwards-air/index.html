@@ -800,4 +800,8 @@ h1 em{font-style:italic}
   R.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { const t = b.closest('.tier'), key = t.dataset.k; auto[key] = false; clearTimeout(tmr[key]); show(t, (t === fl && CARD[b.dataset.ex]) || b.dataset.ex); }));
 })();
 </script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>

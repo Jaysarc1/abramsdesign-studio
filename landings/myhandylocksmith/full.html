@@ -397,4 +397,8 @@ html.swing .hero .pf .proof{opacity:calc(1 - var(--lit,0))}
 })();
 </script>
 
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>

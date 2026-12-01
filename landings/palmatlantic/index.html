@@ -875,4 +875,8 @@ var W=a.getBoundingClientRect().width;if(!W)return;
 for(var k=0;k<2;k++)[b,c].forEach(function(e){var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*W/w).toFixed(2)+'px'})}
 function go(){fit();document.fonts&&document.fonts.ready.then(fit);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>

@@ -1122,4 +1122,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:
   if(b)b.addEventListener('click',function(){var ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy number'},1800)};var fb=function(){var r=document.createRange();r.selectNodeContents(ph);var s=getSelection();s.removeAllRanges();s.addRange(r)};try{navigator.clipboard.writeText('561-841-1400').then(ok,fb)}catch(e){fb()}});
 })();
 </script></body></html>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>

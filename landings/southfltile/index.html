@@ -709,4 +709,8 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100);});
 })();
 </script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>

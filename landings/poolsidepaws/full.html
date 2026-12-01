@@ -631,4 +631,8 @@ addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const n=hit
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&hit(e))setTimeout(()=>tick(.03675),30)},true);
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()})})();
 </script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>

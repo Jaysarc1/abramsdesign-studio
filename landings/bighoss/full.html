@@ -375,3 +375,7 @@ raf=requestAnimationFrame(draw)})();
   els.forEach(e=>e.classList.contains('pre')&&io.observe(e));
 })();
 </script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>

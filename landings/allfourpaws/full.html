@@ -405,5 +405,9 @@ footer .wrap{border-top:1px solid rgba(243,240,228,.14);padding-top:28px}
   else rv.forEach(function(x){x.classList.add('in')});
 })();
 </script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body>
 </html>

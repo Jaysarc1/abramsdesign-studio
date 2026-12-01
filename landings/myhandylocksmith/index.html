@@ -895,4 +895,8 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 </script>
 </body></html>
 <script id="pv-drive">/* Dec 1: in its offer preview, the intro plays itself */(function(){if(!window.__PV)return;var g=document.getElementById('gate');if(g){var i=setInterval(function(){if(g.classList.contains('gone')||!document.body.contains(g))return clearInterval(i);g.click()},700)}})()</script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>
