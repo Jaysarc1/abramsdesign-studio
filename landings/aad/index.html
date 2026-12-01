@@ -341,21 +341,21 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
 
 /* Dec 1 (v61): phones only. Undo the one-screen squeeze on phones and scale the hero up half again: bigger logo and nav, the film larger, the calendar on its own line, Sandy centered under it */
 @media (max-width:760px){
-  header.hero{height:auto;min-height:0;overflow:visible;overflow-x:clip;display:block;padding:0 0 40px}
+  header.hero{height:auto;min-height:calc(150svh - 31px);overflow:visible;overflow-x:clip;display:block;padding:0 0 40px}
   header.hero>nav.top{width:auto;padding-block:26px 0}
-  nav .wrap{gap:22px}
-  nav.top a.lk{font-size:21px}
-  .mark img{width:168px}
-  .mark-sub{width:calc(168px * .8945);font-size:18px;line-height:21px;margin-top:4px}
+  nav .wrap{gap:19px}
+  nav.top a.lk{font-size:18px}
+  .mark img{width:143px}
+  .mark-sub{width:calc(143px * .8945);font-size:15.3px;line-height:18px;margin-top:3px}
   .hero .film{width:130%;margin:-24px -15% 0}
-  .hero .cal{width:min(380px,calc(100% - 32px));margin:36px auto 0}
-  .cal-hd{margin-bottom:10px}
-  .cal-hd b{font-size:30px}
-  .cal-g{gap:6px}
-  .cal-w{font-size:18px}
-  .cal-d{font-size:18px;border-radius:12px}
-  .cal-k{justify-content:center;gap:24px;margin-top:14px;font-size:18px}
-  .cal-k i{width:18px;height:18px;border-radius:6px}
+  .hero .cal{width:min(323px,calc(100% - 32px));margin:36px auto 0}
+  .cal-hd{margin-bottom:8.5px}
+  .cal-hd b{font-size:25.5px}
+  .cal-g{gap:5px}
+  .cal-w{font-size:15.3px}
+  .cal-d{font-size:15.3px;border-radius:12px}
+  .cal-k{justify-content:center;gap:20px;margin-top:12px;font-size:15.3px}
+  .cal-k i{width:15.3px;height:15.3px;border-radius:5px}
   .hero .sandy{display:block;position:relative;top:auto;left:auto;width:auto;margin:36px auto 0;padding-inline:20px;text-align:center}
   .hero .sandy-id{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
   .sandy-id .sandy-nm{text-align:center}
@@ -363,7 +363,11 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
   .sandy-id b{font-size:30px}
   .sandy-id .sandy-nm span{font-size:19px}
   .sandy-nm .tap{font-size:18px}
-  .hero .sandy h1{max-width:none;margin:22px auto 0;font-size:31px;line-height:1.3;text-align:center}
+  .hero .sandy h1{max-width:none;margin:22px auto 0;font-size:min(26.4px,5.4vw);line-height:1.3;text-align:center;text-wrap:balance}
+  .hero .sandy-q{display:block;margin:20px auto 0;text-align:center}
+  .hero .sandy-q blockquote{font-size:18px}
+  .hero .sandy-q figcaption{font-size:16px;margin-top:6px}
+  .hero .sandy-q .stars{font-size:14px}
 }
 </style>
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>

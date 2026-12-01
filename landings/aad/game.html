@@ -240,6 +240,14 @@ body.insheet .back{display:inline-flex}
   .cl{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+/* Dec 1: you set the pace */
+.pace{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:8;transform:translate(-50%,16px);display:none;gap:4px;padding:5px;border-radius:12px;background:rgb(251 250 246/.92);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 0 0 1px rgb(7 41 66/.08),0 18px 34px -20px rgb(7 41 66/.55);opacity:0;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+body.walking .pace{display:flex;opacity:1;transform:translate(-50%,0)}
+.pace button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:88px;height:44px;padding:0 16px;border-radius:12px;color:var(--navy);font:600 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;touch-action:manipulation;transition:background .25s,color .25s}
+.pace button svg{width:15px;height:15px;fill:currentColor}
+.pace button.on{background:var(--navy);color:var(--cream)}
+body.walking .vet,body.walking .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+@media (max-width:760px){.pace button{min-width:0;flex:1}.pace{width:calc(100% - 32px)}}
 </style>
 </head>
 <body>
@@ -341,6 +349,11 @@ body.insheet .back{display:inline-flex}
   </div>
 </section>
 
+<div class="pace" id="pace" role="group" aria-label="Pace">
+  <button type="button" data-p="0" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>Stop</button>
+  <button type="button" data-p="1" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#paw"/></svg>Stroll</button>
+  <button type="button" data-p="2" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#paw"/></svg>Trot</button>
+</div>
 <div class="call" id="call"></div>
 <div class="toast" id="toast"></div>
 <div class="scene" id="scene" role="dialog" aria-live="polite"><figure><img id="sceneImg" alt=""><figcaption><div><b id="sceneName"></b><p id="sceneLine"></p></div><small>Tap to skip</small></figcaption></figure></div>
@@ -586,7 +599,7 @@ function at(s){const r=route,f=clamp(s/r.ST,0,r.P.length-1.001),i=Math.floor(f),
   return{x,y,tx:dx/l,ty:dy/l,nx:-dy/l,ny:dx/l}}
 
 /* ---------- game state ---------- */
-const G={mode:'home',seen:{},quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,t:0,cam:{x:0,y:0},sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,lungeSide:1,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],bursts:[],active:null,started:0,endT:0};
+const G={pace:0,mode:'home',seen:{},quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,t:0,cam:{x:0,y:0},sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,lungeSide:1,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],bursts:[],active:null,started:0,endT:0};
 function dogSpeed(){const d=dogOf(S.dog);return 128*(.86+d.pace*.055)}
 
 /* ---------- UI ---------- */
@@ -633,7 +646,7 @@ function startWalk(){
   Object.assign(G,{mode:'walk',seen:{},quest:null,hold:0,sit:0,potty:0,held:0,s:0,v:0,sniffs:0,hi:0,treats:0,paws:3,good:0,perf:0,miss:0,total:0,earned:0,lunge:0,slow:0,hop:0,mud:0,wet:0,dirty:0,shake:0,pops:[],active:null,started:performance.now()});
   document.body.classList.add('walking');show('home',false);show('end',false);$('hQuest').className='quest';$('vet').classList.remove('on');
   $('hSniff').textContent='0';renderPaws($('hPaws'),3,3);
-  setTimeout(()=>call("Let's go!",1100),250);
+  setPace(0);setTimeout(()=>call('Pick a pace',1100),250);
 }
 function finish(early){
   if(G.mode!=='walk')return;G.mode='done';G.endT=performance.now();
@@ -677,7 +690,7 @@ const QUESTS=[
 const crossSVG='<svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>';
 const SCENES={groomer:['Gruumer','Bath time. A clean coat keeps skin happy between walks.'],vet:['Clematis Vet','A quick checkup on the scale, plus a tip for the rest of the walk.'],cafe:['Sit & Sip','A pup cup on the patio. Whipped cream, big tail wags.'],petshop:['Good Boy Goods','A new squeaky toy, straight from the counter.']};
 Object.keys(SCENES).forEach(k=>{const im=new Image();im.src='scenes/'+k+'.webp';SCENES[k].push(im)});
-function scene(kind,then){const c=SCENES[kind];if(!c||G.seen[kind]){then&&then();return}
+function scene(kind,then,again){const c=SCENES[kind];if(!c||(G.seen[kind]&&!again)||scene.close){then&&then();return}
   G.seen[kind]=1;const el=$('scene');$('sceneImg').src=c[2].src;$('sceneImg').alt=c[0];$('sceneName').textContent=c[0];$('sceneLine').textContent=c[1];
   G.hold=99;el.classList.add('on');let done=false;
   const close=()=>{if(done)return;done=true;clearTimeout(scene.t);el.classList.remove('on');el.removeEventListener('pointerdown',close);scene.close=null;G.hold=.5;then&&then()};
@@ -705,10 +718,12 @@ const LABEL={sniff:'Sniff',squirrel:'Stay',hi:'Say hi',puddle:'Hop',sit:'Sit',po
 function windowFor(e){const d=dogOf(S.dog),tr=e.type==='sniff'||e.type==='hi'||e.type==='potty'||e.type==='stop'?d.nose:d.focus,b=1+(tr-3)*.11;return{p:.085*b,g:.2*b}}
 function tap(){
   if(G.mode!=='walk')return;
-  const e=G.active;if(!e){return}
+  const e=G.active;if(!e){nudge(null);return}
   const v=dogSpeed(),dt=(e.s-G.s)/v,w=windowFor(e);
-  if(Math.abs(dt)<=w.p)resolve(e,'perfect');else if(Math.abs(dt)<=w.g)resolve(e,'good');else if(dt>0)resolve(e,'early');
+  if(Math.abs(dt)<=w.p)resolve(e,'perfect');else if(Math.abs(dt)<=w.g)resolve(e,'good');else nudge(e);
 }
+function nudge(e){sfx('tick');G.bursts.push({kind:'ring',t:0,perfect:false});if(G.pace===0&&!e){call('Pick a pace',800);return}call(e?LABEL[e.type]+', almost':'Good pup',700)}
+function setPace(p){G.pace=p;[...$('pace').children].forEach(b=>{const on=+b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
 function resolve(e,how){
   e.state=2;e.res=how;G.active=null;G.total++;
   const p=at(e.s);const ok=how==='perfect'||how==='good';
@@ -744,7 +759,7 @@ let last=performance.now();
 function update(dt){
   G.t+=dt;
   if(G.mode==='walk'){
-    const base=dogSpeed();let target=base;if(G.slow>0){G.slow-=dt;target*=.35}
+    const base=dogSpeed();let target=base*[0,.6,1.15][G.pace];if(G.slow>0){G.slow-=dt;target*=.35}
     if(G.sit>0){G.sit+=dt;target=G.sit<.85?0:target;if(G.sit>1.1)G.sit=0}
     if(G.hold>0){G.hold-=dt;target=0}
     G.v=lerp(G.v,target,1-Math.exp(-dt*3));G.s+=G.v*dt;
@@ -1011,8 +1026,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(route)upd
 let firstTap=true;
 function anyTap(){if(firstTap){firstTap=false;audio()}}
 document.addEventListener('pointerdown',anyTap,{capture:true});
-cv.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
-document.addEventListener('keydown',e=>{if(scene.close&&(e.code==='Space'||e.key===' '||e.key==='Escape')){e.preventDefault();scene.close();return}if((e.code==='Space'||e.key===' ')&&G.mode==='walk'){e.preventDefault();anyTap();tap()}if(e.key==='Escape'&&document.body.classList.contains('insheet'))openPack(false)});
+function storeAt(px,py){if(!route)return null;const s=Math.max(.55,Z*1.25),R2=Math.pow(Math.max(48,56*s),2);let best=null,bd=R2;
+  route.ev.forEach(e=>{if(e.type!=='stop')return;const p=at(e.s),ex=p.x+p.nx*78*e.side,ey=p.y+p.ny*78*e.side,[a,b]=W2S(ex,ey),d=(a-px)*(a-px)+(b-py)*(b-py);if(d<bd){bd=d;best=e}});return best}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(scene.close)return;const r=cv.getBoundingClientRect(),st=storeAt(e.clientX-r.left,e.clientY-r.top);
+  if(st&&!(G.mode==='walk'&&G.active===st)){sfx('treat');G.bursts.push({kind:'sparkle',t:0});scene(st.sub,null,true);return}
+  tap()});
+$('pace').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();audio();sfx('tick');setPace(+b.dataset.p)});
+document.addEventListener('keydown',e=>{if(scene.close&&(e.code==='Space'||e.key===' '||e.key==='Escape')){e.preventDefault();scene.close();return}if((e.code==='Space'||e.key===' ')&&G.mode==='walk'){e.preventDefault();anyTap();tap()}if(G.mode==='walk'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();setPace(clamp(G.pace+(e.key==='ArrowUp'?1:-1),0,2))}if(e.key==='Escape'&&document.body.classList.contains('insheet'))openPack(false)});
 $('walk').addEventListener('click',startWalk);
 $('again').addEventListener('click',()=>{goHome();setTimeout(startWalk,60)});
 $('toHome').addEventListener('click',()=>{sfx('tick');goHome()});
