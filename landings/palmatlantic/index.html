@@ -330,7 +330,8 @@ html.pa-chat .hw .tb{animation-play-state:paused}
 .pa-ph .scr{position:relative;height:100%;border-radius:calc(var(--w)*.14);background:#fbf8f1;overflow:hidden;display:flex;flex-direction:column}
 .pa-ph .isl{position:absolute;left:50%;top:calc(var(--w)*.035);width:28%;height:calc(var(--w)*.075);border-radius:99px;background:#16150f;transform:translateX(-50%)}
 /* Dec 1: iPhone status bar, time on the left of the island, signal, wifi and battery on the right */
-.pa-ph .sb{position:absolute;left:0;right:0;top:calc(var(--w)*.035);height:calc(var(--w)*.075);padding:0 calc(var(--w)*.1) 0 calc(var(--w)*.12);display:flex;align-items:center;justify-content:space-between;z-index:2;color:#16150f}
+.pa-ph .sb{position:absolute;left:0;right:0;top:calc(var(--w)*.035);height:calc(var(--w)*.075);padding:0 calc(var(--w)*.04);display:grid;grid-template-columns:1fr 28% 1fr;align-items:center;z-index:2;color:#16150f}
+.pa-ph .sb .tm{grid-column:1;justify-self:center}.pa-ph .sb .ic{grid-column:3;justify-self:center}
 .pa-ph .sb .tm{font:600 max(12px,calc(var(--w)*.058))/1 -apple-system,"SF Pro Text","Segoe UI",var(--display,sans-serif);letter-spacing:-.01em}
 .pa-ph .sb .ic{display:flex;align-items:center;gap:calc(var(--w)*.018)}
 .pa-ph .sb svg{display:block;height:calc(var(--w)*.04);width:auto;fill:currentColor}
