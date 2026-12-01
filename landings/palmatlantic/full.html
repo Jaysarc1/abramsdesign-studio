@@ -250,16 +250,19 @@ html.pa-intro .brand .logo{visibility:hidden}
 @keyframes paiDraw{to{stroke-dashoffset:0}}
 @keyframes paiSlide{0%{opacity:0}25%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#pai{display:none}}
-/* Dec 1: the tape underline pulls out last */
+/* Dec 1 phone round: "Text Zach." and "handled." lead at the same big size, "Consider it" steps down; the tape underline pulls out last */
 .hw .tb{animation-delay:1.7s}
-/* Dec 1: phone headline back to the original sizes, at Jason's ask */
-/* Dec 1 desktop round: the logo moves to the left edge, and the headline sits on the right with the same hierarchy as phones */
-@media (min-width:721px){
-  .top .brand{grid-column:1;justify-self:start}
-  .hero .wrap h1{text-align:right;line-height:.8}
+@media (max-width:720px){
+  .hero .wrap h1{font-size:min(calc((100vw - 44px) / 4.3),14svh,112px)}
   .hero .wrap h1 br{display:none}
   .hero .wrap h1 .l1,.hero .wrap h1 .l2{display:block}
-  .hero .wrap h1 .l2{font-size:.58em;line-height:.9;margin:.02em 0 .03em}
+  .hero .wrap h1{line-height:.8}
+  .hero .wrap h1 .l2{font-size:.58em;line-height:.9;margin:.02em 0 .03em} /* Dec 1: tighter gaps between the three lines */
+}
+/* Dec 1 desktop round: the logo moves to the left edge, and the headline sits on the right (hierarchy as it was before) */
+@media (min-width:721px){
+  .top .brand{grid-column:1;justify-self:start}
+  .hero .wrap h1{text-align:right}
 }
 </style>
 <script>window.__paT0=performance.now()</script><style id="pai-skip-css">/* Dec 1: Skip intro is just words and an arrow, like Rodney's */.pai-skip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);z-index:51;min-height:44px;padding:0 8px;border:0;background:none;display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--ink,#16150f);cursor:pointer;opacity:0;animation:paiSkipIn .6s .5s var(--ease,ease) forwards;transition:opacity .4s}.pai-skip span{font-family:var(--text,sans-serif);font-size:16px;letter-spacing:0;transition:transform .3s}.pai-skip:hover span{transform:translateX(3px)}.pai-skip.out{opacity:0!important;pointer-events:none}@keyframes paiSkipIn{to{opacity:1}}@media (prefers-reduced-motion:reduce){.pai-skip{display:none}}</style><div id="pai" aria-hidden="true"><div class="stage"><svg viewBox="0 0 1362 484" focusable="false">
