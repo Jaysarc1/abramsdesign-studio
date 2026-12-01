@@ -94,7 +94,10 @@ a{color:inherit}
 .landing .sub .sig{color:var(--deep-ink)}
 
 /* Nov 30: the video runs edge to edge; the quote sits right of the headline with Kevin on the line under it */
-.lockup{width:100vw;max-width:none;margin-left:calc(50% - 50vw);border-radius:0;max-height:max(320px,calc(100svh - 300px))}
+/* Dec 1: the video is back in its window, 12px corners, at the video's own shape so the whole mosaic shows; the window and the line under it share one width, sized so the hero fits the screen */
+.lockup{width:var(--ww,100%);max-width:1100px;margin:0 auto;border-radius:12px;aspect-ratio:1280/612;max-height:none;flex:0 0 auto}
+.slab{max-width:min(1100px,var(--ww,1100px))}
+.slab.narrow .sub .q{white-space:normal}
 .slab{grid-template-columns:auto minmax(0,1fr);align-items:end}
 .slab h1{white-space:nowrap}
 .slab .sub{max-width:none;font-size:clamp(16px,1.25vw,18px)}
@@ -481,4 +484,25 @@ footer{padding-block:40px 56px}
 })();
 </script>
 
+<script>
+/* the window keeps the video's shape: as wide as the page allows, narrower only when the screen is too short to show it whole */
+(function(){
+  var L=document.getElementById('lockup'),S=document.getElementById('slab');if(!L||!S)return;
+  var B=L.parentNode;
+  function fit(){
+    var cs=getComputedStyle(B),cw=B.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0),pb=parseFloat(cs.paddingBottom)||0,ww=Math.min(1100,cw);
+    if(window.innerWidth>640){
+      for(var i=0;i<3;i++){
+        B.style.setProperty('--ww',ww+'px');S.classList.toggle('narrow',ww<1090);
+        var top=L.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0),
+            av=window.innerHeight-top-S.getBoundingClientRect().height-pb;
+        ww=Math.max(320,Math.min(1100,cw,av*1280/612));
+      }
+    }
+    B.style.setProperty('--ww',ww+'px');S.classList.toggle('narrow',ww<1090);
+  }
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100);});
+})();
+</script>
 </body></html>
