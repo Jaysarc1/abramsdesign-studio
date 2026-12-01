@@ -248,7 +248,7 @@ footer{padding-block:44px 60px;text-align:center;font-size:14px;color:var(--ink-
 <style id="landing-fit">
 /* Dec 1: every Landing holds one format. Band, nav and hero fill exactly one screen (svh); nothing in the hero is cut off and no other section shows until you scroll */
 .lhero{height:calc(100svh - var(--ch,34px));overflow:hidden;display:flex;flex-direction:column}
-@media (max-width:760px){.lhero{padding-bottom:0}}
+@media (max-width:760px){.lhero{padding-bottom:calc(50svh - 22px);height:calc(150svh - var(--ch,34px) - 22px)}}
 .lhero>.night{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .night>.hero{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-block:8px clamp(16px,3svh,40px)}
 .night>.hero .sky{flex:none;width:100%;height:clamp(240px,min(44vw,calc(100svh - 330px)),540px)}
