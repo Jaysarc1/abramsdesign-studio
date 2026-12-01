@@ -6,6 +6,7 @@
 // Needs FD_KEY (Jason's passcode) and a connected Blob store (BLOB_READ_WRITE_TOKEN).
 const crypto = require('crypto');
 const SEED = require('./_fd-sites.js');
+const PITCHES = require('./_fd-pitches.js');
 
 const ACCESS = 'private';
 const STATE = 'fd/state.json';
@@ -62,7 +63,7 @@ function blankState() {
   const sites = {};
   for (const s of SEED) {
     sites[s.s] = {
-      n: s.n, g: s.g, u: s.u || '', alt: s.alt || '', who: s.who || '',
+      n: s.n, g: s.g, ind: s.ind || '', u: s.u || '', alt: s.alt || '', who: s.who || '',
       phone: '', email: '', stage: s.u ? 'built' : 'found', tier: '', quote: null,
       next: '', due: '', rating: s.r == null ? null : s.r, ratingNote: '', added: day()
     };
@@ -74,9 +75,22 @@ async function loadState() {
   if (!st) return blankState();
   // Any site added to the seed later joins without touching the rest.
   const fresh = blankState();
-  for (const k of Object.keys(fresh.sites)) if (!st.sites[k]) st.sites[k] = fresh.sites[k];
+  for (const k of Object.keys(fresh.sites)) {
+    if (!st.sites[k]) st.sites[k] = fresh.sites[k];
+    else if (st.sites[k].ind == null) st.sites[k].ind = fresh.sites[k].ind;
+  }
   st.touches = st.touches || {};
   st.leads = st.leads || [];
+  // Pitch results logged before the Front Door could hold them: added once, never again.
+  st.seeded = st.seeded || [];
+  for (const p of PITCHES) {
+    if (st.seeded.includes(p.id) || !st.sites[p.s]) continue;
+    const list = st.touches[p.s] || (st.touches[p.s] = []);
+    list.push({ id: id(), seed: p.id, d: p.d, ch: p.ch, res: p.res, dir: p.dir, note: p.note,
+      msg: p.msg || '', link: p.link || '', att: p.att || '', quote: null });
+    applyResult(st.sites[p.s], p.res);
+    st.seeded.push(p.id);
+  }
   return st;
 }
 
@@ -86,6 +100,16 @@ async function logDay(entry) {
   list.push(Object.assign({ at: new Date().toISOString() }, entry));
   if (list.length > 2000) list.splice(0, list.length - 2000);
   await writeJson(path, list);
+}
+
+function applyResult(site, res) {
+  if (STAGES.indexOf(site.stage) < STAGES.indexOf('contacted')) site.stage = 'contacted';
+  if (res === 'replied' || res === 'interested' || res === 'meeting') {
+    if (STAGES.indexOf(site.stage) < STAGES.indexOf('talking')) site.stage = 'talking';
+  }
+  if (res === 'quoted') site.stage = 'quoted';
+  if (res === 'won') site.stage = 'won';
+  if (res === 'no') site.stage = 'lost';
 }
 
 function cleanSite(b, cur) {
@@ -103,6 +127,7 @@ function cleanSite(b, cur) {
   if ('rating' in b) o.rating = b.rating === '' || b.rating == null ? null : num(b.rating, 0, 5);
   if ('ratingNote' in b) o.ratingNote = str(b.ratingNote, 240);
   if ('g' in b) o.g = str(b.g, 40) || o.g || 'Landing 2.0';
+  if ('ind' in b) o.ind = str(b.ind, 40);
   return o;
 }
 
@@ -208,18 +233,15 @@ module.exports = async (req, res) => {
       } else {
         const t = {
           id: id(), d: day(b.d), ch: pick(b.ch, CHANNELS, 'other'), res: pick(b.res, RESULTS, 'sent'),
-          dir: b.dir === 'in' ? 'in' : 'out', note: str(b.note, 600), quote: b.quote ? num(b.quote, 0, 10000000) : null
+          dir: b.dir === 'in' ? 'in' : 'out', note: str(b.note, 600), quote: b.quote ? num(b.quote, 0, 10000000) : null,
+          // What went to the company: the message itself, the site link, anything else (card, video, quote sheet).
+          msg: str(b.msg, 4000), link: /^(https:\/\/|\/)/.test(str(b.link, 300)) ? str(b.link, 300) : '', att: str(b.att, 600)
         };
         list.push(t);
         if (list.length > 500) list.splice(0, list.length - 500);
         const site = st.sites[slug];
-        if (STAGES.indexOf(site.stage) < STAGES.indexOf('contacted')) site.stage = 'contacted';
-        if (t.res === 'replied' || t.res === 'interested' || t.res === 'meeting') {
-          if (STAGES.indexOf(site.stage) < STAGES.indexOf('talking')) site.stage = 'talking';
-        }
-        if (t.res === 'quoted') { site.stage = 'quoted'; if (t.quote != null) site.quote = t.quote; }
-        if (t.res === 'won') site.stage = 'won';
-        if (t.res === 'no') site.stage = 'lost';
+        applyResult(site, t.res);
+        if (t.res === 'quoted' && t.quote != null) site.quote = t.quote;
         if ('next' in b) site.next = str(b.next, 240);
         if ('due' in b) site.due = b.due ? day(b.due) : '';
       }
