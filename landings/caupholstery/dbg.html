@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>dbg</title><meta name="robots" content="noindex">
+<body style="margin:0;font:14px monospace"><pre id="o">loading</pre><iframe id="f" name="motion:0" style="width:1440px;height:866px;border:0"></iframe>
+<script>
+fetch('./?x='+Date.now()).then(r=>r.text()).then(t=>{const m=t.match(/id="ho-src">([\s\S]*?)<\/script>/);const src=new TextDecoder().decode(Uint8Array.from(atob(m[1].trim()),c=>c.charCodeAt(0)));const f=document.getElementById('f');f.srcdoc=src;
+setTimeout(()=>{const w=f.contentWindow,d=w.document,p=d.querySelector('.plate'),h=d.querySelector('.ca-hero'),cs=w.getComputedStyle(p),r=p.getBoundingClientRect();let a=[],e=p;while(e){const c=w.getComputedStyle(e);a.push(e.tagName+'.'+e.className+' op='+c.opacity+' vis='+c.visibility+' disp='+c.display+' pos='+c.position+' z='+c.zIndex+' ov='+c.overflow+' tf='+c.transform+' filt='+c.filter+' clip='+c.clipPath);e=e.parentElement}
+const s=p.querySelector('svg');const sr=s&&s.getBoundingClientRect();
+document.getElementById('o').textContent='html='+d.documentElement.className+'\nplate rect='+JSON.stringify(r)+'\nsvg rect='+JSON.stringify(sr)+' vb='+(s&&s.getAttribute('viewBox'))+'\nsvg filter='+(s&&w.getComputedStyle(s).filter)+' op='+(s&&w.getComputedStyle(s).opacity)+'\n'+a.join('\n')},4000)});
+</script>
