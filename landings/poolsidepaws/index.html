@@ -734,15 +734,17 @@ h1 em{font-style:italic}
     });
   }
   function step(t){
-    const key = t.dataset.k; if (!auto[key]) return;
+    const key = t.dataset.k; if (!auto[key] || !SEQ[key].length) return;
     const [k, ms] = SEQ[key][idx[key]];
     show(t, k);
     tmr[key] = setTimeout(() => { idx[key] = (idx[key] + 1) % SEQ[key].length; step(t); }, ms);
   }
+  /* keep the previews moving: a preview the browser paused (tab switch, power saving) starts again */
+  if (!rm){ document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); }); setInterval(() => { if (seen && !document.hidden) VT.forEach(t => { const v = t.querySelector('video'); if (v && v.src && v.paused && !t.querySelector('.md[data-m="site"]').classList.contains('off')) play(); }); }, 3000); }
   const io = 'IntersectionObserver' in window;
   if (io){
     new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; play(); }), {threshold:.15}).observe(R.getElementById('tiers'));
-    const tio = new IntersectionObserver(es => es.forEach(e => { const t = e.target, key = t.dataset.k; clearTimeout(tmr[key]); if (!auto[key]) return; idx[key] = 0; if (e.isIntersecting) step(t); else show(t, SEQ[key][0][0]); }), {threshold:.35});
+    const tio = new IntersectionObserver(es => es.forEach(e => { const t = e.target, key = t.dataset.k; clearTimeout(tmr[key]); if (!auto[key] || !SEQ[key].length) return; idx[key] = 0; if (e.isIntersecting) step(t); else show(t, SEQ[key][0][0]); }), {threshold:.35});
     TS.forEach(t => tio.observe(t));
     const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ room.classList.add('in'); rio.disconnect(); } }), {threshold:.08});
     rio.observe(room);
