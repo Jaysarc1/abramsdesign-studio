@@ -717,14 +717,23 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
   }
   function loop(ts){if(!t0)t0=ts;var tt=(ts-t0)/1000/SEC-.7;paintWall(tt);paintPatch(tt);sfx(tt);if(!reduce&&onscreen)raf=requestAnimationFrame(loop);}
   var muteBtn=document.getElementById('mute');
+  /* Dec 1: phones only let sound start on the end of a tap, so listen for that too, keep listening until the sound is really on, and play through the silent switch */
+  var TAPS=['pointerdown','pointerup','touchend','click','keydown'],tapDone=false;
   function firstTap(){
-    window.removeEventListener('pointerdown',firstTap,true);
-    audioInit();if(!AC)return;try{AC.resume();}catch(e){}
-    if(muteBtn&&muteBtn.removeAttribute)muteBtn.removeAttribute('hidden');
-    /* if the wall is already finished and in view, play it again so the sounds land */
-    if(cleared&&onscreen&&!reduce){cleared=false;t0=null;lastT=-9;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+    if(tapDone)return;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+    if(!AC)audioInit();if(!AC)return;
+    function on(){
+      if(tapDone||AC.state!=='running')return;tapDone=true;
+      TAPS.forEach(function(n){window.removeEventListener(n,firstTap,true);});
+      if(muteBtn&&muteBtn.removeAttribute)muteBtn.removeAttribute('hidden');
+      /* if the wall is already finished and in view, play it again so the sounds land */
+      if(cleared&&onscreen&&!reduce){cleared=false;t0=null;lastT=-9;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+    }
+    try{var p=AC.resume();if(p&&p.then)p.then(on,function(){});}catch(e){}
+    on();
   }
-  window.addEventListener('pointerdown',firstTap,true);
+  TAPS.forEach(function(n){window.addEventListener(n,firstTap,true);});
   if(muteBtn)muteBtn.addEventListener('click',function(){muted=!muted;if(MG)MG.gain.value=muted?0:.6;muteBtn.setAttribute('aria-pressed',muted?'true':'false');muteBtn.classList.toggle('off',muted);});
   function startWall(){layout();cancelAnimationFrame(raf);if(reduce){paintWall(99);paintPatch(99);}else raf=requestAnimationFrame(loop);}
 
