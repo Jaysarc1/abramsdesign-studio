@@ -47,6 +47,8 @@ a{color:inherit}
 .credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px}
+/* Dec 1: the whole header sits on the drywall grey, edge to edge, so it reads as part of the wall */
+header.top{background:var(--wall);box-shadow:0 0 0 100vmax var(--wall);clip-path:inset(0 -100vmax)}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none}
 .mark svg{display:block;flex:none;width:42px;height:34px}
 .mark b{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
