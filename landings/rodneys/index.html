@@ -882,7 +882,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
   var mb=g.querySelector('.wmg-mute');
   mb.addEventListener('click',function(){ arm(); muted=!muted; mb.setAttribute('aria-pressed',muted?'true':'false'); mb.setAttribute('aria-label',muted?'Sound off':'Sound on'); });
   g.querySelector('.wmg-skip').addEventListener('click',end);
-  g.addEventListener('click',function(e){ if(started&&Date.now()-t0>400&&!e.target.closest('.wmg-tools')) end(); });
+  g.addEventListener('click',function(e){ if(started&&Date.now()-t0>400&&!e.target.closest('.wmg-tools,.wmg-mute')) end(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape') end(); });
   [].forEach.call(g.querySelectorAll('.mini'),function(m){
     var vals=JSON.parse(m.getAttribute('data-v')), i=0, out=m.querySelector('b');
@@ -966,5 +966,18 @@ place();addEventListener('resize',place);document.fonts&&document.fonts.ready.th
   .tag.win b{font-size:clamp(36px,12vw,54px)}
 }
 </style>
+<style>/* Dec 1: on phones the sound toggle is a panel button, a twin of the R badge on the other side of the wordmark */
+@media (max-width:880px){
+  .wmg-wash .wmg-brand{grid-template-columns:auto auto auto;justify-content:center}
+  .wmg-brand .wmg-mute{position:relative;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;color:#f6f0e3;display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 5px 12px -5px rgba(13,56,54,.5);
+    background:radial-gradient(circle closest-side,#1f5c58 0,#0d3836 46%,#082322 63%,transparent 64%),radial-gradient(circle closest-side,transparent 84%,#eef3f1 85%,#c9d3d0 100%),repeating-conic-gradient(from -1.5deg,#0d3836 0 3deg,transparent 3deg 10deg),conic-gradient(from 210deg,#ffffff,#c9d3d0 18%,#eef3f1 30%,#94a6a1 52%,#f4f6f5 70%,#b4c1bd 86%,#ffffff)}
+  .wmg-brand .wmg-mute svg{width:16px;height:16px}
+  .wmg-brand .wmg-mute:active{transform:translateY(1px)}
+}
+</style>
+<script>(function(){var m=document.querySelector('.wmg-mute'),b=document.querySelector('.wmg-brand'),t=document.querySelector('.wmg-tools');if(!m||!b||!t||!window.matchMedia)return;
+var q=matchMedia('(max-width:880px)');function place(){ if(q.matches){ if(m.parentNode!==b) b.appendChild(m); } else if(m.parentNode!==t){ t.insertBefore(m,t.firstChild); } }
+place(); q.addEventListener?q.addEventListener('change',place):q.addListener(place);})();</script>
 
 </body></html>
