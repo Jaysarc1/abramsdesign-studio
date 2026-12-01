@@ -606,5 +606,10 @@ h1 em{font-style:italic}
   else rv.forEach(function(x){x.classList.add('in')});
 })();
 </script>
+<script>
+(()=>{const c=document.querySelector('.credit'),h=document.querySelector('.lhero');if(!h)return;
+function st(){const ch=c?c.offsetHeight:0;document.documentElement.style.setProperty('--ch',ch+'px');h.style.setProperty('--hero-top',Math.min(ch,innerHeight-h.offsetHeight)+'px')}
+st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserver(st).observe(h);addEventListener('load',st)})();
+</script>
 </body>
 </html>
