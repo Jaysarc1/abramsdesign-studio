@@ -411,7 +411,7 @@ html.wm-peek.wm-walk .lhero{transform:none;filter:none;transition:transform 1.6s
 .wmg.leak .wmg-spill{visibility:visible}
 .wmg.leak .wmg-spill .sw{transform:translateY(91%);transition:transform 4.6s cubic-bezier(.3,0,.3,1) .9s}
 .wmg.leak.thru .wmg-spill .sw{transform:translateY(118%);transition:transform 1.2s cubic-bezier(.5,0,.8,.5)}
-.wmg.open .wmg-wash .wmg-door .ring{transform:rotateY(-108deg)}
+.wmg.dopen .wmg-wash .wmg-door .ring{transform:rotateY(-108deg)}
 </style>
 <div class="wmg" id="wmg" role="dialog" aria-label="Washer control panel. Press start or turn the dial to open the site.">
   <div class="wmg-cam">
@@ -954,7 +954,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
   }
   function burst(){
     scr.textContent='DONE'; led(3); play('door',.9); humPhase=false; hushHum(1.2);
-    g.classList.add('open'); R.classList.add('wm-peek');
+    g.classList.add('dopen'); R.classList.add('wm-peek');
     later(function(){ g.classList.add('thru'); R.classList.add('wm-walk'); if(Z) camTo(Z[0],Z[1],Z[2]*3.4,1500,'cubic-bezier(.6,0,.4,1)'); },950);
     later(end,2400);
   }
