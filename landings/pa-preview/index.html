@@ -41,6 +41,21 @@ a{color:inherit}
 .hq{margin:24px 0 0;max-width:34ch}
 .hq blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.4vw,19px);line-height:1.35;letter-spacing:-0.01em;color:var(--ink)}
 .hq .stars{display:block;margin-top:10px}
+/* Dec 1: headline is the hero; the tape measure is the underline under "handled" and its case is the period */
+.hero .wrap h1{font-size:min(13.2vw,21svh,196px)}
+.hero .wrap p.lede{max-width:none}
+.hw{position:relative;display:inline-block;white-space:nowrap}
+.hw .dot{display:inline-block;position:relative;z-index:2;width:.4em;height:.36em;margin-left:.06em;vertical-align:-.17em;background:var(--ink);border-radius:.085em;box-shadow:0 .05em .09em -.04em rgba(22,21,15,.55)}
+.hw .dot::before{content:"";position:absolute;left:50%;top:46%;width:.19em;height:.19em;transform:translate(-50%,-50%);border-radius:50%;border:.034em solid var(--tape);box-sizing:border-box}
+.hw .dot::after{content:"";position:absolute;left:-.028em;bottom:.012em;width:.05em;height:.145em;border-radius:.018em;background:#2c2a22}
+.hw .run{position:absolute;left:-.03em;right:.3em;bottom:-.02em;height:.17em;overflow:hidden;z-index:1}
+.hw .tb{position:absolute;left:.012em;right:0;top:.025em;bottom:.025em;background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 .011em,transparent .011em .06em),repeating-linear-gradient(90deg,var(--ink) 0 .018em,transparent .018em .3em);
+  background-size:100% 36%,100% 66%;background-repeat:no-repeat;background-position:0 0,0 0;
+  animation:pull 1.5s .9s var(--ease) backwards}
+.hw .tb::before{content:"";position:absolute;left:-.012em;top:-.025em;bottom:-.025em;width:.024em;border-radius:.008em;background:#2c2a22}
+@keyframes pull{from{transform:translateX(100%)}to{transform:none}}
+@media (max-width:720px){.hero .wrap h1{font-size:min(19.5vw,15svh,120px)}}
 @media (max-width:720px){.hq{margin-left:auto;margin-right:auto}}
 @media (max-width:720px){.brand .logo{height:56px}}
 .nav{display:flex;align-items:center;gap:28px}
@@ -230,17 +245,13 @@ footer.site .wrap{display:flex;justify-content:space-between;align-items:center;
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <h1 class="rv">Text Zach.<br>Consider it <span class="hl">handled.</span></h1>
+      <h1 class="rv">Text Zach.<br>Consider it<br><span class="hw">handled<span class="run" aria-hidden="true"><span class="tb"></span></span><span class="dot" role="img" aria-label="."></span></span></h1>
       <div class="hero-row">
         <div class="rv" style="--d:.2s">
-          <p class="lede">One text gets you a fast quote, and often a visit the very next day.</p>
+          <p class="lede">One text gets you a fast quote,<br>and often a visit the very next day.</p>
           <figure class="hq"><blockquote>“Extremely professional, knowledgeable, efficient, and courteous.”</blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span></figure>
         </div>
       </div>
-    </div>
-    <div class="tape-wrap" aria-hidden="true">
-      <div class="case"></div>
-      <div class="blade" id="blade"></div>
     </div>
   </div>
 
@@ -355,6 +366,7 @@ footer.site .wrap{display:flex;justify-content:space-between;align-items:center;
   // tape numbers
   var blade=document.getElementById('blade');
   function ticks(){
+    if(!blade)return;
     blade.querySelectorAll('.n').forEach(function(n){n.remove()});
     var w=blade.getBoundingClientRect().width, step=48, i=1;
     for(var x=step;x<w-10;x+=step,i++){
