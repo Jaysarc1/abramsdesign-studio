@@ -1106,4 +1106,23 @@ place();addEventListener('resize',place);document.fonts&&document.fonts.ready.th
 function sync(){var m=!!window.__rodMute;b.classList.toggle('off',m);b.setAttribute('aria-pressed',String(m));b.setAttribute('aria-label',m?'Volume, sound off':'Volume, sound on');em.textContent=m?'Off':'On';}
 sync();addEventListener('wm:open',sync);
 b.addEventListener('click',function(){window.__rodMute=!window.__rodMute;sync();});})();</script>
+<style>/* Dec 1: logo sits 6px lower */
+.lhero .top .logo{position:relative;top:6px}
+</style>
+<script>/* Dec 1 desktop: the round buttons line up with the logo, and the dial's centre lines up with FAIR PRICE. */
+(function(){
+  var hb=document.querySelector('.lhero .hb'), dial=document.querySelector('.lhero .dial'), badge=document.querySelector('.lhero .top .logo .badge'), fp=document.querySelector('.lhero h1 .r');
+  if(!hb||!dial||!badge||!fp) return;
+  function y(e){ var t=0; while(e){ t+=e.offsetTop; e=e.offsetParent; } return t; }
+  function align(){
+    hb.style.translate=''; dial.style.translate='';
+    if(innerWidth<=980) return;
+    var cap=hb.querySelector('.cap');
+    hb.style.translate='0 '+((y(badge)+badge.offsetHeight/2)-(y(cap)+cap.offsetHeight/2)).toFixed(1)+'px';
+    dial.style.translate='0 '+((y(fp)+fp.offsetHeight/2)-(y(dial)+dial.offsetHeight/2)).toFixed(1)+'px';
+  }
+  align(); addEventListener('resize',align); addEventListener('load',align); if(document.fonts) document.fonts.ready.then(align);
+  if(window.ResizeObserver) new ResizeObserver(align).observe(document.querySelector('.lhero .hero'));
+})();
+</script>
 </body></html>
