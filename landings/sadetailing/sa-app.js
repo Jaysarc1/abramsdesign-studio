@@ -1,4 +1,4 @@
-/* Gleam, the S&A Mobile Detailing app: a playable phone. Book a detail, watch the van arrive, follow each stage
+/* Gleam, a mobile detailing app (shown with a business's name only on its own site, via brand / brand-sub): a playable phone. Book a detail, watch the van arrive, follow each stage
    with what's done and what's left, wipe the car yourself, add a service mid-job, then see before and after,
    a Shine Score, tip, review and rebook. <sa-app demo> plays itself until someone taps the phone. */
 (() => {
@@ -188,9 +188,13 @@ class SAApp extends HTMLElement {
   connectedCallback(){
     if (this._r) return;
     const r = this._r = this.attachShadow({mode:'open'});
+    // Gleam is its own app: a business's name shows only when its own site hands it in (brand, brand-sub)
+    const esc = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+    const brand = this.getAttribute('brand'), sub = this.getAttribute('brand-sub');
+    this._by = brand ? `<span class="by">by ${esc(brand)}</span>` : '';
     r.innerHTML = `<style>${CSS}</style><div class="ph"><div class="sc">
       <div class="sb">${SB}</div>
-      <div class="sp"><div class="lg"><b>S&amp;A</b><span>Mobile Detailing</span><i>GLEAM</i></div></div>
+      <div class="sp"><div class="lg">${brand ? `<b>${esc(brand)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}<i>GLEAM</i>` : '<b>Gleam</b>'}</div></div>
       <section class="vw" data-v="book"></section>
       <section class="vw" data-v="live"></section>
       <section class="vw" data-v="done"></section>
@@ -237,7 +241,7 @@ class SAApp extends HTMLElement {
     const v = this.$('[data-v="book"]'), today = new Date(), days = [];
     for (let d = new Date(today); days.length < 5; d.setDate(d.getDate() + 1)) if (d.getDay() > 0 && d.getDay() < 6) days.push(new Date(d));
     const rainIdx = Math.min(3, days.length - 1);
-    v.innerHTML = `<div class="hd"><span class="br">Gl<em>e</em>am</span><span class="by">by S&amp;A</span></div>
+    v.innerHTML = `<div class="hd"><span class="br">Gl<em>e</em>am</span>${this._by}</div>
       <div class="vc"><span class="th">${carSVG('b', this.st.kind)}</span><div><b>${KINDS[this.st.kind].name}</b><small>In the driveway</small></div></div>
       <h3>Vehicle</h3><div class="chips vk">${Object.keys(KINDS).map(k => `<button class="chip${k === this.st.kind ? ' on' : ''}" data-k="${k}">${KINDS[k].n}</button>`).join('')}</div>
       <h3>Service</h3>${SERVICES.map(s => `<button class="opt${s.k === this.st.svc ? ' on' : ''}" data-s="${s.k}"><span><b>${s.n}</b><small>${s.d}</small></span><span class="t">${fmt(Math.round(s.min * KINDS[this.st.kind].f / 5) * 5)}</span></button>`).join('')}
