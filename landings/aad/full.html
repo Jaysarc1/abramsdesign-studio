@@ -2,7 +2,7 @@
 <title>All About Dogs! Full Site</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
 <style>
 /* Layout: Sandy's pack piles onto the sofa, edge to edge, to open the page, then turns to look wherever the visitor presses near them; one walking route draws itself down through a visit; postcards from Sandy close it. */
@@ -292,6 +292,14 @@ img.sandy-av.sandy-circ,.sandy-kiss{border-color:var(--logo-navy)}
 
 /* v59: on phones the sound icon sits under Reviews */
 .sound.mob{right:auto;bottom:auto;z-index:5;transform:translateX(-50%)}
+
+/* Dec 1 (v60): phone round, matching the landing. Calendar sits further from the film; review and care buttons go; the line loses its heavy display face; Sandy's photo a touch larger, still on the calendar's centre line */
+@media (max-width:760px){
+  .hero .cal{margin-top:46px}
+  .hero .sandy-q,.hero .sandy-care{display:none}
+  img.sandy-av.sandy-circ{width:94px}
+  .hero .sandy h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:400}
+}
 </style>
 
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
