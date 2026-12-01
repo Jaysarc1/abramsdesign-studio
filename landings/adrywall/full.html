@@ -612,8 +612,9 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
       g.globalAlpha=.05+rnd()*.06;g.strokeStyle=rnd()<.5?'#FFFFFF':'#4A4036';g.lineWidth=.5+rnd()*.5;
       g.beginPath();g.moveTo(fx,fy);g.quadraticCurveTo(fx+Math.cos(an+.6)*ln*.5,fy+Math.sin(an+.6)*ln*.5,fx+Math.cos(an)*ln,fy+Math.sin(an)*ln);g.stroke();}
     g.globalAlpha=1;
-    if(W>=640){
-      var jx=W*.9,bw=Math.max(70,W*.07),jg=g.createLinearGradient(jx-bw,0,jx+bw,0);
+    /* Dec 1: two board joints, mirrored left and right, with the headline between them */
+    if(W>=640)[W*.1,W*.9].forEach(function(jx){
+      var bw=Math.max(70,W*.07),jg=g.createLinearGradient(jx-bw,0,jx+bw,0);
       jg.addColorStop(0,'rgba(255,255,255,0)');jg.addColorStop(.3,'rgba(255,255,255,.12)');jg.addColorStop(.5,'rgba(255,255,255,.18)');jg.addColorStop(.7,'rgba(255,255,255,.12)');jg.addColorStop(1,'rgba(255,255,255,0)');
       g.fillStyle=jg;g.fillRect(jx-bw,0,2*bw,H);
       g.globalAlpha=.1;g.strokeStyle='#4A4036';g.lineWidth=1;g.beginPath();g.moveTo(jx+.5,0);g.lineTo(jx+.5,H);g.stroke();g.globalAlpha=1;
@@ -621,7 +622,7 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
       [jx-bw*.2,jx+bw*.2].forEach(function(cx){for(var y=sp*.45;y<H;y+=sp){
         g.fillStyle='rgba(255,255,255,.32)';g.beginPath();g.arc(cx,y,sr*1.6,0,6.283);g.fill();
         g.fillStyle='rgba(74,64,54,.12)';g.beginPath();g.arc(cx+sr*.35,y+sr*.35,sr*.7,0,6.283);g.fill();}});
-    }
+    });
     seed=sd;
   }
 
