@@ -253,6 +253,9 @@ footer{padding-block:44px 60px;text-align:center;font-size:14px;color:var(--ink-
 .night>.hero{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-block:8px clamp(16px,3svh,40px)}
 .night>.hero .sky{flex:none;width:100%;height:clamp(240px,min(44vw,calc(100svh - 330px)),540px)}
 @media (max-width:560px){.night>.hero .sky{height:clamp(200px,calc(100svh - 380px),420px)}}
+
+/* phones: the night sky keeps its full pre-fit size */
+@media (max-width:560px){.night>.hero .sky{height:420px}}
 </style>
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
 <div class="lhero">
