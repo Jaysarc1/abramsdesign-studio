@@ -566,7 +566,7 @@ h1 em{font-style:italic}
     t.querySelectorAll('[data-ex]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ex === k)));
     if (t === st) t.querySelectorAll('.md.st .wm').forEach((w, i) => w.classList.toggle('off', 'w' + (i + 1) !== k));
     else if (t !== fu){ const f = t.querySelector('iframe'); f && f.contentWindow && f.contentWindow.postMessage({ads:'wm', i:+k.slice(1) - 1}, '*'); }
-    else t.querySelectorAll('.md').forEach(m => m.classList.toggle('off', m.dataset.m !== k));
+    else { t.querySelectorAll('.md').forEach(m => m.classList.toggle('off', m.dataset.m !== k)); if (built && !rm && k !== 'site') setTimeout(() => t.querySelectorAll('.md[data-mode="site"].off').forEach(renew), 800); }
   }
   function step(t){
     const key = t.dataset.k; if (!auto[key] || !SEQ[key].length) return;
@@ -574,6 +574,25 @@ h1 em{font-style:italic}
     show(t, k);
     tmr[key] = setTimeout(() => { idx[key] = (idx[key] + 1) % SEQ[key].length; step(t); }, ms);
   }
+
+  /* keep the live previews moving: each one restarts its own intro on a loop, the fresh copy fading in over the old so nothing flashes */
+  const LOOP = 12000, lt = {};
+  function renew(md){
+    const c = md.querySelector('.clip'), old = c && c.querySelector('iframe:last-of-type'); if (!old) return;
+    const f = document.createElement('iframe');
+    f.name = md.dataset.mode + ':0'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.loading = 'eager';
+    f.style.cssText = old.style.cssText; f.style.opacity = '0'; f.style.transition = 'opacity .6s ease';
+    f.addEventListener('load', () => setTimeout(() => { f.style.opacity = '1'; setTimeout(() => c.querySelectorAll('iframe').forEach(x => { if (x !== f) x.remove(); }), 700); }, 350), {once:true});
+    f.srcdoc = DOC; c.appendChild(f);
+  }
+  function loopOn(t){
+    const key = t.dataset.k; clearInterval(lt[key]); if (rm) return;
+    lt[key] = setInterval(() => { if (!built || document.hidden) return;
+      t.querySelectorAll('.md[data-mode="motion"],.md[data-mode="site"]').forEach(m => { if (t === fu && auto.full) return; if (!m.classList.contains('off')) renew(m); }); }, LOOP);
+  }
+  function loopOff(t){ clearInterval(lt[t.dataset.k]); }
+  if ('IntersectionObserver' in window) { const lio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? loopOn(e.target) : loopOff(e.target)), {threshold:.2}); TS.forEach(t => t && lio.observe(t)); }
+  else TS.forEach(t => t && loopOn(t));
   if ('IntersectionObserver' in window){
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ build(); o.disconnect(); } }), {rootMargin:'700px 0px'}).observe(room);
     const tio = new IntersectionObserver(es => es.forEach(e => { const t = e.target, key = t.dataset.k; clearTimeout(tmr[key]); if (!auto[key] || !SEQ[key].length) return; idx[key] = 0; if (e.isIntersecting) step(t); else show(t, SEQ[key][0][0]); }), {threshold:.35});
