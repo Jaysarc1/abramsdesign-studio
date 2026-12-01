@@ -33,5 +33,6 @@ module.exports=[
  {s:'a-drywall',n:'A Drywall & Finish',ind:'Construction trades',g:'Landing 2.0',u:'https://claude.ai/artifact/R6gT9dAT5Ta4EgR94FKTpS',who:'Noe',r:0},
  {s:'all-about-dogs',n:'All About Dogs! Pet Sitting',ind:'Pet care',g:'Landing 2.0',r:0},
  {s:'chris-mark-screens',n:'Chris and Mark Screens',ind:'Home services',g:'Landing 2.0',r:0},
- {s:'big-hoss',n:'Big Hoss Welding',ind:'Construction trades',g:'Landing 2.0',r:0}
+ {s:'big-hoss',n:'Big Hoss Welding',ind:'Construction trades',g:'Landing 2.0',r:0},
+ {s:'all-four-paws',n:'All Four Paws of Florida',ind:'Pet care',g:'Landing 2.0',u:'/allfourpaws/',who:'Natalie Milshtein',r:2,t:'refresh'}
 ];

@@ -64,7 +64,7 @@ function blankState() {
   for (const s of SEED) {
     sites[s.s] = {
       n: s.n, g: s.g, ind: s.ind || '', u: s.u || '', alt: s.alt || '', who: s.who || '',
-      phone: '', email: '', stage: s.u ? 'built' : 'found', tier: '', quote: null,
+      phone: '', email: '', stage: s.u ? 'built' : 'found', tier: s.t || '', quote: null,
       next: '', due: '', rating: s.r == null ? null : s.r, ratingNote: '', added: day()
     };
   }
