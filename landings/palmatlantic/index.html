@@ -752,4 +752,12 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
   });
 })();
 </script>
+<script id="pa-gap-js">
+/* Dec 1: on phones, 30% less space between the top bar and the headline (Jason's ask) */
+(function(){var mq=matchMedia('(max-width:720px)');
+function top(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
+function fit(){var w=document.querySelector('.lhero .hero>.wrap'),h=w&&w.querySelector('h1'),b=document.querySelector('.lhero header');if(!w||!h||!b)return;w.style.paddingBottom='';if(!mq.matches)return;
+var g=top(h)-(top(b)+b.offsetHeight);if(g>0)w.style.paddingBottom='calc(clamp(8px,2svh,32px) + '+Math.round(g*.6)+'px)'}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
+</script>
 </body></html>
