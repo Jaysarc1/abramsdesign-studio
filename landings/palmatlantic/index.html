@@ -278,7 +278,7 @@ html.pa-intro .brand .logo{visibility:hidden}
   .hero .wrap h1 .l2{font-size:.58em;line-height:.9;margin:.02em 0 .03em} /* Dec 1: tighter gaps between the three lines */
 }
 </style>
-<div id="pai" aria-hidden="true"><div class="stage"><svg viewBox="0 0 1362 484" focusable="false">
+<script>window.__paT0=performance.now()</script><div id="pai" aria-hidden="true"><div class="stage"><svg viewBox="0 0 1362 484" focusable="false">
 <defs>
 <mask id="pai-mB" maskUnits="userSpaceOnUse" x="0" y="0" width="1362" height="484"><path class="s s1" pathLength="1" d="M192,441 C150,428 100,412 60,395 C20,378 8,350 18,325 C26,305 45,298 76,300"/></mask>
 <mask id="pai-mT" maskUnits="userSpaceOnUse" x="0" y="0" width="1362" height="484"><path class="s s2" pathLength="1" d="M76,145 C50,128 22,135 18,165 C14,200 45,225 100,236 C160,246 225,238 284,213"/><path class="s s3" pathLength="1" d="M158,214 C162,170 190,115 230,80 C270,45 330,25 375,38 C410,50 412,110 382,150"/></mask>
@@ -665,4 +665,89 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 </script>
 
 
+<style id="pa-sound-css">
+/* Dec 1: sound effects for the logo intro and the hero. They start on the visitor's first tap; the toggle mutes them */
+.pa-snd{position:fixed;right:max(20px,env(safe-area-inset-right,0px));top:calc(var(--ch,34px) + 14px);z-index:65;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:12px;border:1.5px solid var(--ink,#16150f);background:var(--paper,#efeadf);color:var(--ink,#16150f);cursor:pointer;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .6s var(--ease,ease),transform .6s var(--ease,ease),background .3s}
+.pa-snd.show{opacity:1;transform:none;pointer-events:auto}
+.pa-snd:hover{background:var(--tape,#f2c12e)}
+.pa-snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pa-snd .spk{fill:currentColor;stroke:none}
+.pa-snd .x{display:none}
+.pa-snd[aria-pressed="true"] .wv{display:none}
+.pa-snd[aria-pressed="true"] .x{display:inline}
+@media (max-width:720px){.pa-snd{right:max(14px,env(safe-area-inset-right,0px));top:calc(var(--ch,34px) + 10px)}}
+</style>
+<button class="pa-snd" id="pa-snd" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<script id="pa-sound-js">
+/* the logo: a soft wood knock as the P rises, the tape ratchets as it winds on, air as the name slides out, a light tok for the tagline, a low swish as it glides into the bar.
+   the hero: a breath of air as the headline rises, then the tape measure pulls out under "handled" click by click and locks with a clack */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var T0=(window.__paT0!=null?window.__paT0:performance.now()),H0=null,ctx=null,master,muted=false,VOL=.75,logoTimers=[],glided=false,heroPlayed=false;
+  var btn=document.getElementById('pa-snd'),R=document.documentElement,ov=document.getElementById('pai');
+  try{muted=localStorage.getItem('pa-mute')==='1'}catch(e){}
+  function live(){return ctx&&ctx.state==='running'&&!muted}
+  function noiseBuf(dur){var b=ctx.createBuffer(1,Math.max(1,Math.round(ctx.sampleRate*dur)),ctx.sampleRate),c=b.getChannelData(0);for(var i=0;i<c.length;i++)c[i]=Math.random()*2-1;return b}
+  var NB=null;
+  function noise(t,dur,type,f,q,vol,f2){var n=ctx.createBufferSource();n.buffer=NB;var fl=ctx.createBiquadFilter(),g=ctx.createGain();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q||.7;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.004,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(fl);fl.connect(g);g.connect(master);n.start(t,Math.random()*1.5);n.stop(t+dur+.02)}
+  function tone(t,f,dur,vol,type,f2){var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+  /* little instruments */
+  function tick(t,v){v=v||1;noise(t,.012,'highpass',3200,.6,.09*v);tone(t,2400+Math.random()*300,.018,.018*v,'triangle')}
+  function knock(t,v){v=v||1;tone(t,190,.16,.16*v,'sine',96);noise(t,.05,'lowpass',900,.8,.08*v)}
+  function tok(t){tone(t,880,.09,.05,'sine');tone(t,1320,.06,.02,'triangle');noise(t,.02,'bandpass',2600,2,.03)}
+  function air(t,dur,vol,f1,f2){noise(t,dur,'bandpass',f1,.9,vol,f2)}
+  function clack(t){tick(t,1.6);knock(t+.035,.55)}
+  /* the tape ratchet: clicks spaced along an eased curve, like a blade running out of its case */
+  function ratchet(t,dur,n,ease,v){for(var i=1;i<=n;i++){var p=i/n,x=ease?inv(p):p;tick(t+x*dur,v)}}
+  /* time at which cubic-bezier(.2,.7,.2,1) reaches progress p (the hero's --ease) */
+  function bz(a,b,s){var u=1-s;return 3*u*u*s*a+3*u*s*s*b+s*s*s}
+  function inv(p){var lo=0,hi=1,s;for(var k=0;k<24;k++){s=(lo+hi)/2;if(bz(.7,1,s)<p)lo=s;else hi=s}return bz(.2,.2,(lo+hi)/2)}
+  /* logo cues, in seconds after the page opened, matched to the intro's animation timings */
+  var LOGO=[
+    [.05,function(t){knock(t)}],
+    [.45,function(t){ratchet(t,.7,9,false,.8)}],
+    [1.12,function(t){ratchet(t,.7,9,false,.8)}],
+    [1.7,function(t){ratchet(t,.8,11,false,.85)}],
+    [2.1,function(t){air(t,.95,.05,500,2400)}],
+    [2.75,function(t){tok(t)}]
+  ];
+  function scheduleLogo(){
+    if(!ov||glided)return;var el=(performance.now()-T0)/1000;
+    LOGO.forEach(function(c){var d=c[0]-el;if(d<-.05)return;logoTimers.push(setTimeout(function(){if(live()&&!glided)c[1](ctx.currentTime+.01)},Math.max(0,d*1000)))});
+  }
+  function onGlide(){if(glided)return;glided=true;logoTimers.forEach(clearTimeout);logoTimers=[];if(live())air(ctx.currentTime+.01,.8,.04,260,900)}
+  function playHero(){
+    if(heroPlayed||H0==null||!live())return;var el=(performance.now()-H0)/1000;if(el>3.1)return;heroPlayed=true;
+    var t=ctx.currentTime+.01-el;
+    if(el<.4)air(Math.max(ctx.currentTime+.01,t+.05),1.1,.03,300,1300);
+    var tp=t+1.7;/* the underline pulls out 1.7s after the hero starts, over 1.5s */
+    for(var i=1;i<=22;i++){var at=tp+inv(i/22)*1.5;if(at>ctx.currentTime)tick(at,.75)}
+    if(tp+1.5>ctx.currentTime)clack(tp+1.5);
+  }
+  /* watch the intro: the glide into the bar, and the moment the hero starts */
+  if(ov)new MutationObserver(function(){if(ov.classList.contains('go'))onGlide()}).observe(ov,{attributes:true,attributeFilter:['class']});
+  function heroStart(){if(H0==null){H0=performance.now();playHero()}}
+  if(R.classList.contains('pa-intro'))new MutationObserver(function(m,o){if(!R.classList.contains('pa-intro')){o.disconnect();heroStart()}}).observe(R,{attributes:true,attributeFilter:['class']});
+  else heroStart();
+  /* first tap anywhere turns sound on */
+  function setup(){ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:VOL;master.connect(ctx.destination);NB=noiseBuf(3)}
+  function unlock(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest('#pa-snd'))return;
+    if(!ctx)setup();if(ctx.state!=='running')ctx.resume();
+    removeEventListener('pointerdown',unlock,true);removeEventListener('keydown',unlock,true);
+    var go=function(){scheduleLogo();playHero();btn&&btn.classList.add('show')};
+    if(ctx.state==='running')go();else ctx.resume().then(go,go);
+  }
+  addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
+  function paint(){if(!btn)return;btn.setAttribute('aria-pressed',muted?'true':'false');btn.setAttribute('aria-label',muted?'Turn sound on':'Mute sound')}
+  paint();
+  btn&&btn.addEventListener('click',function(){
+    if(!ctx){setup();ctx.resume()}
+    muted=!muted;try{localStorage.setItem('pa-mute',muted?'1':'0')}catch(e){}
+    master.gain.setTargetAtTime(muted?0:VOL,ctx.currentTime,.05);paint();btn.classList.add('show');
+  });
+})();
+</script>
 </body></html>
