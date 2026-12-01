@@ -227,6 +227,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .lhero>main,.lhero .hero{flex:none}
   .hero h1{font-size:62px}
   .dial{flex:none;width:100%;max-width:330px;max-height:none;aspect-ratio:1;min-height:0}
+  /* Dec 1: phones show the dial first, then the headline; the paragraph under the headline is off */
+  .dial{order:-1}
+  .hero .rv>p{display:none}
 }
 </style>
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
@@ -703,4 +706,45 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 })();
 </script>
 
+<style id="dial-sound">
+/* Dec 1: the van's drive around the dial has a quiet engine purr, on from the first tap; this button mutes it */
+.hero .snd{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:26px;z-index:5;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:12px;border:1px solid rgba(231,236,239,.18);background:rgba(12,26,39,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--steel);cursor:pointer;transition:border-color .3s,color .3s}
+.hero .snd:hover{border-color:var(--glow);color:var(--glow)}
+.hero .snd[hidden]{display:none}
+.hero .snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero .snd .spk{fill:currentColor;stroke:none}.hero .snd.off .wv{display:none}.hero .snd:not(.off) .x{display:none}
+@media (max-width:760px){.hero .snd{right:14px;bottom:22px}}
+</style>
+<script>
+(()=>{const dial=document.querySelector('.hero .dial'),orb=dial&&dial.querySelector('.orbit');if(!orb)return;
+const hero=dial.closest('.hero'),AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+const b=document.createElement('button');b.type='button';b.className='snd';b.hidden=true;b.setAttribute('aria-label','Mute sound');b.setAttribute('aria-pressed','false');
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+hero.appendChild(b);
+let ac,out,pan,on=false,muted=false,seen=true;const LEVEL=.05;
+function level(){if(!ac)return;const t=on&&!muted&&seen&&!document.hidden?LEVEL:0;out.gain.setTargetAtTime(t,ac.currentTime,.45)}
+function build(){ac=new AC();out=ac.createGain();out.gain.value=0;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=360;lp.Q.value=.6;
+  const mix=ac.createGain();mix.gain.value=1;
+  // engine: a low sawtooth with a soft octave above, wobbling like a light idle
+  const o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();o1.type='sawtooth';o1.frequency.value=68;o2.type='triangle';o2.frequency.value=136.4;g2.gain.value=.45;
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=6.2;lg.gain.value=2.2;lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(mix);
+  // tyres on the road: a faint band of noise
+  const n=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const ns=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();ns.buffer=n;ns.loop=true;bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.7;ng.gain.value=.08;ns.connect(bp);bp.connect(ng);ng.connect(mix);
+  pan=ac.createStereoPanner?ac.createStereoPanner():null;
+  if(pan){mix.connect(pan);pan.connect(out)}else mix.connect(out);out.connect(ac.destination);
+  [o1,o2,lfo,ns].forEach(s=>s.start());
+  // the sound follows the van left and right as it circles the dial
+  const an=orb.getAnimations?orb.getAnimations()[0]:null;
+  (function follow(){if(pan&&an&&an.currentTime!=null){const a=(an.currentTime%48000)/48000*Math.PI*2;pan.pan.setTargetAtTime(Math.sin(a)*.55,ac.currentTime,.2)}requestAnimationFrame(follow)})();
+}
+function first(){if(on)return;on=true;try{if(!ac)build();ac.resume()}catch(e){return}b.hidden=false;level();['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,first,true))}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,first,true));
+b.addEventListener('click',()=>{muted=!muted;b.classList.toggle('off',muted);b.setAttribute('aria-pressed',String(muted));b.setAttribute('aria-label',muted?'Turn sound on':'Mute sound');level()});
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;level()},{threshold:.15}).observe(dial);
+document.addEventListener('visibilitychange',level);
+})();
+</script>
 </body></html>
