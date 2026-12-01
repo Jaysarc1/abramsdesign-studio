@@ -161,13 +161,33 @@
    "permanent": false
   },
   {
+   "source": "/poolside",
+   "destination": "/poolside/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidefullsite",
+   "destination": "/poolsidefullsite/",
+   "permanent": false
+  },
+  {
    "source": "/poolsidepaws",
-   "destination": "/poolsidepaws/",
+   "destination": "/poolside/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepaws/:f*",
+   "destination": "/poolside/",
    "permanent": false
   },
   {
    "source": "/poolsidepawsfullsite",
-   "destination": "/poolsidepawsfullsite/",
+   "destination": "/poolsidefullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepawsfullsite/:f*",
+   "destination": "/poolsidefullsite/",
    "permanent": false
   },
   {
@@ -507,19 +527,19 @@
    "destination": "/landings/uds/:f*"
   },
   {
-   "source": "/poolsidepaws/",
+   "source": "/poolside/",
    "destination": "/landings/poolsidepaws/"
   },
   {
-   "source": "/poolsidepaws/:f*",
+   "source": "/poolside/:f*",
    "destination": "/landings/poolsidepaws/:f*"
   },
   {
-   "source": "/poolsidepawsfullsite/",
+   "source": "/poolsidefullsite/",
    "destination": "/landings/poolsidepaws/full.html"
   },
   {
-   "source": "/poolsidepawsfullsite/:f*",
+   "source": "/poolsidefullsite/:f*",
    "destination": "/landings/poolsidepaws/:f*"
   },
   {
@@ -1272,7 +1292,7 @@
    ]
   },
   {
-   "source": "/poolsidepaws/(.*)",
+   "source": "/poolside/(.*)",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1281,7 +1301,7 @@
    ]
   },
   {
-   "source": "/poolsidepaws",
+   "source": "/poolside",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1290,7 +1310,7 @@
    ]
   },
   {
-   "source": "/poolsidepawsfullsite/(.*)",
+   "source": "/poolsidefullsite/(.*)",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1299,7 +1319,7 @@
    ]
   },
   {
-   "source": "/poolsidepawsfullsite",
+   "source": "/poolsidefullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",

@@ -379,9 +379,9 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
 <header class="hero" id="top">
   <nav class="top">
     <div class="wrap">
-      <a class="lk" href="https://abramsdesign.studio/poolsidepawsfullsite/#care">Care</a>
+      <a class="lk" href="https://abramsdesign.studio/poolsidefullsite/#care">Care</a>
       <a class="mark" href="#top"><img src="logo-pool.webp" width="640" height="326" alt="Poolside Paws"><span class="mark-sub" role="text" aria-label="Pet Sitting"><i>P</i><i>E</i><i>T</i><i></i><i></i><i>S</i><i>I</i><i>T</i><i>T</i><i>I</i><i>N</i><i>G</i></span></a>
-      <a class="lk" href="https://abramsdesign.studio/poolsidepawsfullsite/#notes">Reviews</a>
+      <a class="lk" href="https://abramsdesign.studio/poolsidefullsite/#notes">Reviews</a>
     </div>
   </nav>
   <figure class="film">
@@ -401,7 +401,7 @@ header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height
       <div class="sandy-nm"><b>Emma</b><span>PET SITTER</span></div>
     </div>
     <h1 id="line">Boarding, sitting and pool days with your pup’s <span>favorite</span> sitter.</h1>
-    <nav class="sandy-care" aria-label="Care"><a href="https://abramsdesign.studio/poolsidepawsfullsite/#care">Boarding</a><a href="https://abramsdesign.studio/poolsidepawsfullsite/#care">Pet sitting</a></nav>
+    <nav class="sandy-care" aria-label="Care"><a href="https://abramsdesign.studio/poolsidefullsite/#care">Boarding</a><a href="https://abramsdesign.studio/poolsidefullsite/#care">Pet sitting</a></nav>
     <figure class="sandy-q"><blockquote>“If I could give 10 stars I would.”</blockquote><figcaption>Carolin E.<span class="stars" aria-label="Five stars">★★★★★</span></figcaption></figure>
   </div>
 </header>
@@ -867,7 +867,7 @@ box.innerHTML=g;
 const grid=box.querySelector('.cal-g'),pop=box.querySelector('.cal-pop');let cur=null,hideT;
 function show(b){clearTimeout(hideT);if(cur&&cur!==b)cur.classList.remove('sel');cur=b;b.classList.add('sel');
   const d=+b.dataset.d,dt=new Date(y,m,d);
-  pop.innerHTML='<div class="n">'+d+'</div><div class="dw">'+DW[dt.getDay()]+'</div><ul>'+b.dataset.s.split('|').map(t=>'<li><a href="https://abramsdesign.studio/poolsidepawsfullsite/#book">'+t+'</a></li>').join('')+'</ul>';
+  pop.innerHTML='<div class="n">'+d+'</div><div class="dw">'+DW[dt.getDay()]+'</div><ul>'+b.dataset.s.split('|').map(t=>'<li><a href="https://abramsdesign.studio/poolsidefullsite/#book">'+t+'</a></li>').join('')+'</ul>';
   const gw=grid.clientWidth,cx=b.offsetLeft+b.offsetWidth/2,cy=b.offsetTop+b.offsetHeight/2,pw=pop.offsetWidth,ph=pop.offsetHeight;
   let l=Math.max(0,Math.min(gw-pw,cx-pw/2)),t=Math.max(-20,cy-ph/2);if(matchMedia('(min-width:1101px)').matches){l=-pw-14;t=Math.max(-20,cy-ph/2)}
   pop.style.left=l+'px';pop.style.top=t+'px';pop.style.setProperty('--ox',(cx-l)+'px');pop.style.setProperty('--oy',(cy-t)+'px');
