@@ -500,4 +500,8 @@ footer.site .snd-credit{display:block;margin-top:14px;font:500 12px/1.5 var(--te
   
 })();
 </script>
+<style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+</style>
 </body></html>
