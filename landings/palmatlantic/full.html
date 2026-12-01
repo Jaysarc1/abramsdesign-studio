@@ -322,11 +322,11 @@ html.pa-intro .brand .logo{visibility:hidden}
   <div class="hero">
     <div class="wrap">
       <h1 class="rv"><span class="l1">Text Zach.</span><br><span class="l2">Consider it</span><br><span class="hw">handled<span class="run" aria-hidden="true"><span class="tb"></span></span><span class="dot" role="img" aria-label="."></span></span></h1>
-      <div class="hero-row">
+      <div class="hero-row pa2">
         <div class="rv" style="--d:.2s">
           <p class="lede">One text gets you a fast quote,<br>and often a visit the very next day.</p>
-          <figure class="hq"><blockquote>“Extremely professional, knowledgeable, efficient, and courteous.”</blockquote><span class="stars" role="img" aria-label="Five stars">★★★★★</span></figure>
         </div>
+        <figure class="hq rv" style="--d:.3s"><blockquote>“Extremely professional, knowledgeable, efficient, and courteous.”</blockquote><figcaption><span class="stars" role="img" aria-label="Five stars">★★★★★</span><span class="nm">Jacqui S.</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -570,6 +570,35 @@ var W=a.getBoundingClientRect().width;if(!W)return;
 for(var k=0;k<2;k++)[b,c].forEach(function(e){var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*W/w).toFixed(2)+'px'})}
 function go(){fit();document.fonts&&document.fonts.ready.then(fit);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
+<style id="pa-r2-css">
+/* Dec 1 round: line under the phone in bold; review in regular weight with yellow stars and a name. Desktop: the review sits centered under the headline, the nav is centered over it, and both sides of the landing pull in */
+.hero .wrap p.lede{font-weight:700}
+.hero .hq blockquote{font-weight:400}
+.hero .hq figcaption{display:flex;align-items:center;gap:10px;margin-top:10px;font:500 15px/1 var(--display);color:var(--ink-2)}
+.hero .hq figcaption .stars{display:inline;margin:0;color:var(--tape,#f2c12e);font-size:16px;letter-spacing:2px}
+.pa-ph .ms{min-height:0;overflow:hidden}
+html.pa-chat .hero .hq.rv{opacity:0!important;transform:translateY(32px)!important}
+@media (max-width:720px){.hero .hq figcaption{justify-content:center}.hero-row>.hq{margin-top:-4px}}
+@media (min-width:721px){
+  .hero-row.pa2{grid-template-columns:auto var(--pa-hw,1fr);justify-content:space-between;column-gap:48px}
+  .hero-row.pa2>.hq{margin:0;max-width:34ch;justify-self:center;text-align:center}
+  .hero-row.pa2>.hq figcaption{justify-content:center}
+  .top .nav.pa2{width:var(--pa-hw,auto);justify-content:center}
+  .pa2w{max-width:var(--pa-ww,1200px)}
+}
+</style>
+<script id="pa-r2">(function(){
+var mq=matchMedia('(max-width:720px)'),R=document.documentElement;
+function lay(){var h=document.querySelector('.hero .wrap h1'),row=document.querySelector('.hero-row'),nav=document.querySelector('.top .nav');if(!h||!row)return;
+nav&&nav.classList.add('pa2');
+if(mq.matches){R.style.removeProperty('--pa-hw');R.style.removeProperty('--pa-ww')}
+else{var a=h.querySelector('.l1')||h,W=Math.ceil(a.getBoundingClientRect().width);if(!W)return;R.style.setProperty('--pa-hw',W+'px');
+if(document.querySelector('.pa2w')){var lg=document.querySelector('.top .brand'),ld=row.querySelector('.lede'),r=document.createRange();r.selectNodeContents(ld);
+var L=Math.max(lg?lg.getBoundingClientRect().width:0,r.getBoundingClientRect().width),g=Math.max(96,Math.min(160,innerWidth*.09));R.style.setProperty('--pa-ww',Math.ceil(L+g+W+40)+'px')}}
+window.paPlace&&window.paPlace()}
+function go(){lay();setTimeout(lay,200);document.fonts&&document.fonts.ready.then(function(){setTimeout(lay,30)});var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(lay,160)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
+
 <style>/* Dec 1: no tap highlight or tap focus box on buttons on phones; keyboard focus still shows */
 *{-webkit-tap-highlight-color:transparent}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
