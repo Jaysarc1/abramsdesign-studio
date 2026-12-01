@@ -268,15 +268,9 @@ html.pa-intro .brand .logo{visibility:hidden}
 @keyframes paiDraw{to{stroke-dashoffset:0}}
 @keyframes paiSlide{0%{opacity:0}25%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#pai{display:none}}
-/* Dec 1 phone round: "Text Zach." and "handled." lead at the same big size, "Consider it" steps down; the tape underline pulls out last */
+/* Dec 1: the tape underline pulls out last */
 .hw .tb{animation-delay:1.7s}
-@media (max-width:720px){
-  .hero .wrap h1{font-size:min(calc((100vw - 44px) / 4.3),14svh,112px)}
-  .hero .wrap h1 br{display:none}
-  .hero .wrap h1 .l1,.hero .wrap h1 .l2{display:block}
-  .hero .wrap h1{line-height:.8}
-  .hero .wrap h1 .l2{font-size:.58em;line-height:.9;margin:.02em 0 .03em} /* Dec 1: tighter gaps between the three lines */
-}
+/* Dec 1: phone headline back to the original sizes, at Jason's ask */
 /* Dec 1 desktop round: the logo moves to the left edge, and the headline sits on the right with the same hierarchy as phones */
 @media (min-width:721px){
   .top .brand{grid-column:1;justify-self:start}
