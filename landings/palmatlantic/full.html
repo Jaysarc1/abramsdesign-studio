@@ -556,4 +556,18 @@ html.pa-intro .brand .logo{visibility:hidden}
   });
 })();
 </script>
+<style id="pa-jz-css">
+/* Dec 1: "Text Zach." block justified, every line the same width; sizes set by pa-jz */
+.hero .wrap h1.jz{display:flex;flex-direction:column;align-items:flex-end}
+.hero .wrap h1.jz br{display:none}
+.hero .wrap h1.jz .l1,.hero .wrap h1.jz .l2,.hero .wrap h1.jz .hw{display:block;width:max-content;white-space:nowrap}
+@media (max-width:720px){.hero .wrap h1.jz{align-items:center}}
+</style>
+<script id="pa-jz">(function(){
+function fit(){var h=document.querySelector('.hero .wrap h1');if(!h)return;var a=h.querySelector('.l1'),b=h.querySelector('.l2'),c=h.querySelector('.hw');if(!a||!b||!c)return;
+h.classList.add('jz');b.style.fontSize=c.style.fontSize='';
+var W=a.getBoundingClientRect().width;if(!W)return;
+for(var k=0;k<2;k++)[b,c].forEach(function(e){var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*W/w).toFixed(2)+'px'})}
+function go(){fit();document.fonts&&document.fonts.ready.then(fit);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
 </body></html>
