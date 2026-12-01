@@ -240,7 +240,7 @@ footer.site .wrap{display:flex;justify-content:space-between;align-items:center;
 <style id="landing-fit">
 /* Dec 1: every Landing holds one format. Band, nav and hero fill exactly one screen (svh); nothing in the hero is cut off and no other section shows until you scroll */
 .lhero{height:calc(100svh - var(--ch,34px));overflow:hidden;display:flex;flex-direction:column}
-@media (max-width:760px){.lhero{padding-bottom:calc(30svh - 13px);height:calc(130svh - var(--ch,34px) - 13px)}}
+@media (max-width:760px){.lhero{padding-bottom:0;height:calc(100svh - var(--ch,34px))}} /* Dec 1: offers start right after the landing on phones */
 .lhero>main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .lhero .hero{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-block:0}
 .lhero .hero>.wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(8px,2svh,32px)}
@@ -268,6 +268,14 @@ html.pa-intro .brand .logo{visibility:hidden}
 @keyframes paiDraw{to{stroke-dashoffset:0}}
 @keyframes paiSlide{0%{opacity:0}25%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#pai{display:none}}
+/* Dec 1 phone round: "Text Zach." and "handled." lead at the same big size, "Consider it" steps down; the tape underline pulls out last */
+.hw .tb{animation-delay:1.7s}
+@media (max-width:720px){
+  .hero .wrap h1{font-size:min(25.5vw,14svh,112px)}
+  .hero .wrap h1 br{display:none}
+  .hero .wrap h1 .l1,.hero .wrap h1 .l2{display:block}
+  .hero .wrap h1 .l2{font-size:.58em;line-height:1;margin:.1em 0 .06em}
+}
 </style>
 <div id="pai" aria-hidden="true"><div class="stage"><svg viewBox="0 0 1362 484" focusable="false">
 <defs>
@@ -326,7 +334,7 @@ html.pa-intro .brand .logo{visibility:hidden}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <h1 class="rv">Text Zach.<br>Consider it<br><span class="hw">handled<span class="run" aria-hidden="true"><span class="tb"></span></span><span class="dot" role="img" aria-label="."></span></span></h1>
+      <h1 class="rv"><span class="l1">Text Zach.</span><br><span class="l2">Consider it</span><br><span class="hw">handled<span class="run" aria-hidden="true"><span class="tb"></span></span><span class="dot" role="img" aria-label="."></span></span></h1>
       <div class="hero-row">
         <div class="rv" style="--d:.2s">
           <p class="lede">One text gets you a fast quote,<br>and often a visit the very next day.</p>
