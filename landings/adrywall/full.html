@@ -612,8 +612,12 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
       g.globalAlpha=.05+rnd()*.06;g.strokeStyle=rnd()<.5?'#FFFFFF':'#4A4036';g.lineWidth=.5+rnd()*.5;
       g.beginPath();g.moveTo(fx,fy);g.quadraticCurveTo(fx+Math.cos(an+.6)*ln*.5,fy+Math.sin(an+.6)*ln*.5,fx+Math.cos(an)*ln,fy+Math.sin(an)*ln);g.stroke();}
     g.globalAlpha=1;
-    /* Dec 1: two board joints, mirrored left and right, with the headline between them */
-    if(W>=640)[W*.1,W*.9].forEach(function(jx){
+    /* Dec 1: two board joints, mirrored the same distance either side of the headline */
+    var sj=[];if(W>=640){var hb=wall.parentNode.getBoundingClientRect(),hh=document.querySelector('.hero h1'),hc=W/2,hw=W*.18;
+      if(hh){var r=hh.getBoundingClientRect();if(r.width>0){hc=(r.left+r.right)/2-hb.left;hw=r.width/2;}}
+      var bw0=Math.max(70,W*.07),dj=Math.max(hw+bw0*1.3,W*.3);
+      sj=[hc-dj,hc+dj].map(function(x){return Math.max(bw0,Math.min(W-bw0,x));});}
+    sj.forEach(function(jx){
       var bw=Math.max(70,W*.07),jg=g.createLinearGradient(jx-bw,0,jx+bw,0);
       jg.addColorStop(0,'rgba(255,255,255,0)');jg.addColorStop(.3,'rgba(255,255,255,.12)');jg.addColorStop(.5,'rgba(255,255,255,.18)');jg.addColorStop(.7,'rgba(255,255,255,.12)');jg.addColorStop(1,'rgba(255,255,255,0)');
       g.fillStyle=jg;g.fillRect(jx-bw,0,2*bw,H);
