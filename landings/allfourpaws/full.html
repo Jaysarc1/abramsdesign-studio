@@ -54,7 +54,7 @@ a.brand .cm{height:clamp(56px,8svh,80px);width:auto}
 
 .stage{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:clamp(24px,4vw,72px);padding-block:clamp(8px,2svh,28px) clamp(20px,4svh,48px)}
 .copy{position:relative;z-index:3}
-h1{margin:0;font-family:var(--display);font-weight:400;color:var(--palm);font-size:min(8.6vw,15.4svh,148px);line-height:.9;letter-spacing:-.018em}
+h1{margin:0;font-family:var(--display);font-weight:400;color:var(--palm);font-size:min(9.4vw,16.6svh,168px);line-height:.9;letter-spacing:-.018em}
 h1 .l{display:block;opacity:0;transform:translateY(.28em);animation:rise 1.3s var(--ease) forwards}
 h1 .l:nth-child(2){animation-delay:.22s}
 h1 em{font-style:normal;color:var(--leaf-ink);position:relative;white-space:nowrap}
@@ -68,13 +68,13 @@ h1 em svg path{fill:none;stroke:var(--leaf);stroke-width:5;stroke-linecap:round;
 .proof span{font:500 12px/1.2 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 /* the post: a photo card underneath, the message card on top */
-.post{position:relative;justify-self:center;width:min(100%,760px,96svh);aspect-ratio:1.25;perspective:1400px}
+.post{position:relative;justify-self:center;width:min(100%,780px,84svh);aspect-ratio:1.12;perspective:1400px}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
 .card{position:absolute;border-radius:3px;box-shadow:0 1px 1px rgba(40,30,10,.12),0 18px 40px -16px rgba(40,30,10,.38),0 40px 80px -40px rgba(40,30,10,.3)}
-.photo{right:1%;top:0;width:47%;aspect-ratio:4/5.1;background:#FFFDF7;padding:3.6% 3.6% 0;display:flex;flex-direction:column;opacity:0;animation:photoIn 1.5s var(--ease) .35s forwards}
+.photo{right:1%;top:0;width:50%;aspect-ratio:4/5.1;background:#FFFDF7;padding:3.6% 3.6% 0;display:flex;flex-direction:column;opacity:0;animation:photoIn 1.5s var(--ease) .35s forwards}
 .photo img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 22%;filter:saturate(1.04) contrast(1.02)}
 .photo .cap{display:block;text-align:right;font:400 clamp(16px,3.6cqw,28px)/2.1 var(--hand);color:var(--ink-2);opacity:0}
-.msg{left:0;bottom:0;width:79%;aspect-ratio:3/2;container-type:inline-size;background:var(--paper);display:grid;grid-template-columns:1.22fr .78fr;padding:5.4% 4.6% 5% 5.4%;transform:rotate(-3.5deg) translateY(30%);opacity:0;animation:msgIn 1.6s var(--ease) .85s forwards;background-image:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.7),transparent 60%),linear-gradient(var(--paper),var(--paper-2))}
+.msg{left:0;bottom:0;width:76%;aspect-ratio:3/2;container-type:inline-size;background:var(--paper);display:grid;grid-template-columns:1.22fr .78fr;padding:5.4% 4.6% 5% 5.4%;transform:rotate(-3.5deg) translateY(30%);opacity:0;animation:msgIn 1.6s var(--ease) .85s forwards;background-image:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.7),transparent 60%),linear-gradient(var(--paper),var(--paper-2))}
 .msg::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(120,96,50,.025) 0 2px,transparent 2px 5px)}
 .note{position:relative;padding-right:7%;border-right:1px solid rgba(31,90,46,.28)}
 .kicker{font:700 max(12px,2cqw)/1 var(--type);letter-spacing:.3em;color:var(--palm);opacity:.75;text-transform:uppercase;margin:0 0 6%}
@@ -92,7 +92,7 @@ h1 em svg path{fill:none;stroke:var(--leaf);stroke-width:5;stroke-linecap:round;
 .addr .lines span{display:block;border-bottom:1px solid rgba(31,90,46,.32);font:400 max(13px,3.7cqw)/1.05 var(--hand);color:#2B3A6B;padding-left:4px;min-height:1.05em;opacity:0;animation:fade .8s ease forwards}
 .addr .lines span:nth-child(1){animation-delay:1.7s}.addr .lines span:nth-child(2){animation-delay:1.85s}.addr .lines span:nth-child(3){animation-delay:2s}
 /* stamp: perforated edge from a radial mask, her own Pyrenees inside */
-.stamp{position:absolute;top:0;right:0;width:52%;aspect-ratio:4/5;background:#fff;padding:6%;--p:radial-gradient(circle at 50% 50%,#000 58%,transparent 61%);-webkit-mask:radial-gradient(circle,transparent 3.2px,#000 3.6px) -5px -5px/10px 10px;mask:radial-gradient(circle,transparent 3.2px,#000 3.6px) -5px -5px/10px 10px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));transform:rotate(3deg) scale(1.35);opacity:0;animation:stampOn .7s cubic-bezier(.3,1.5,.5,1) 6.7s forwards}
+.stamp{position:absolute;top:0;right:0;width:52%;aspect-ratio:4/5;background:#fff;padding:6%;--p:radial-gradient(circle at 50% 50%,#000 58%,transparent 61%);-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 3.2px,#000 3.6px) -5px -5px/10px 10px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 3.2px,#000 3.6px) -5px -5px/10px 10px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));transform:rotate(3deg) scale(1.35);opacity:0;animation:stampOn .7s cubic-bezier(.3,1.5,.5,1) 6.7s forwards}
 .stamp .in{position:relative;width:100%;height:100%;overflow:hidden;background:#cfe3b4}
 .stamp img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .stamp b{position:absolute;left:7%;top:6%;font:700 max(12px,2.2cqw)/1 var(--type);color:#fff;letter-spacing:.08em;text-shadow:0 1px 2px rgba(0,0,0,.4)}
