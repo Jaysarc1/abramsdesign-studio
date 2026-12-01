@@ -259,7 +259,7 @@ body.walking .vet,body.walking .toast{bottom:calc(env(safe-area-inset-bottom,0px
   <aside class="side" id="side">
     <button class="fold" id="fold" type="button" aria-label="Fold the sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></button>
     <div class="sideIn">
-      <a class="mark" href="/aadfullsite/" aria-label="All About Dogs! Pet Sitting"><img src="logo-pink.webp" alt="All About Dogs!"></a>
+      <span class="mark" aria-label="All About Dogs! Pet Sitting"><img src="logo-pink.webp" alt="All About Dogs!"></span>
       <div class="sv">
         <div class="svh"><span class="lbl">Sound</span>
           <button class="snd" id="snd" type="button" aria-label="Mute" aria-pressed="false">
@@ -331,15 +331,11 @@ body.walking .vet,body.walking .toast{bottom:calc(env(safe-area-inset-bottom,0px
     <button class="go" id="again" type="button"><svg viewBox="0 0 24 24"><use href="#paw"/></svg>Walk again</button>
     <button class="ulink" id="toHome" type="button">Home</button>
   </div>
-  <div class="sandy">
-    <img src="sandy-circle.webp" alt="Sandy">
-    <div><p>Real walks, real sniffs. Sandy covers West Palm Beach.</p><a class="ulink" href="/aadfullsite/#book">Book Sandy</a></div>
-  </div>
 </section>
 
 <section class="sheet" id="pack" aria-label="The pack">
   <div class="in pad">
-    <p class="eyebrow"><svg viewBox="0 0 24 24"><use href="#paw"/></svg>Sandy's pack</p>
+    <p class="eyebrow"><svg viewBox="0 0 24 24"><use href="#paw"/></svg>The pack</p>
     <h2>Pick your pup.</h2>
     <div class="dogs" id="dogs"></div>
     <div class="collars">
@@ -381,7 +377,7 @@ const DOGS=[
  {id:'terrier',name:'Terrier Mix',short:'the Terrier',note:'Squirrel enemy number one',pace:3,nose:5,focus:1},
  {id:'mix',name:'Shepherd Mix',short:'the Shepherd Mix',note:'Happiest on a long loop',pace:4,nose:3,focus:3},
 ];
-const RANKS=[['Neighbor',0],['Dog Walker',150],['Pack Leader',450],['Top Dog',900],['Sandy Approved',1600]];
+const RANKS=[['Neighbor',0],['Dog Walker',150],['Pack Leader',450],['Top Dog',900],['Best in Show',1600]];
 const COLLARS=[['Rose','#d35778',0],['Marigold','#f0b23a',0],['Sky','#8db4d4',1],['Navy','#072942',2],['Mint','#79bfa3',2],['Coral','#e2897a',3],['Cream','#ffead1',4]];
 const CARE=[
  {k:'water',l:'Water',i:'<path d="M12 3.5c3.4 4.2 5.5 7.4 5.5 10.2A5.5 5.5 0 0 1 6.5 13.7C6.5 10.9 8.6 7.7 12 3.5z"/>'},
