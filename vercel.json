@@ -161,6 +161,16 @@
    "permanent": false
   },
   {
+   "source": "/poolsidepaws",
+   "destination": "/poolsidepaws/",
+   "permanent": false
+  },
+  {
+   "source": "/poolsidepawsfullsite",
+   "destination": "/poolsidepawsfullsite/",
+   "permanent": false
+  },
+  {
    "source": "/aadgame",
    "destination": "/aadgame/",
    "permanent": false
@@ -495,6 +505,22 @@
   {
    "source": "/uds/:f*",
    "destination": "/landings/uds/:f*"
+  },
+  {
+   "source": "/poolsidepaws/",
+   "destination": "/landings/poolsidepaws/"
+  },
+  {
+   "source": "/poolsidepaws/:f*",
+   "destination": "/landings/poolsidepaws/:f*"
+  },
+  {
+   "source": "/poolsidepawsfullsite/",
+   "destination": "/landings/poolsidepaws/full.html"
+  },
+  {
+   "source": "/poolsidepawsfullsite/:f*",
+   "destination": "/landings/poolsidepaws/:f*"
   },
   {
    "source": "/aadgame/",
@@ -1238,6 +1264,42 @@
   },
   {
    "source": "/uds",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolsidepaws/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolsidepaws",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolsidepawsfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/poolsidepawsfullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",
