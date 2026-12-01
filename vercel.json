@@ -199,6 +199,36 @@
    "source": "/bighossfullsite",
    "destination": "/bighossfullsite/",
    "permanent": false
+  },
+  {
+   "source": "/rodneys",
+   "destination": "/rodneys/",
+   "permanent": false
+  },
+  {
+   "source": "/rodneysfullsite",
+   "destination": "/rodneysfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/junkbuddiez",
+   "destination": "/junkbuddiez/",
+   "permanent": false
+  },
+  {
+   "source": "/junkbuddiezfullsite",
+   "destination": "/junkbuddiezfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/myhandylocksmith",
+   "destination": "/myhandylocksmith/",
+   "permanent": false
+  },
+  {
+   "source": "/myhandylocksmithfullsite",
+   "destination": "/myhandylocksmithfullsite/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -453,6 +483,54 @@
   {
    "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
    "destination": "https://ads-view-phi.vercel.app/$1"
+  },
+  {
+   "source": "/rodneys/",
+   "destination": "/landings/rodneys/"
+  },
+  {
+   "source": "/rodneys/:f*",
+   "destination": "/landings/rodneys/:f*"
+  },
+  {
+   "source": "/rodneysfullsite/",
+   "destination": "/landings/rodneys/full.html"
+  },
+  {
+   "source": "/rodneysfullsite/:f*",
+   "destination": "/landings/rodneys/:f*"
+  },
+  {
+   "source": "/junkbuddiez/",
+   "destination": "/landings/junkbuddiez/"
+  },
+  {
+   "source": "/junkbuddiez/:f*",
+   "destination": "/landings/junkbuddiez/:f*"
+  },
+  {
+   "source": "/junkbuddiezfullsite/",
+   "destination": "/landings/junkbuddiez/full.html"
+  },
+  {
+   "source": "/junkbuddiezfullsite/:f*",
+   "destination": "/landings/junkbuddiez/:f*"
+  },
+  {
+   "source": "/myhandylocksmith/",
+   "destination": "/landings/myhandylocksmith/"
+  },
+  {
+   "source": "/myhandylocksmith/:f*",
+   "destination": "/landings/myhandylocksmith/:f*"
+  },
+  {
+   "source": "/myhandylocksmithfullsite/",
+   "destination": "/landings/myhandylocksmith/full.html"
+  },
+  {
+   "source": "/myhandylocksmithfullsite/:f*",
+   "destination": "/landings/myhandylocksmith/:f*"
   }
  ],
  "headers": [
@@ -1104,6 +1182,114 @@
   },
   {
    "source": "/bighossfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneys/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneys",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneysfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/rodneysfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiez/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiez",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiezfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/junkbuddiezfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmith/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmith",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmithfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/myhandylocksmithfullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",

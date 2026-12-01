@@ -1,0 +1,481 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Junk Buddiez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600;700&family=Martian+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+<style>
+/* Layout: before and after. The hero is a garage you clear yourself by dragging,
+   then the four steps one customer described, a renovators' band, the daily hours as a
+   lit bar, and a "make your pile" list that writes the text to Abdo. */
+:root{
+  --paper:#FFFCF7; --lilac:#F3E9F8; --plum:#2A0E37; --plum-2:#4B2A5C; --plum-3:#7C6488;
+  --orange:#FF5A1F; --orange-2:#E24A12; --sun:#FFC83D;
+  --rule:rgba(42,14,55,.12);
+  --band:#FFE4D8; --band-ink:#5A1E07;
+  --display:'Archivo','Arial Black',Impact,sans-serif;
+  --body:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--plum);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.x{font-family:var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.01em}
+
+/* concept band (shared spec) */
+.credit{position:sticky;top:0;z-index:60;background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 9px) 0 9px;text-align:center;font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.credit a{text-decoration:underline;text-decoration-color:rgba(90,30,7,.35);text-underline-offset:3px}
+.credit .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px}
+
+/* header */
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark b{font:900 19px/.92 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase}
+.mark b i{font-style:normal;color:var(--orange)}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;font:600 16px/1 var(--body);color:var(--plum-2)}
+nav a:hover{color:var(--plum)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:16px 24px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .35s ease,background .35s ease,box-shadow .35s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-hot{background:var(--orange);color:#fff;box-shadow:0 10px 0 -4px var(--plum)}
+.btn-hot:hover{box-shadow:0 12px 0 -4px var(--plum)}
+.btn-ghost{border-color:var(--plum);color:var(--plum);background:none}
+nav .btn{padding:13px 18px}
+.menu-btn{display:none;background:none;border:2px solid var(--plum);color:var(--plum);border-radius:12px;padding:10px 14px;font:700 14px/1 var(--body)}
+.sheet{position:fixed;inset:0;z-index:80;background:var(--orange);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:max(24px,env(safe-area-inset-top,0px)) 24px}
+.sheet a{font:900 34px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;text-decoration:none}
+.sheet .btn{border-color:#fff;color:#fff;background:none;margin-top:10px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-block:40px 96px}
+.hero h1{font-size:clamp(54px,7.4vw,112px);line-height:.88;margin:0 0 26px;text-wrap:balance}
+.hero h1 span{display:block;color:var(--orange)}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:var(--plum-2);max-width:36ch;margin:0 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.proof{display:flex;gap:30px;flex-wrap:wrap;margin-top:42px}
+.proof div{display:grid;gap:2px}
+.proof b{font:900 30px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125}
+.proof span{font-size:14px;color:var(--plum-3);font-weight:600}
+
+.ba{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:6/5;background:var(--lilac);box-shadow:0 2px 0 var(--rule),0 40px 70px -40px rgba(42,14,55,.55);--x:62%;touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(42,14,55,.35);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:18px;font:800 13px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:12px;pointer-events:none}
+.ba .t-b{left:18px;background:var(--plum);color:#fff}
+.ba .t-a{right:18px;background:#fff;color:var(--plum)}
+
+/* sections */
+section{padding-block:110px}
+h2{font-size:clamp(42px,5.4vw,80px);line-height:.9;margin:0 0 24px;text-wrap:balance}
+.lede{font-size:clamp(18px,1.5vw,20px);color:var(--plum-2);max-width:56ch;margin:0}
+.head{display:grid;gap:4px;margin-bottom:58px}
+
+/* haul list */
+.haul{background:var(--plum);color:#fff;overflow:hidden}
+.haul .lede{color:rgba(255,255,255,.72)}
+.haul h2 span{color:var(--orange)}
+.rows{display:grid;border-top:2px solid rgba(255,255,255,.18)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:2px solid rgba(255,255,255,.18)}
+.row b{font-size:clamp(30px,4.6vw,64px);line-height:1}
+.row span{font-size:16px;color:rgba(255,255,255,.7);max-width:30ch;text-align:right}
+.row:hover b{color:var(--sun)}
+.row b{transition:color .5s}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--lilac);border-radius:24px;padding:30px 26px;display:grid;gap:14px;align-content:start;min-width:0;position:relative}
+.step::before{counter-increment:s;content:counter(s);font:900 74px/.8 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;color:var(--orange)}
+.step h3{font:900 26px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;margin:0}
+.step p{margin:0;color:var(--plum-2);font-size:16px}
+.step q{font:600 17px/1.4 var(--body);color:var(--plum);quotes:"\201C" "\201D"}
+.quotehead{display:flex;gap:16px;align-items:center;margin-top:46px;padding:22px 26px;border-radius:20px;border:2px dashed var(--rule)}
+.quotehead p{margin:0;font-size:16px;color:var(--plum-2)}
+.quotehead b{color:var(--plum)}
+
+/* renovators */
+.reno{background:var(--orange);color:#fff;position:relative;overflow:hidden}
+.reno-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:end}
+.reno blockquote{margin:0;font-size:clamp(34px,4.4vw,64px);line-height:.98}
+.reno blockquote::before{content:"\201C";display:block;font:900 140px/.6 var(--display);color:var(--plum);margin-bottom:14px}
+.reno cite{display:block;margin-top:26px;font:600 17px/1.3 var(--body);font-style:normal;color:rgba(255,255,255,.9)}
+.reno .side{background:var(--plum);border-radius:24px;padding:30px;display:grid;gap:16px}
+.reno .side b{font:900 26px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase}
+.reno .side p{margin:0;color:rgba(255,255,255,.78);font-size:16px}
+
+/* hours */
+.hours-card{background:var(--lilac);border-radius:28px;padding:40px;display:grid;gap:26px}
+.bar{position:relative;height:74px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 2px var(--rule)}
+.bar .open{position:absolute;top:0;bottom:0;left:calc(7/24*100%);width:calc(13/24*100%);background:var(--orange);display:flex;align-items:center;justify-content:center;color:#fff;font:900 20px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase}
+.bar .now{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--plum);border-radius:2px;transition:left 1.2s ease}
+.scale{display:flex;justify-content:space-between;font:400 12px/1 var(--mono);letter-spacing:.04em;color:var(--plum-3)}
+.status{display:flex;align-items:center;gap:12px;font:700 19px/1.3 var(--body)}
+.status i{width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none}
+
+/* reviews */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.quotes figure{margin:0;border-radius:24px;padding:30px;display:grid;gap:18px;align-content:space-between;background:#fff;box-shadow:0 0 0 2px var(--rule);min-width:0}
+.quotes figure:nth-child(2){background:var(--plum);color:#fff;box-shadow:none}
+.quotes figure:nth-child(4){background:var(--sun);box-shadow:none}
+.quotes blockquote{margin:0;font:700 22px/1.3 var(--body)}
+.quotes figcaption{font-size:15px;font-weight:600;opacity:.75}
+.stars{color:var(--orange);display:flex;gap:3px}
+.quotes figure:nth-child(4) .stars{color:var(--plum)}
+.score{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.score b{font:900 clamp(80px,10vw,140px)/.85 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125}
+.score span{font:600 18px/1.3 var(--body);color:var(--plum-2)}
+
+/* pile builder */
+.pile{background:var(--plum);color:#fff}
+.pile-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.pile h2 span{color:var(--orange)}
+.pile .lede{color:rgba(255,255,255,.74)}
+.num{font:900 clamp(44px,6vw,84px)/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;margin:30px 0 18px;user-select:all;font-variant-numeric:tabular-nums}
+.pile .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.facts{margin:34px 0 0;display:grid}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}
+.facts dt{font:400 12px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.facts dd{margin:0}
+.builder{background:#fff;color:var(--plum);border-radius:28px;padding:32px;display:grid;gap:22px}
+.builder h3{font:900 28px/1 var(--display);font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;margin:0}
+.items{display:flex;flex-wrap:wrap;gap:9px}
+.item{appearance:none;border:2px solid var(--rule);background:#fff;color:var(--plum);font:600 15px/1 var(--body);padding:12px 15px;border-radius:12px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.item[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-height:120px;justify-content:flex-start;padding:16px;border-radius:20px;background:var(--lilac)}
+.stack span{display:block;height:16px;border-radius:6px;background:var(--orange);animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+.stack span:nth-child(3n+2){background:var(--plum-2)}
+.stack span:nth-child(3n){background:var(--sun)}
+.stack em{font-style:normal;font-size:15px;color:var(--plum-3);margin:auto}
+@keyframes drop{from{transform:translateY(-30px)}to{transform:none}}
+.msg{background:var(--lilac);border-radius:18px 18px 18px 6px;padding:16px 18px;font-size:16px;line-height:1.5}
+.copied{font:400 12px/1.4 var(--mono);color:var(--plum-3);min-height:17px}
+
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:32px;font-size:15px;color:var(--plum-3)}
+
+/* reveals: visible at rest, settle into place */
+.rv{transition:transform 1.4s cubic-bezier(.16,.8,.24,1),opacity 1.4s ease}
+.js .rv:not(.in){transform:translateY(34px);opacity:.3}
+@media (prefers-reduced-motion:reduce){.rv,.js .rv:not(.in){transform:none;opacity:1;transition:none}.stack span{animation:none}html{scroll-behavior:auto}.bar .now{transition:none}}
+
+@media (max-width:1000px){
+  .hero .wrap,.reno-grid,.pile-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quotes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  nav{display:none}.menu-btn{display:inline-flex}
+  .hero .wrap{text-align:center;padding-block:28px 76px;gap:40px}
+  .hero p{margin-inline:auto}
+  .cta,.proof{justify-content:center}
+  section{padding-block:78px}
+  .head{text-align:center;justify-items:center}
+  .lede{margin-inline:auto}
+  .row{grid-template-columns:minmax(0,1fr);text-align:center;gap:8px}
+  .row span{text-align:center;margin:0 auto}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{text-align:center;justify-items:center}
+  .quotehead{flex-direction:column;text-align:center}
+  .reno-grid{text-align:center}
+  .hours-card{padding:28px 20px;text-align:center}
+  .status{justify-content:center}
+  .score{justify-content:center;text-align:center}
+  .quotes figure{text-align:center}
+  .stars{justify-content:center}
+  .pile-grid>div:first-child{text-align:center}
+  .pile-grid>div:first-child .cta{justify-content:center}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:4px;text-align:center}
+  .builder{padding:26px 20px;text-align:center}
+  .items{justify-content:center}
+  footer .wrap{justify-content:center;text-align:center}
+}
+
+/* Dec 1: sound credit (CC BY 4.0) */
+footer .snd-credit{display:block;padding-top:0;padding-bottom:28px;margin-top:-16px;font:500 12px/1.5 var(--body);color:var(--plum-3)}
+@media (max-width:760px){footer .snd-credit{text-align:center}}
+</style>
+
+<div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="The Junk Buddiez, home">
+      <svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><rect x="1" y="6" width="27" height="19" rx="3" fill="#FF5A1F"/><path d="M28 12h9l7 7v6H28z" fill="#2A0E37"/><circle cx="10" cy="28" r="5" fill="#2A0E37" stroke="#FFFCF7" stroke-width="2"/><circle cx="36" cy="28" r="5" fill="#2A0E37" stroke="#FFFCF7" stroke-width="2"/><path d="M6 6l4-5 6 5M15 6l5-4 5 4" fill="none" stroke="#2A0E37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>The Junk<br><i>Buddiez</i></b>
+    </a>
+    <nav aria-label="Main">
+      <a href="#haul">What we take</a>
+      <a href="#how">How it goes</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#haul">What we take</a><a href="#how">How it goes</a><a href="#reviews">Reviews</a><a href="#pile">Get it gone</a>
+  <button class="btn" id="menuClose" type="button">Close</button>
+</div>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="rv in">
+      <h1 class="x">Point and <span>it's gone.</span></h1>
+      <div class="proof">
+        <div><b>5.0</b><span>53 Google reviews</span></div>
+        <div><b>7&ndash;8</b><span>Open 7 AM to 8 PM daily</span></div>
+        <div><b>Swept</b><span>Down to the driveway dirt</span></div>
+      </div>
+    </div>
+    <div class="ba rv in" id="ba">
+      <svg class="after" viewBox="0 0 600 500" role="img" aria-label="The same garage after: empty, swept clean, a broom leaning on the wall">
+        <rect width="600" height="500" fill="#F3E9F8"/>
+        <path d="M0 330h600v170H0z" fill="#E6D6EE"/>
+        <path d="M60 330V70h480v260" fill="none" stroke="#D2BEDD" stroke-width="8"/>
+        <g stroke="#D2BEDD" stroke-width="3"><path d="M60 120h480M60 170h480M60 220h480M60 270h480"/></g>
+        <path d="M0 330L60 300M600 330l-60-30" stroke="#D2BEDD" stroke-width="6"/>
+        <ellipse cx="300" cy="420" rx="220" ry="26" fill="#FFFCF7" opacity=".7"/>
+        <g transform="translate(470 210) rotate(10)"><rect x="-4" y="0" width="8" height="190" rx="4" fill="#4B2A5C"/><path d="M-30 186h60l10 34h-80z" fill="#FF5A1F"/><path d="M-26 220v14M-12 220v16M2 220v16M16 220v16M30 220v14" stroke="#E24A12" stroke-width="4" stroke-linecap="round"/></g>
+        <g fill="#FF5A1F"><path d="M180 382l6-14 6 14 14 6-14 6-6 14-6-14-14-6z"/><path d="M330 360l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/><path d="M262 432l3-8 3 8 8 3-8 3-3 8-3-8-8-3z"/></g>
+      </svg>
+      <svg class="before" viewBox="0 0 600 500" role="img" aria-label="A garage before: stacked boxes, an old couch, a mattress and renovation debris">
+        <rect width="600" height="500" fill="#D9C7E3"/>
+        <path d="M0 330h600v170H0z" fill="#C4ADD1"/>
+        <path d="M60 330V70h480v260" fill="none" stroke="#B49BC3" stroke-width="8"/>
+        <g stroke="#B49BC3" stroke-width="3"><path d="M60 120h480M60 170h480M60 220h480M60 270h480"/></g>
+        <rect x="70" y="150" width="120" height="250" rx="10" fill="#4B2A5C" transform="rotate(-8 130 275)"/>
+        <path d="M80 200h100M80 250h100M80 300h100" stroke="#2A0E37" stroke-width="4" transform="rotate(-8 130 275)"/>
+        <rect x="170" y="270" width="110" height="80" rx="6" fill="#FFC83D"/><rect x="190" y="210" width="80" height="62" rx="6" fill="#FFD76E"/><rect x="200" y="160" width="62" height="52" rx="6" fill="#FFC83D"/>
+        <path d="M170 300h110M190 236h80" stroke="#E0A92A" stroke-width="4"/>
+        <path d="M280 300c0-24 18-36 40-36h150c22 0 40 12 40 36v70H280z" fill="#FF5A1F"/>
+        <rect x="270" y="330" width="250" height="56" rx="14" fill="#E24A12"/><rect x="262" y="300" width="36" height="86" rx="14" fill="#C93E0D"/><rect x="494" y="300" width="36" height="86" rx="14" fill="#C93E0D"/>
+        <g transform="translate(330 140) rotate(14)"><rect width="170" height="34" rx="6" fill="#B08A5A"/><rect y="40" width="150" height="30" rx="6" fill="#9C7646"/><rect x="20" y="-34" width="140" height="28" rx="6" fill="#C49A63"/></g>
+        <path d="M80 430l40-30 30 26 40-36 30 34 60-22 20 28 80-30 30 30 60-16 40 22" fill="none" stroke="#2A0E37" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#7C6488"><circle cx="140" cy="452" r="9"/><circle cx="300" cy="460" r="12"/><circle cx="420" cy="448" r="8"/><circle cx="520" cy="462" r="10"/><rect x="200" y="440" width="34" height="16" rx="4" transform="rotate(-18 217 448)"/></g>
+      </svg>
+      <span class="tag t-b">Before</span><span class="tag t-a">After</span>
+      <div class="line"></div>
+      <div class="knob" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M10 3L3 10l7 7M20 3l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <input type="range" min="4" max="96" value="62" id="baRange" aria-label="Drag to compare the garage before and after">
+    </div>
+  </div>
+</section>
+
+<section class="haul" id="haul">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="x">If it's in the way, <span>it's on the truck.</span></h2>
+      <p class="lede">The full name on the truck is junk removal and demolition. Renovators and homeowners call the same number.</p>
+    </div>
+    <div class="rows">
+      <div class="row rv"><b class="x">Construction cleanup</b><span>Start to finish, until the site is clean.</span></div>
+      <div class="row rv"><b class="x">Kitchen tear-outs</b><span>Cabinets, counters and the mess they leave.</span></div>
+      <div class="row rv"><b class="x">Renovation debris</b><span>Whatever the remodel leaves behind.</span></div>
+      <div class="row rv"><b class="x">Demolition</b><span>Taken down, then taken away.</span></div>
+      <div class="row rv"><b class="x">Household junk</b><span>The garage, the shed, the spare room.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="x">How it goes, in a customer's words</h2>
+      <p class="lede">One five-star review walked through the whole job. Here it is, step by step.</p>
+    </div>
+    <div class="steps">
+      <article class="step rv"><h3>The first call</h3><p>Your first call is with Abdo himself. Tell him what's going and where it is.</p></article>
+      <article class="step rv"><h3>The price</h3><p>You get the price before the truck is booked.</p><q>The price surprised me in a good way!</q></article>
+      <article class="step rv"><h3>The schedule</h3><p>A time that works for you. One kitchen renovation got same-day service.</p></article>
+      <article class="step rv"><h3>The sweep</h3><p>Everything hauled, then the crew cleans up behind the pile.</p><q>Even down to sweeping the dirt left behind on the driveway.</q></article>
+    </div>
+    <div class="quotehead rv">
+      <p><b>&ldquo;From the initial phone call with Abdo, to pricing, to scheduling.&rdquo;</b> Abighail, after a kitchen renovation haul-away</p>
+    </div>
+  </div>
+</section>
+
+<section class="reno">
+  <div class="wrap reno-grid">
+    <div class="rv">
+      <blockquote class="x">The only company that worked tirelessly from start to finish cleaning our construction.</blockquote>
+      <cite>Karina, Deco Dreams by Karina</cite>
+    </div>
+    <div class="side rv">
+      <b>Built for renovators</b>
+      <p>Karina's team now plans to call The Junk Buddiez for every renovation, at what she called a reasonable price.</p>
+      <a class="btn btn-hot" href="#pile" style="box-shadow:none;background:#fff;color:var(--plum)">Book a site cleanup</a>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="x">Open every day, 7 to 8</h2>
+      <p class="lede">Weekends included.</p>
+    </div>
+    <div class="hours-card rv">
+      <div class="status" id="status"><i></i><span>Open every day, 7 AM to 8 PM</span></div>
+      <div>
+        <div class="bar" aria-hidden="true"><div class="open">Open</div><div class="now" id="now" style="left:50%"></div></div>
+        <div class="scale" aria-hidden="true" style="margin-top:12px"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="score"><b>5.0</b><span>53 reviews on Google.<br>Every single one five stars.</span></div>
+    </div>
+    <div class="quotes">
+      <figure class="rv"><div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;The price surprised me in a good way!&rdquo;</blockquote><figcaption>Arslan A.</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Even down to sweeping the dirt left behind on the driveway.&rdquo;</blockquote><figcaption>Abighail</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Great work, I'm glad I recommended him.&rdquo;</blockquote><figcaption>Devina V. K.</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Freed me from a big problem.&rdquo;</blockquote><figcaption>Maira L.</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Worked tirelessly from start to finish.&rdquo;</blockquote><figcaption>Karina, Deco Dreams by Karina</figcaption></figure>
+      <figure class="rv"><div class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;From the initial phone call with Abdo, to pricing, to scheduling.&rdquo;</blockquote><figcaption>Abighail</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pile" id="pile">
+  <div class="wrap pile-grid">
+    <div class="rv">
+      <h2 class="x">Tell Abdo <span>what's going.</span></h2>
+      <p class="lede">Tap what's in the pile and we'll write the text for you. Send it, get a price, pick a time.</p>
+      <div class="num" id="num">(561) 975-1705</div>
+      <div class="cta">
+        <button class="btn btn-hot" type="button" id="copyNum" style="box-shadow:none">Copy number</button>
+        <a class="btn btn-ghost" href="sms:+15619751705">Open messages</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Hours</dt><dd>Every day, 7 AM to 8 PM</dd></div>
+        <div><dt>Ask for</dt><dd>Abdo</dd></div>
+        <div><dt>Takes</dt><dd>Junk removal, demolition and construction cleanup</dd></div>
+      </dl>
+    </div>
+    <form class="builder rv" id="builder" autocomplete="off">
+      <h3>Build your pile</h3>
+      <div class="items" id="items" role="group" aria-label="What needs to go">
+        <button class="item" type="button" aria-pressed="false">Couch</button>
+        <button class="item" type="button" aria-pressed="false">Mattress</button>
+        <button class="item" type="button" aria-pressed="false">Old cabinets</button>
+        <button class="item" type="button" aria-pressed="false">Appliances</button>
+        <button class="item" type="button" aria-pressed="false">Boxes</button>
+        <button class="item" type="button" aria-pressed="false">Construction debris</button>
+        <button class="item" type="button" aria-pressed="false">Yard waste</button>
+        <button class="item" type="button" aria-pressed="false">A whole garage</button>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"><em>Your pile shows up here</em></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <button class="btn btn-hot" type="submit" style="box-shadow:none">Copy message</button>
+      <div class="copied" id="copied"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>The Junk Buddiez · Junk Removal and Demolition</span><span>5.0 on Google · 53 reviews</span></div>
+  <small class="wrap snd-credit">Sound effects from the Oculus Audio Pack by Meta, licensed under CC BY 4.0.</small>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  /* before / after */
+  var ba=document.getElementById("ba"), range=document.getElementById("baRange");
+  function setX(v){ ba.style.setProperty("--x", v+"%"); }
+  range.addEventListener("input",function(){ setX(range.value); });
+  var reduce=false; try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  if(!reduce){
+    var t0=null, from=88, to=50, dur=3600, touched=false;
+    range.addEventListener("pointerdown",function(){touched=true;});
+    range.addEventListener("keydown",function(){touched=true;});
+    setTimeout(function(){
+      function step(ts){
+        if(touched) return;
+        if(!t0) t0=ts;
+        var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3), v=from+(to-from)*e;
+        setX(v); range.value=Math.round(v);
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    },900);
+  }
+
+  /* reveals */
+  var els=[].slice.call(document.querySelectorAll(".rv:not(.in)"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -12% 0px",threshold:.08});
+    els.forEach(function(el,i){ el.style.transitionDelay=(i%4)*0.16+"s"; io.observe(el); });
+  } else { els.forEach(function(el){el.classList.add("in");}); }
+
+  /* menu */
+  var sheet=document.getElementById("sheet"), open=document.getElementById("menuOpen");
+  function setMenu(on){ sheet.hidden=!on; open.setAttribute("aria-expanded",on?"true":"false"); document.body.style.overflow=on?"hidden":""; }
+  open.addEventListener("click",function(){setMenu(true);});
+  document.getElementById("menuClose").addEventListener("click",function(){setMenu(false);});
+  sheet.addEventListener("click",function(e){ if(e.target.tagName==="A") setMenu(false); });
+
+  /* hours: now marker in Eastern time */
+  try{
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+    var hh=0,mm=0; parts.forEach(function(p){ if(p.type==="hour") hh=+p.value; if(p.type==="minute") mm=+p.value; });
+    var frac=(hh+mm/60)/24;
+    document.getElementById("now").style.left=(frac*100)+"%";
+    var isOpen=hh>=7&&hh<20;
+    document.querySelector("#status span").textContent=isOpen?"Open now · until 8 PM":"Closed now · opens at 7 AM";
+    if(!isOpen) document.querySelector("#status i").style.background="var(--plum-3)";
+  }catch(e){}
+
+  /* copy */
+  function sel(node){ try{var r=document.createRange();r.selectNodeContents(node);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){} }
+  function copy(text,node,done){
+    try{ navigator.clipboard.writeText(text).then(function(){done(true);},function(){sel(node);done(false);}); }
+    catch(e){ sel(node); done(false); }
+  }
+  var numBtn=document.getElementById("copyNum");
+  numBtn.addEventListener("click",function(){ copy("(561) 975-1705",document.getElementById("num"),function(){ numBtn.textContent="Copied"; setTimeout(function(){numBtn.textContent="Copy number";},1600); }); });
+
+  /* pile */
+  var items=document.getElementById("items"), stack=document.getElementById("stack"), msg=document.getElementById("msg"), note=document.getElementById("copied");
+  function picked(){ return [].slice.call(items.querySelectorAll('[aria-pressed="true"]')).map(function(b){return b.textContent.toLowerCase();}); }
+  function list(a){ if(a.length<2) return a.join(""); return a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+  function draw(){
+    var a=picked();
+    stack.textContent="";
+    if(!a.length){ var em=document.createElement("em"); em.textContent="Your pile shows up here"; stack.appendChild(em); }
+    a.forEach(function(name,i){
+      var s=document.createElement("span");
+      var w=[78,62,70,54,84,66,58,74][(name.length+i)%8];
+      s.style.width=w+"%"; s.style.animationDelay=(i*0.06)+"s";
+      stack.appendChild(s);
+    });
+    msg.textContent = a.length ? "Hi Abdo, I need some junk hauled: "+list(a)+". Could you send me a price and the soonest time you have?" : "Hi Abdo, I've got some junk that needs to go. Could you send me a price and the soonest time you have?";
+  }
+  items.addEventListener("click",function(e){
+    var b=e.target.closest(".item"); if(!b) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true"?"false":"true");
+    draw();
+  });
+  document.getElementById("builder").addEventListener("submit",function(e){
+    e.preventDefault();
+    copy(msg.textContent,msg,function(ok){ note.textContent= ok ? "Copied. Paste it into a text to (561) 975-1705." : "Selected. Copy it from here."; });
+  });
+  draw();
+})();
+</script>
+
+</body></html>
