@@ -460,7 +460,7 @@ img.sandy-av.sandy-circ,.sandy-kiss{border-color:var(--logo-navy)}
 (()=>{
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // hero film: sound on the first tap, mute toggle kept
-  const v=document.getElementById('film'),sb=document.getElementById('sound');v.volume=.5;
+  const v=document.getElementById('film'),sb=document.getElementById('sound');v.volume=.175;
   const setSound=on=>{v.muted=!on;sb.setAttribute('aria-pressed',on?'true':'false');if(on&&v.paused&&!v.ended)v.play().catch(()=>{});window.dogMusic&&window.dogMusic(on)};
   if(rm){v.removeAttribute('autoplay');v.pause()}
   // sound turns on at the end of the first tap (touchend/click), which phones accept as a real tap; turning it on at the press could make the browser pause the film
@@ -613,7 +613,7 @@ function play(){const ahead=ctx.currentTime+1.2;while(next<ahead){const [b,c]=CH
  for(let k=0;k<2;k++)if(Math.random()<.55)key(MEL[Math.floor(Math.random()*MEL.length)],t+BEAT*(1+k*3+Math.floor(Math.random()*2)),BEAT*3,.045);
  next+=BEAT*8;bar++}}
 function start(){if(!ctx){ctx=new AC();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;out=ctx.createGain();out.gain.value=0;out.connect(lp);lp.connect(ctx.destination);
-  const fv=document.getElementById('film');if(fv){fv.volume=.5;if(fv.volume>.9){try{const fs=ctx.createMediaElementSource(fv),fg=ctx.createGain();fg.gain.value=.5;fs.connect(fg);fg.connect(ctx.destination)}catch(e){}}}}
+  const fv=document.getElementById('film');if(fv){fv.volume=.175;if(fv.volume>.9){try{const fs=ctx.createMediaElementSource(fv),fg=ctx.createGain();fg.gain.value=.175;fs.connect(fg);fg.connect(ctx.destination)}catch(e){}}}}
  ctx.resume&&ctx.resume();const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(LVL,t+3);
  if(MUSIC&&!timer){next=Math.max(next,ctx.currentTime+.1);timer=setInterval(play,400);play()}}
 function stop(){if(!ctx)return;const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.8);
