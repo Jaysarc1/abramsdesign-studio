@@ -93,10 +93,11 @@
     var left = v.duration - v.currentTime;
     v.volume = Math.max(0, Math.min(1, left / 3));
   });
-  // spray squirts and glass-cleaning squeaks, heard only once the visitor has turned the sound on
+  // spray squirts and glass-cleaning squeaks, heard only once the visitor has turned the sound on;
+  // kept subtle: highs softened and the level cut 60% (Dec 1)
   function sfx(k, vol) {
     if (v.muted || !AC || !BUF[k]) return;
-    try { var src = AC.createBufferSource(), g = AC.createGain(); g.gain.value = vol; src.buffer = BUF[k]; src.connect(g); g.connect(AC.destination); src.start(); } catch (e) {}
+    try { var src = AC.createBufferSource(), g = AC.createGain(), lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; lp.Q.value = 0.5; g.gain.value = vol * 0.4; src.buffer = BUF[k]; src.connect(lp); lp.connect(g); g.connect(AC.destination); src.start(); } catch (e) {}
   }
   v.addEventListener("ended", start);
   v.addEventListener("timeupdate", function () { if (v.duration && v.currentTime >= v.duration - 0.03) start(); });
