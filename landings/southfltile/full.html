@@ -77,6 +77,9 @@ a{color:inherit}
 .land-body{display:flex;flex-direction:column;padding-bottom:clamp(24px,3vw,40px)}
 .lockup{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1280/612;background:var(--slab);overflow:hidden;border-radius:12px}
 .lockup video{display:block;width:100%;height:100%;object-fit:cover}
+/* Dec 1: the sound icon sits in the window's top right corner */
+.lockup .snd{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:12px;border:1px solid color-mix(in srgb,var(--deep-ink) 22%,transparent);background:color-mix(in srgb,var(--deep) 62%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--deep-ink);cursor:pointer}
+.snd .x{display:none}.snd[aria-pressed="true"] .wave{display:none}.snd[aria-pressed="true"] .x{display:inline}
 .lockup-text{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(48px,9vw,132px);line-height:.92;letter-spacing:-.025em;text-align:center;text-transform:uppercase;color:var(--glaze)}
 .landing.tiled .lockup-text{visibility:hidden}
 .slab{width:100%;max-width:1100px;margin:0 auto;background:transparent;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.6vw,56px);align-items:center;padding:clamp(28px,3.2vw,44px) 0 0}
@@ -243,7 +246,7 @@ footer{padding-block:40px 56px}
   </header>
 
   <div class="wrap land-body">
-    <div class="lockup" id="lockup"><video id="floor" src="south-fl-tile.mp4" poster="south-fl-tile.jpg" autoplay muted loop playsinline preload="auto" aria-label="Hands sponging a green and cream mosaic that spells South FL. Tile"></video></div>
+    <div class="lockup" id="lockup"><video id="floor" src="south-fl-tile.mp4" poster="south-fl-tile.jpg" autoplay muted loop playsinline preload="auto" aria-label="Hands sponging a green and cream mosaic that spells South FL. Tile"></video><button class="snd" id="snd" type="button" aria-label="Sound" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 7h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="wave" d="M12 6.2a4 4 0 0 1 0 5.6M14 4.3a6.6 6.6 0 0 1 0 9.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="x" d="M12 6.5l4 5M16 6.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
     <div class="slab" id="slab">
       <div class="slab-main">
         <h1>One man handles<br> <em>everything.</em></h1>
@@ -509,4 +512,63 @@ footer{padding-block:40px 56px}
 *{-webkit-tap-highlight-color:transparent}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
+<script>
+/* Dec 1: the floor gets its own sound from the visitor's first tap: a wet sponge on every stroke of the hand, kept in step with the video, over a soft warm pad. A sound icon sits in the window's corner */
+(function(){
+  var v=document.getElementById('floor'),btn=document.getElementById('snd');if(!v||!btn)return;
+  var AC=null,MG=null,NB=null,on=false,muted=false,tapDone=false,unlockedAt=0,lastV=-1,padT=0;
+  /* the hand's strokes in the 3.2 s loop: [start, length, strength], read from the video's motion */
+  var ST=[[.05,.5,.6],[.62,.72,.7],[1.38,.5,.9],[1.85,.5,1],[2.86,.34,.5]];
+  function init(){
+    try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
+    MG=AC.createGain();MG.gain.value=.8;MG.connect(AC.destination);
+    var n=AC.sampleRate*2;NB=AC.createBuffer(1,n,AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+  }
+  function swish(t,dur,k){
+    var s=AC.createBufferSource();s.buffer=NB;s.loop=true;
+    var bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(1700,t+dur*.6);bp.frequency.linearRampToValueAtTime(1100,t+dur);
+    var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+    var g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.34*k,t+dur*.22);g.gain.setValueAtTime(.34*k,t+dur*.55);g.gain.linearRampToValueAtTime(0,t+dur);
+    /* a little wet chatter in the stroke */
+    var o=AC.createOscillator(),og=AC.createGain();o.frequency.value=17+Math.random()*6;og.gain.value=.09*k;o.connect(og);og.connect(g.gain);
+    s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(MG);s.start(t,Math.random()*1.5);s.stop(t+dur+.05);o.start(t);o.stop(t+dur+.05);
+  }
+  /* a soft pad: two warm chords, eight seconds each */
+  var CH=[[130.81,196,246.94,329.63],[110,164.81,246.94,293.66]];
+  function pad(t,ci){
+    var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(MG);
+    CH[ci].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;o.detune.value=(i%2?4:-4);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+2.6);g.gain.setValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+8.6);
+      o.connect(g);g.connect(lp);o.start(t);o.stop(t+8.7);});
+  }
+  var ci=0;
+  function tick(){
+    if(!on)return;
+    if(AC.currentTime>padT-1){pad(Math.max(AC.currentTime,padT),ci);padT=Math.max(AC.currentTime,padT)+8;ci=1-ci;}
+    var ct=v.currentTime||0;
+    if(lastV>=0&&!v.paused){ST.forEach(function(s){var hit=(lastV<s[0]&&ct>=s[0])||(ct<lastV&&(s[0]>lastV||ct>=s[0]));if(hit&&!muted)swish(AC.currentTime+.01,s[1],s[2]);});}
+    lastV=ct;requestAnimationFrame(tick);
+  }
+  function show(){btn.setAttribute('aria-pressed',muted||!on?'true':'false');}
+  var TAPS=['pointerdown','pointerup','touchend','click','keydown'];
+  function firstTap(){
+    if(tapDone)return;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+    if(!AC)init();if(!AC)return;
+    function go(){
+      if(tapDone||AC.state!=='running')return;tapDone=true;unlockedAt=Date.now();
+      TAPS.forEach(function(n){window.removeEventListener(n,firstTap,true);});
+      on=true;padT=AC.currentTime+.1;lastV=v.currentTime||0;show();requestAnimationFrame(tick);
+    }
+    try{var p=AC.resume();if(p&&p.then)p.then(go,function(){});}catch(e){}
+    go();
+  }
+  TAPS.forEach(function(n){window.addEventListener(n,firstTap,true);});
+  btn.addEventListener('click',function(){
+    if(!tapDone||Date.now()-unlockedAt<700)return;
+    muted=!muted;MG.gain.setTargetAtTime(muted?0:.8,AC.currentTime,.05);show();
+  });
+  show();
+})();
+</script>
 </body></html>
