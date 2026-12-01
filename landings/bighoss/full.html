@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
 <style>
-/* Layout: a weld bead is laid under the name and cools through real heat-tint colors; the rest reads like a shop cut list. */
+/* Layout: the welding video sits in a framed opening over diamond plate; the rest reads like a shop cut list. */
 :root{
   --steel:#161b20;    /* mill scale */
   --steel-2:#1e252c;
@@ -146,7 +146,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 @media (max-width:420px){.tint span{display:none}}
 @media (prefers-reduced-motion:reduce){[data-r]{transition:none}}
 
-/* v2 presence: a forged mark centered over the shop, diamond plate underfoot, a weld seam laid along the foot of the video, embers rising off it */
+/* v2 presence: a forged mark centered over the shop, diamond plate underfoot, embers rising off the foot of the video */
 .forge:not(.lhero){position:relative}
 .forge{isolation:isolate}
 .forge::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -174,11 +174,10 @@ nav.bh-nav .open24 i{width:7px;height:7px;border-radius:50%;background:#62d38a;b
 header.hero{padding:0 0 clamp(20px,3.2vh,34px)}
 .hero-vid{height:clamp(300px,calc(100svh - 352px),760px)}
 .vshade{position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:linear-gradient(180deg,rgba(22,27,32,.55) 0,rgba(22,27,32,0) 16%,rgba(22,27,32,0) 66%,rgba(22,27,32,.78) 100%),
+  background:linear-gradient(180deg,rgba(22,27,32,.55) 0,rgba(22,27,32,0) 16%,rgba(22,27,32,0) 80%,rgba(22,27,32,.7) 100%),
   radial-gradient(ellipse 85% 90% at 50% 46%,rgba(12,14,17,0) 58%,rgba(12,14,17,.55) 100%)}
 .snd{z-index:3}
 #fx{position:absolute;left:0;top:0;width:100%;z-index:2;pointer-events:none}
-.seam{height:18px}
 .hero h1.hl{margin:clamp(10px,1.8vh,20px) 0 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,4.6vw,74px);line-height:.9;letter-spacing:.012em;color:var(--chalk);text-wrap:balance}
 .hero h1.hl em{font-style:normal;background:linear-gradient(90deg,#fffaf0 0%,#ffe7b0 16%,#ffc56e 33%,#ff9a3c 52%,#f0873a 70%,#ffab55 85%,#ff9a3c 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,50,.28))}
 header.hero p.say{margin-top:clamp(10px,1.6vh,16px);font-size:clamp(16px,1.3vw,19px);color:#cfc9bd}
@@ -199,6 +198,12 @@ header.hero p.say{animation:bh-rise 1.4s cubic-bezier(.2,.7,.1,1) 1.85s both}
   header.hero p.say{margin-top:12px;font-size:clamp(14px,3.9vw,17px);max-width:34ch}
 }
 @media (prefers-reduced-motion:reduce){.bh-nav .logo,.bh-nav ul,.hero h1.hl,.hero h1.hl em,header.hero p.say{animation:none}}
+
+/* v3: the video sits in a framed opening sized so the whole sign stays in view */
+.hero-media{--vh:clamp(280px,calc(100svh - 318px),760px);width:min(calc(100% - 48px),calc(var(--vh) * 2.2));margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(235,229,216,.12),0 30px 80px -34px rgba(0,0,0,.85)}
+.hero-media .hero-vid{height:var(--vh)}
+@media (min-width:1000px){header.hero p.say{max-width:none;white-space:nowrap}}
+@media (max-width:760px){.hero-media{width:100%;border-radius:0;box-shadow:none}.hero-media .hero-vid{height:calc(100vw / 1.45)}}
 </style>
 
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
@@ -225,7 +230,6 @@ header.hero p.say{animation:bh-rise 1.4s cubic-bezier(.2,.7,.1,1) 1.85s both}
     <div class="vshade" aria-hidden="true"></div>
     <button class="snd off" id="snd" type="button" aria-label="Turn sound on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   </div>
-  <div class="seam" aria-hidden="true"></div>
   <div class="wrap">
     <h1 class="hl">Broken metal, <em>fixed for good.</em></h1>
     <p class="say">Welding, repair and custom fabrication: gates, equipment, stairs and any other metals that came apart.</p>
@@ -234,54 +238,29 @@ header.hero p.say{animation:bh-rise 1.4s cubic-bezier(.2,.7,.1,1) 1.85s both}
 </div>
 <script>(()=>{const v=document.querySelector('.hero-vid'),b=document.getElementById('snd');if(!v||!b)return;let on=false;function set(s){on=s;v.muted=!s;b.classList.toggle('off',!s);b.setAttribute('aria-pressed',String(!s));b.setAttribute('aria-label',s?'Mute sound':'Turn sound on');if(s&&v.ended){v.currentTime=0;v.play().catch(()=>{})}}const first=e=>{removeEventListener('pointerdown',first,true);if(e.target.closest&&e.target.closest('#snd'))return;set(true)};addEventListener('pointerdown',first,true);b.addEventListener('click',()=>set(!on))})();</script>
 <script>
-/* weld seam along the foot of the video: dimes laid left to right, cooling through heat tint; embers drift up off it */
+/* embers drift up off the foot of the video */
 (()=>{const F=document.querySelector('.forge'),cv=document.getElementById('fx'),vid=document.querySelector('.hero-vid');if(!F||!cv||!vid)return;
 const ctx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DELAY=700,DUR=3400,COOL=2400,STEP=7;
-const temp=[[0,[255,250,235]],[.08,[255,214,120]],[.22,[255,140,50]],[.42,[190,60,30]],[.6,[150,110,70]],[.75,[110,85,120]],[.88,[70,90,130]],[1,[150,152,150]]];
-function col(a){for(let i=1;i<temp.length;i++){if(a<=temp[i][0]){const[p0,c0]=temp[i-1],[p1,c1]=temp[i];const k=(a-p0)/(p1-p0);return c0.map((v,j)=>Math.round(v+(c1[j]-v)*k))}}return temp[temp.length-1][1]}
-let W,H,dpr,sy,dimes=[],sparks=[],embers=[],t0=null,cache=null,live=true,raf=0;
-function size(){dpr=Math.min(2,devicePixelRatio||1);const r=F.getBoundingClientRect(),v=vid.getBoundingClientRect();W=r.width;sy=v.bottom-r.top;H=Math.ceil(sy+40);
-  cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  dimes=[];for(let x=-4;x<W+8;x+=STEP)dimes.push(x);cache=null;F.style.setProperty('--glow-y',Math.round(sy/r.height*100)+'%')}
-function band(x0,x1,a){const g=ctx.createLinearGradient(0,sy-17,0,sy+17);
-  [[0,'rgba(63,111,176,0)'],[.16,'rgba(63,111,176,.7)'],[.3,'rgba(110,74,142,.78)'],[.4,'rgba(176,112,58,.85)'],[.5,'rgba(217,179,107,.9)'],[.6,'rgba(176,112,58,.85)'],[.7,'rgba(110,74,142,.78)'],[.84,'rgba(63,111,176,.7)'],[1,'rgba(63,111,176,0)']].forEach(([o,c])=>g.addColorStop(o,c));
-  ctx.save();ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x0,sy-17,x1-x0,34);ctx.restore()}
-function dime(x,age){const[r,g,b]=col(age);const grd=ctx.createRadialGradient(x-2,sy-3,.5,x,sy,9);
-  grd.addColorStop(0,`rgb(${Math.min(255,r+70)},${Math.min(255,g+70)},${Math.min(255,b+70)})`);grd.addColorStop(1,`rgb(${r},${g},${b})`);
-  ctx.beginPath();ctx.ellipse(x,sy,5,8,0,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
-  ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(x+1.6,sy,5,8,0,-1.2,1.2);ctx.stroke();
-  if(age<.25){ctx.fillStyle=`rgba(255,190,90,${(.25-age)*1.5})`;ctx.beginPath();ctx.ellipse(x,sy,13,15,0,0,Math.PI*2);ctx.fill()}}
-function bake(){cache=document.createElement('canvas');cache.width=cv.width;cache.height=cv.height;const c2=cache.getContext('2d');
-  const keep=ctx;c2.setTransform(dpr,0,0,dpr,0,0);
-  const save=[ctx];ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();
-  band(dimes[0]-6,dimes[dimes.length-1]+6,1);for(const x of dimes)dime(x,1);c2.setTransform(1,0,0,1,0,0);c2.drawImage(cv,0,0)}
-function ember(){embers.push({x:Math.random()*W,y:sy-2-Math.random()*8,vx:(Math.random()-.5)*.3,vy:-(.35+Math.random()*.6),w:Math.random()*6.28,s:.7+Math.random()*1.5,l:1,d:.0035+Math.random()*.004})}
-function draw(now){raf=0;if(t0===null)t0=now;const el=now-t0-DELAY;ctx.clearRect(0,0,W,H);
-  const prog=rm?1:Math.max(0,Math.min(1,el/DUR)),n=Math.floor(prog*dimes.length);
-  if(cache){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cache,0,0);ctx.restore()}
-  else if(n>0){band(dimes[0]-6,dimes[n-1]+6,rm?1:Math.min(1,Math.max(0,(el-500)/2200)));
-    for(let i=0;i<n;i++){const born=(i/dimes.length)*DUR;dime(dimes[i],rm?1:Math.min(1,(el-born)/COOL))}
-    if(rm||el>DUR+COOL+200){bake()}}
-  if(!rm&&prog>0&&prog<1){const tx=dimes[n-1]+4;for(let k=0;k<4;k++)sparks.push({x:tx,y:sy,vx:(Math.random()-.3)*5,vy:-Math.random()*5.5-1,l:1});
-    ctx.fillStyle='rgba(255,255,244,.95)';ctx.beginPath();ctx.arc(tx,sy,5,0,Math.PI*2);ctx.fill();
-    const halo=ctx.createRadialGradient(tx,sy,0,tx,sy,54);halo.addColorStop(0,'rgba(200,225,255,.6)');halo.addColorStop(1,'rgba(200,225,255,0)');ctx.fillStyle=halo;ctx.fillRect(tx-54,sy-54,108,108)}
+let W,H,dpr,sy,x0,x1,embers=[],t0=null,live=true,raf=0;
+function size(){dpr=Math.min(2,devicePixelRatio||1);const r=F.getBoundingClientRect(),v=vid.getBoundingClientRect();W=r.width;sy=v.bottom-r.top;x0=v.left-r.left;x1=v.right-r.left;H=Math.ceil(sy+40);
+  cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);F.style.setProperty('--glow-y',Math.round(sy/r.height*100)+'%')}
+function ember(){embers.push({x:x0+Math.random()*(x1-x0),y:sy-2-Math.random()*8,vx:(Math.random()-.5)*.3,vy:-(.35+Math.random()*.6),w:Math.random()*6.28,s:.7+Math.random()*1.5,l:1,d:.0035+Math.random()*.004})}
+function draw(now){raf=0;if(t0===null)t0=now;const el=now-t0;ctx.clearRect(0,0,W,H);
   ctx.save();ctx.globalCompositeOperation='lighter';
-  for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.26;s.l-=.024;if(s.l>0){ctx.strokeStyle=`rgba(255,${150+Math.round(s.l*90)},60,${s.l})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*2,s.y-s.vy*2);ctx.stroke()}}
-  sparks=sparks.filter(s=>s.l>0&&s.y<H+10);
-  if(!rm&&el>600){if(embers.length<90&&Math.random()<.32)ember();
+  if(el>1300){if(embers.length<70&&Math.random()<.26)ember();
     for(const e of embers){e.w+=.03;e.x+=e.vx+Math.sin(e.w)*.25;e.y+=e.vy;e.l-=e.d;if(e.l<=0)continue;
       const a=Math.min(1,e.l*1.6)*(.35+.65*Math.abs(Math.sin(e.w*2.3))),g=Math.round(110+e.l*110);
       ctx.fillStyle=`rgba(255,${g},50,${a*.18})`;ctx.beginPath();ctx.arc(e.x,e.y,e.s*3.2,0,6.283);ctx.fill();
       ctx.fillStyle=`rgba(255,${Math.min(255,g+60)},${Math.round(90+e.l*80)},${a*.9})`;ctx.beginPath();ctx.arc(e.x,e.y,e.s*.75,0,6.283);ctx.fill()}
     embers=embers.filter(e=>e.l>0&&e.y>-10)}
   ctx.restore();
-  if(!rm&&live&&!document.hidden)raf=requestAnimationFrame(draw)}
-size();addEventListener('resize',()=>{size();if(!raf)draw(performance.now())});
-if(document.fonts)document.fonts.ready.then(()=>{size()});vid.addEventListener('loadedmetadata',size);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf&&!rm)raf=requestAnimationFrame(draw)});
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{live=es[0].isIntersecting;if(live&&!raf&&!rm)raf=requestAnimationFrame(draw)}).observe(vid);
-if(rm){t0=0;draw(1e9)}else raf=requestAnimationFrame(draw)})();
+  if(live&&!document.hidden)raf=requestAnimationFrame(draw)}
+size();addEventListener('resize',size);
+if(document.fonts)document.fonts.ready.then(size);vid.addEventListener('loadedmetadata',size);
+if(rm)return;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(draw)});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{live=es[0].isIntersecting;if(live&&!raf)raf=requestAnimationFrame(draw)}).observe(vid);
+raf=requestAnimationFrame(draw)})();
 </script>
 
 
