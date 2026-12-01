@@ -902,7 +902,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
   mb.style.setProperty('--r','60deg');
   mb.addEventListener('click',function(){ arm(); muted=!muted; mb.setAttribute('aria-pressed',muted?'true':'false'); mb.setAttribute('aria-label',muted?'Volume knob, sound off':'Volume knob, sound on'); mbo.textContent=muted?'Off':'On'; mb.style.setProperty('--r',muted?'-60deg':'60deg'); if(muted){ try{ sloshOff(.2); hushHum(.2); }catch(e){} } else play('tick',.9); });
   g.querySelector('.wmg-skip').addEventListener('click',end);
-  g.addEventListener('click',function(e){ if(started&&Date.now()-t0>400&&!e.target.closest('.wmg-tools,.mini')) end(); });
+  /* Dec 1: a tap during the intro no longer skips it (it turns sound on); Skip intro skips */
   addEventListener('keydown',function(e){ if(e.key==='Escape') end(); });
   [].forEach.call(g.querySelectorAll('.mini[data-v]'),function(m){
     var vals=JSON.parse(m.getAttribute('data-v')), i=0, out=m.querySelector('b');
