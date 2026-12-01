@@ -399,13 +399,13 @@ html.wm-peek.wm-walk .lhero{transform:none;filter:none;transition:transform 1.6s
 .wmg.leak .tub .wat i.b{top:134%}
 .wmg-door .leak{position:absolute;left:50%;top:calc(50% + var(--dd)*.455);width:0;height:0;z-index:2;pointer-events:none}
 .wmg-door .leak i{position:absolute;top:0;height:110svh;border-radius:0 0 6px 6px;clip-path:inset(0 0 100% 0);
-  background:repeating-linear-gradient(180deg,rgba(226,242,237,.9) 0 9px,rgba(38,122,116,.82) 9px 24px,rgba(150,206,198,.86) 24px 40px);
-  box-shadow:0 0 8px rgba(38,122,116,.3);animation:wmFlow .45s linear infinite}
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 20px,rgba(255,255,255,.42) 26px,rgba(255,255,255,0) 34px) 0 0/100% 60px,linear-gradient(90deg,rgba(28,98,93,.72),rgba(206,236,229,.92) 42%,rgba(120,188,180,.85) 62%,rgba(28,98,93,.78));
+  box-shadow:0 0 6px rgba(38,122,116,.22);animation:wmFlow .5s linear infinite}
 .wmg-door .leak i:nth-child(1){left:calc(var(--dd)*-.14);top:calc(var(--dd)*-.022);width:calc(var(--dd)*.008 + 2px);--dl:.5s}
 .wmg-door .leak i:nth-child(2){left:calc(var(--dd)*-.045);top:calc(var(--dd)*-.003);width:calc(var(--dd)*.014 + 3px);--dl:0s}
 .wmg-door .leak i:nth-child(3){left:calc(var(--dd)*.05);top:calc(var(--dd)*-.003);width:calc(var(--dd)*.011 + 3px);--dl:.25s}
 .wmg-door .leak i:nth-child(4){left:calc(var(--dd)*.12);top:calc(var(--dd)*-.016);width:calc(var(--dd)*.007 + 2px);--dl:.8s}
-@keyframes wmFlow{to{background-position:0 40px}}
+@keyframes wmFlow{to{background-position:0 60px,0 0}}
 .wmg.leak .wmg-door .leak i{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.55,0,.85,.55) var(--dl)}
 .wmg.leak.empty .wmg-door .leak i{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.5,0,.8,.6) var(--dl)}
 .wmg.leak .wmg-spill{visibility:visible}
