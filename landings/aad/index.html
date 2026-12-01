@@ -298,6 +298,37 @@ img.sandy-av.sandy-circ,.sandy-kiss{border-color:var(--logo-navy)}
 .sound.mob{right:auto;bottom:auto;z-index:5;transform:translateX(-50%)}
 </style>
 
+<style id="landing-fit">
+/* Dec 1: every Landing holds one format. Band, nav and hero fill exactly one screen (svh); nothing in the hero is cut off and no other section shows until you scroll */
+header.hero{height:calc(100svh - 34px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden}
+@media (max-width:760px){
+  header.hero{padding:0 16px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nav nav" "film film" "id cal" "q cal" "line line" "care care";column-gap:14px;align-content:space-evenly;justify-items:center}
+  header.hero>nav.top{grid-area:nav;width:calc(100% + 32px);padding-block:10px 4px}
+  .mark img{width:112px}
+  .hero .film{grid-area:film;width:min(111.3vw,calc((100svh - 450px) * 16 / 9));margin-inline:0}
+  .hero .sandy{display:contents}
+  .hero .cal{grid-area:cal;width:100%;margin:0;align-self:start}
+  .cal-hd{margin-bottom:4px}
+  .cal-g{gap:3px}
+  .sandy-id{grid-area:id;flex-direction:column;gap:6px;text-align:center;align-self:end}
+  .sandy-id .sandy-nm{text-align:center}
+  img.sandy-av.sandy-circ{width:64px}
+  .hero .sandy-q{grid-area:q;margin:10px 0 0;text-align:center;align-self:start}
+  .hero .sandy h1{grid-area:line;margin:8px 0 0;max-width:34ch}
+  .hero .sandy-care{grid-area:care;margin-top:10px;justify-content:center}
+}
+@media (min-width:761px) and (max-width:1100px){
+  header.hero{padding:0 24px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nav nav" "film film" "id cal" "q cal" "line line" "care care";column-gap:32px;align-content:space-evenly;justify-items:center}
+  header.hero>nav.top{grid-area:nav;width:calc(100% + 48px)}
+  .hero .film{grid-area:film;width:min(75.33%,calc((100svh - 560px) * 16 / 9));margin-top:0}
+  .hero .sandy{display:contents}
+  .hero .cal{grid-area:cal;margin:0;align-self:start;justify-self:start}
+  .sandy-id{grid-area:id;align-self:end;justify-self:end}
+  .hero .sandy-q{grid-area:q;margin:12px 0 0;align-self:start;justify-self:end;text-align:right}
+  .hero .sandy h1{grid-area:line;margin:10px 0 0}
+  .hero .sandy-care{grid-area:care;margin-top:10px;justify-content:center}
+}
+</style>
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
 
 <header class="hero" id="top">
