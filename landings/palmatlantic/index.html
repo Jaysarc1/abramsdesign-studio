@@ -278,7 +278,7 @@ html.pa-intro .brand .logo{visibility:hidden}
   .hero .wrap h1 .l2{font-size:.58em;line-height:.9;margin:.02em 0 .03em} /* Dec 1: tighter gaps between the three lines */
 }
 </style>
-<script>window.__paT0=performance.now()</script><div id="pai" aria-hidden="true"><div class="stage"><svg viewBox="0 0 1362 484" focusable="false">
+<script>window.__paT0=performance.now()</script><style id="pai-skip-css">/* Dec 1: Skip intro is just words and an arrow, like Rodney's */.pai-skip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);z-index:51;min-height:44px;padding:0 8px;border:0;background:none;display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--ink,#16150f);cursor:pointer;opacity:0;animation:paiSkipIn .6s .5s var(--ease,ease) forwards;transition:opacity .4s}.pai-skip span{font-family:var(--text,sans-serif);font-size:16px;letter-spacing:0;transition:transform .3s}.pai-skip:hover span{transform:translateX(3px)}.pai-skip.out{opacity:0!important;pointer-events:none}@keyframes paiSkipIn{to{opacity:1}}@media (prefers-reduced-motion:reduce){.pai-skip{display:none}}</style><div id="pai" aria-hidden="true"><div class="stage"><svg viewBox="0 0 1362 484" focusable="false">
 <defs>
 <mask id="pai-mB" maskUnits="userSpaceOnUse" x="0" y="0" width="1362" height="484"><path class="s s1" pathLength="1" d="M192,441 C150,428 100,412 60,395 C20,378 8,350 18,325 C26,305 45,298 76,300"/></mask>
 <mask id="pai-mT" maskUnits="userSpaceOnUse" x="0" y="0" width="1362" height="484"><path class="s s2" pathLength="1" d="M76,145 C50,128 22,135 18,165 C14,200 45,225 100,236 C160,246 225,238 284,213"/><path class="s s3" pathLength="1" d="M158,214 C162,170 190,115 230,80 C270,45 330,25 375,38 C410,50 412,110 382,150"/></mask>
@@ -299,7 +299,7 @@ html.pa-intro .brand .logo{visibility:hidden}
   var st=ov.querySelector('.stage'),ended=false,timer;
   function finish(){
     if(ended)return;ended=true;clearTimeout(timer);
-    R.classList.remove('pa-intro');
+    R.classList.remove('pa-intro');sk&&sk.remove();
     setTimeout(function(){ov.remove()},60);
   }
   function glide(){
@@ -308,12 +308,12 @@ html.pa-intro .brand .logo{visibility:hidden}
     var a=st.getBoundingClientRect(),b=lg.getBoundingClientRect();
     var k=b.height/a.height;
     st.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+k+')';
-    ov.classList.add('go');
+    ov.classList.add('go');sk&&sk.classList.add('out');
     timer=setTimeout(finish,800);
     st.addEventListener('transitionend',finish,{once:true});
   }
   var t0=setTimeout(glide,3550);
-  ov.addEventListener('click',function(){clearTimeout(t0);ov.querySelectorAll('*').forEach(function(e){e.style.animationDuration='0s';e.style.animationDelay='0s'});glide()});
+  /* Dec 1: a tap on the intro turns sound on and lets it play; Skip intro is the only way to skip */var sk=document.createElement('button');sk.type='button';sk.className='pai-skip';sk.innerHTML='Skip intro<span aria-hidden="true">\u2192</span>';document.body.appendChild(sk);sk.addEventListener('click',function(){clearTimeout(t0);ov.querySelectorAll('*').forEach(function(e){e.style.animationDuration='0s';e.style.animationDelay='0s'});glide()});
 })();
 </script>
 <div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div>
