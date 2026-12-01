@@ -111,6 +111,23 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-of
 @media (prefers-reduced-motion:reduce){.vw,.trk,.bed .m i,.toast{transition:none}.stg li.now i,.pic .lv i{animation:none}}
 `;
 
+
+/* theme="lime" re-colours the app in lime and black; crew="..." and hours="..." swap the crew line and the hours pill. Defaults stay as they were. */
+const LIME_MAP = {"#17081F": "#0B0C09", "#2A0E37": "#121410", "#3A1A49": "#1D2019", "#45245A": "#2A2E24", "#4B2A5C": "#2E3229", "#5C3A70": "#5B5E4C", "#7C6488": "#6C7263", "#B49BC3": "#A7AE8D", "#C4ADD1": "#BEC4A6", "#C93E0D": "#97A20F", "#CDB9D8": "#C6CBB5", "#D2BEDD": "#CCD1B6", "#D9C7E3": "#D5DABF", "#E24A12": "#B4C015", "#E6D6EE": "#E2E6CD", "#F3E9F8": "#EDF0DC", "#FF5A1F": "#D5E21F", "#FFC83D": "#E2C48E", "#FFD76E": "#EBD3A6", "#FFFCF7": "#FBFBF4"};
+const LIME_CSS = `.cta,.it[aria-pressed="true"],.it[aria-pressed="true"] span,.av{color:#121410}`;
+function skin(el, html){
+  const th = el.getAttribute('theme'), crew = el.getAttribute('crew'), hrs = el.getAttribute('hours');
+  if (th === 'lime'){
+    html = html.replace(/#[0-9A-Fa-f]{6}\b/g, c => LIME_MAP[c.toUpperCase()] || c)
+      .replace(/"Archivo","Arial Black"/g, '"Sofia Sans Condensed","Arial Narrow"').replace(/"Archivo"/g, '"Sofia Sans Condensed"')
+      .replace(/"Figtree"/g, '"Onest"').replace(/font-stretch:125%;?/g, '').replace('</style>', LIME_CSS + '</style>');
+  }
+  if (crew){ const c = crew.replace(/[<&"]/g, ''); html = html.replace('<span class="av">A</span>', '<span class="av">' + c.replace(/^the /i, '').charAt(0).toUpperCase() + '</span>').replace('<b>Abdo and Luis</b>', '<b>' + c.charAt(0).toUpperCase() + c.slice(1) + '</b>'); }
+  if (hrs) html = html.replace('<span class="pill">Daily 7 to 8</span>', '<span class="pill">' + hrs.replace(/[<&"]/g, '') + '</span>');
+  return html;
+}
+function crewOf(el){ const c = el.getAttribute('crew'); return c ? c.replace(/[<&"]/g, '') : 'Abdo'; }
+
 let N = 0;
 class JBApp extends HTMLElement {
   connectedCallback(){
@@ -152,6 +169,7 @@ class JBApp extends HTMLElement {
   <div class="row3"><button type="button" class="pr" data-act="tip">Tip crew</button><button type="button" data-act="rev">Review</button><button type="button" data-act="again">Book again</button></div>
 </section>
 </div></div>`;
+    if (this.hasAttribute('theme') || this.hasAttribute('crew') || this.hasAttribute('hours')) R.innerHTML = skin(this, R.innerHTML);
 
     const $ = s => R.querySelector(s), $$ = s => [...R.querySelectorAll(s)];
     const st = this._s = {sel:new Set(), demo:this.hasAttribute('demo'), t:[], raf:0};
@@ -179,7 +197,7 @@ class JBApp extends HTMLElement {
     const enter = {
       map: () => {
         const T0 = performance.now(), D = st.demo ? 5200 : 7000;
-        const tick = now => { const f = Math.min(1, (now - T0) / D); place(f); mins.textContent = Math.max(0, Math.round(14 * (1 - f))); if (f < 1) st.raf = requestAnimationFrame(tick); else { mins.textContent = '0'; toast('Abdo is outside. Your price is still $' + price() + '.', 0); later(() => show('site'), st.demo ? 1600 : 2400); } };
+        const tick = now => { const f = Math.min(1, (now - T0) / D); place(f); mins.textContent = Math.max(0, Math.round(14 * (1 - f))); if (f < 1) st.raf = requestAnimationFrame(tick); else { mins.textContent = '0'; toast((c => c.charAt(0).toUpperCase() + c.slice(1))(crewOf(this)) + ' is outside. Your price is still $' + price() + '.', 0); later(() => show('site'), st.demo ? 1600 : 2400); } };
         st.raf = requestAnimationFrame(tick);
       },
       site: () => {
@@ -209,7 +227,7 @@ class JBApp extends HTMLElement {
     R.querySelector('[data-go="done"]').addEventListener('click', () => show('done'));
     $('.ba input').addEventListener('input', e => $('.ba').style.setProperty('--x', e.target.value + '%'));
     R.querySelector('[data-act="tip"]').addEventListener('click', () => toast('Tip is up to you, and only after the sweep.<div class="ab"><button type="button">$10</button><button type="button">Not now</button></div>', 0));
-    R.querySelector('[data-act="rev"]').addEventListener('click', () => toast('Thanks. Your review goes to Abdo first.', 2000));
+    R.querySelector('[data-act="rev"]').addEventListener('click', () => toast('Thanks. Your review goes to ' + crewOf(this) + ' first.', 2000));
     R.querySelector('[data-act="again"]').addEventListener('click', restart);
     $('#toast').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { const t = $('#toast'); t.classList.remove('on'); } });
 

@@ -231,8 +231,18 @@
    "permanent": false
   },
   {
+   "source": "/goodbyejunk",
+   "destination": "/goodbyejunk/",
+   "permanent": false
+  },
+  {
    "source": "/junkbuddiezfullsite",
    "destination": "/junkbuddiezfullsite/",
+   "permanent": false
+  },
+  {
+   "source": "/goodbyejunkfullsite",
+   "destination": "/goodbyejunkfullsite/",
    "permanent": false
   },
   {
@@ -788,16 +798,32 @@
    "destination": "/landings/junkbuddiez/"
   },
   {
+   "source": "/goodbyejunk/",
+   "destination": "/landings/goodbyejunk/"
+  },
+  {
    "source": "/junkbuddiez/:f*",
    "destination": "/landings/junkbuddiez/:f*"
+  },
+  {
+   "source": "/goodbyejunk/:f*",
+   "destination": "/landings/goodbyejunk/:f*"
   },
   {
    "source": "/junkbuddiezfullsite/",
    "destination": "/landings/junkbuddiez/full.html"
   },
   {
+   "source": "/goodbyejunkfullsite/",
+   "destination": "/landings/goodbyejunk/full.html"
+  },
+  {
    "source": "/junkbuddiezfullsite/:f*",
    "destination": "/landings/junkbuddiez/:f*"
+  },
+  {
+   "source": "/goodbyejunkfullsite/:f*",
+   "destination": "/landings/goodbyejunk/:f*"
   },
   {
    "source": "/myhandylocksmith/",
@@ -1504,7 +1530,25 @@
    ]
   },
   {
+   "source": "/goodbyejunk/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
    "source": "/junkbuddiez",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/goodbyejunk",
    "headers": [
     {
      "key": "X-Robots-Tag",
@@ -1522,7 +1566,25 @@
    ]
   },
   {
+   "source": "/goodbyejunkfullsite/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
    "source": "/junkbuddiezfullsite",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/goodbyejunkfullsite",
    "headers": [
     {
      "key": "X-Robots-Tag",
