@@ -584,13 +584,14 @@ html.pa-chat .hero .hq.rv{opacity:0!important;transform:translateY(32px)!importa
   .hero-row.pa2>.hq{margin:0;max-width:34ch;justify-self:center;text-align:center}
   .hero-row.pa2>.hq figcaption{justify-content:center}
   .top .nav.pa2{width:var(--pa-hw,auto);justify-content:center}
+  .top .nav.pa2 a.l{font-weight:600}
   .pa2w{max-width:var(--pa-ww,1200px)}
 }
 </style>
 <script id="pa-r2">(function(){
 var mq=matchMedia('(max-width:720px)'),R=document.documentElement;
 function lay(){var h=document.querySelector('.hero .wrap h1'),row=document.querySelector('.hero-row'),nav=document.querySelector('.top .nav');if(!h||!row)return;
-nav&&nav.classList.add('pa2');
+nav&&nav.classList.add('pa2');if(nav){nav.style.transform='';var lb=document.querySelector('.top .brand img.logo');if(!mq.matches&&lb){var q=lb.getBoundingClientRect(),n=nav.getBoundingClientRect();if(q.height&&n.height)nav.style.transform='translateY('+Math.round(q.top+q.height*.67-(n.top+n.height/2))+'px)'}}
 if(mq.matches){R.style.removeProperty('--pa-hw');R.style.removeProperty('--pa-ww')}
 else{var a=h.querySelector('.l1')||h,W=Math.ceil(a.getBoundingClientRect().width);if(!W)return;R.style.setProperty('--pa-hw',W+'px');
 if(document.querySelector('.pa2w')){var lg=document.querySelector('.top .brand'),ld=row.querySelector('.lede'),r=document.createRange();r.selectNodeContents(ld);
