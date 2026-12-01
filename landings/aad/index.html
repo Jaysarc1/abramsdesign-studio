@@ -404,6 +404,7 @@ h1 em{font-style:italic}
 .logo img{width:46%;height:auto;display:block}
 
 .ex{display:flex;flex-wrap:wrap;gap:22px;padding-top:14px;min-height:42px}
+@media (max-width:1020px){.ex:empty{display:none}}
 .ex button{appearance:none;border:0;background:none;color:var(--faint);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:8px 0 7px;border-bottom:1px solid transparent;cursor:pointer;transition:color .45s ease,border-color .45s ease}
 .ex button:hover{color:var(--ink)}
 .ex button[aria-pressed="true"]{color:var(--ink);border-bottom-color:currentColor}
