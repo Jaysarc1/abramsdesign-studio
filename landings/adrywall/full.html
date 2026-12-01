@@ -467,8 +467,8 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
     px.fillStyle='rgba(255,255,255,.28)';rr(.92*u,-.3*u,1.25*u,.15*u,.07*u);px.fill();
     px.restore();
   }
-  function blade(cx,cy,L,bang,hang,arm,a){
-    if(a<=0)return;var bx=Math.cos(bang),by=Math.sin(bang),hx=Math.cos(hang),hy=Math.sin(hang),fx=cx+hx*.55*u,fy=cy+hy*.55*u;
+  function blade(cx,cy,L,bang,hang,arm,a,dl){
+    if(a<=0)return;dl=dl||.55;var bx=Math.cos(bang),by=Math.sin(bang),hx=Math.cos(hang),hy=Math.sin(hang),fx=cx+hx*dl*u,fy=cy+hy*dl*u;
     px.save();px.globalAlpha=a;
     var g=px.createLinearGradient(cx,cy,fx,fy);g.addColorStop(0,'#DDE1E4');g.addColorStop(1,METD);px.fillStyle=g;
     px.beginPath();px.moveTo(cx-bx*L,cy-by*L);px.lineTo(cx+bx*L,cy+by*L);px.lineTo(fx+bx*.22*u,fy+by*.22*u);px.lineTo(fx-bx*.22*u,fy-by*.22*u);px.closePath();px.fill();
@@ -582,9 +582,9 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
       blade(S[0]+S[2]*a2,S[1]+S[3]*a2,.42*u,Math.atan2(S[3],S[2])+Math.PI/2,.95,1.45,ta);
     }
     [[m1,m*.45,fade(2.09,2.97)],[m2,m,fade(2.99,3.87)]].forEach(function(C){
-      /* knife head across, handle straight up, moving down the patch */
+      /* knife head across, handle straight down, moving down the patch; a narrow knife with a longer blade */
       if(C[2]<=0)return;var ex=C[1],f2=ex*.9,sy=P.y-ex-f2+ease(C[0])*(P.h+2*ex+2*f2);
-      blade(P.x+P.w/2,sy,P.w/2+f2*.6,0,-Math.PI/2,1.05,C[2]);
+      blade(P.x+P.w/2,sy,(P.w/2+f2*.6)*.35,0,Math.PI/2,1.05,C[2],.88);
     });
     var sa=fade(3.89,4.82);
     if(sa>0){var sp=clamp((t-3.9)/.9);sander(P.x+P.w*(.5+.36*Math.sin(sp*6.283*2.2)),P.y+P.h*(.25+.5*sp),sa);}
