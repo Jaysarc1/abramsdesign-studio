@@ -183,7 +183,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </script>
 <header id="hd"><div class="wrap hbar">
   <a href="#top" aria-label="Gil Walsh Interiors"><img class="logo" src="img/logo.png" alt="Gil Walsh Interiors"></a>
-  <a class="btn sm" href="#consult">Book a design consultation</a>
 </div></header>
 
 <main id="top">
@@ -192,7 +191,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="mono">Palm Beach · Over 30 years</span>
     <h1>Rooms with a point of view.</h1>
     <p>Colourful, collected Palm Beach interiors by Gil Walsh Interiors.</p>
-    <a class="btn" href="#consult">Book a design consultation <svg viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   </div>
   <article class="hroom">
     <div class="im" id="hph"><img class="on" src="img/artistic-sea-hero.jpg" alt="Artistic Sea, a guest cottage living room in Manalapan" style="object-position:52% 50%"></div>
@@ -570,4 +568,5 @@ h1 em{font-style:italic}
   R.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { const t = b.closest('.tier'), key = t.dataset.k; auto[key] = false; clearTimeout(tmr[key]); show(t, (t === fl && CARD[b.dataset.ex]) || b.dataset.ex); }));
 })();
 </script>
+<style id="dec2-nohero-btn">/* Dec 2: no buttons in the hero; the paragraph now ends the hero copy */.hcopy p:last-child{margin-bottom:0}</style>
 </body></html>
