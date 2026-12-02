@@ -847,16 +847,16 @@
    "destination": "/landings/myhandylocksmith/:f*"
   },
   {
-   "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
-   "destination": "https://ads-view-phi.vercel.app/$1"
-  },
-  {
    "source": "/chloe/",
    "destination": "/mini/bohemia/"
   },
   {
    "source": "/chloe/:f*",
    "destination": "/mini/bohemia/:f*"
+  },
+  {
+   "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
+   "destination": "https://ads-view-phi.vercel.app/$1"
   }
  ],
  "headers": [
