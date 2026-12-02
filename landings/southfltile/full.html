@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><script id="ads-vol">/* Dec 1: every sound on this site plays at 12% of its designed level (Jason's rule for all sites) */(function(){var G=.12;try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!A.prototype.__adsVol){var P=A.prototype,d;for(var o=P;o&&!d;o=Object.getPrototypeOf(o))d=Object.getOwnPropertyDescriptor(o,'destination');if(d&&d.get){var W=new WeakMap();Object.defineProperty(P,'destination',{configurable:true,get:function(){var g=W.get(this);if(!g){g=this.createGain();g.gain.value=G;g.connect(d.get.call(this));W.set(this,g)}return g}});P.__adsVol=1}}var M=HTMLMediaElement.prototype,v=Object.getOwnPropertyDescriptor(M,'volume');if(v&&v.set){Object.defineProperty(M,'volume',{configurable:true,get:function(){return this.__adsV==null?1:this.__adsV},set:function(x){this.__adsV=x;v.set.call(this,x*G)}});document.addEventListener('play',function(e){var t=e.target;if(t instanceof HTMLMediaElement&&t.__adsV==null){t.__adsV=1;v.set.call(t,G)}},true)}}catch(e){}})();</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script id="ads-vol">/* Dec 1: every sound on this site plays at 15% of its designed level (Jason's rule for all sites) */(function(){var G=.15;try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!A.prototype.__adsVol){var P=A.prototype,d;for(var o=P;o&&!d;o=Object.getPrototypeOf(o))d=Object.getOwnPropertyDescriptor(o,'destination');if(d&&d.get){var W=new WeakMap();Object.defineProperty(P,'destination',{configurable:true,get:function(){var g=W.get(this);if(!g){g=this.createGain();g.gain.value=G;g.connect(d.get.call(this));W.set(this,g)}return g}});P.__adsVol=1}}var M=HTMLMediaElement.prototype,v=Object.getOwnPropertyDescriptor(M,'volume');if(v&&v.set){Object.defineProperty(M,'volume',{configurable:true,get:function(){return this.__adsV==null?1:this.__adsV},set:function(x){this.__adsV=x;v.set.call(this,x*G)}});document.addEventListener('play',function(e){var t=e.target;if(t instanceof HTMLMediaElement&&t.__adsV==null){t.__adsV=1;v.set.call(t,G)}},true)}}catch(e){}})();</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>South FL. Tile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -513,61 +513,22 @@ footer{padding-block:40px 56px}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script>
-/* Dec 1: the floor gets its own sound from the visitor's first tap: a wet sponge on every stroke of the hand, kept in step with the video, over a soft warm pad. A sound icon sits in the window's corner */
+/* Dec 1: the floor plays its own recorded sound, the sponge on the tile, from the visitor's first tap (phones included). A sound icon sits in the window's corner */
 (function(){
   var v=document.getElementById('floor'),btn=document.getElementById('snd');if(!v||!btn)return;
-  var AC=null,MG=null,NB=null,on=false,muted=false,tapDone=false,unlockedAt=0,lastV=-1,padT=0;
-  /* the hand's strokes in the 3.2 s loop: [start, length, strength], read from the video's motion */
-  var ST=[[.05,.5,.6],[.62,.72,.7],[1.38,.5,.9],[1.85,.5,1],[2.86,.34,.5]];
-  function init(){
-    try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
-    MG=AC.createGain();MG.gain.value=.8;MG.connect(AC.destination);
-    var n=AC.sampleRate*2;NB=AC.createBuffer(1,n,AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
-  }
-  function swish(t,dur,k){
-    var s=AC.createBufferSource();s.buffer=NB;s.loop=true;
-    var bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(1700,t+dur*.6);bp.frequency.linearRampToValueAtTime(1100,t+dur);
-    var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
-    var g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.34*k,t+dur*.22);g.gain.setValueAtTime(.34*k,t+dur*.55);g.gain.linearRampToValueAtTime(0,t+dur);
-    /* a little wet chatter in the stroke */
-    var o=AC.createOscillator(),og=AC.createGain();o.frequency.value=17+Math.random()*6;og.gain.value=.09*k;o.connect(og);og.connect(g.gain);
-    s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(MG);s.start(t,Math.random()*1.5);s.stop(t+dur+.05);o.start(t);o.stop(t+dur+.05);
-  }
-  /* a soft pad: two warm chords, eight seconds each */
-  var CH=[[130.81,196,246.94,329.63],[110,164.81,246.94,293.66]];
-  function pad(t,ci){
-    var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(MG);
-    CH[ci].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;o.detune.value=(i%2?4:-4);
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+2.6);g.gain.setValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+8.6);
-      o.connect(g);g.connect(lp);o.start(t);o.stop(t+8.7);});
-  }
-  var ci=0;
-  function tick(){
-    if(!on)return;
-    if(AC.currentTime>padT-1){pad(Math.max(AC.currentTime,padT),ci);padT=Math.max(AC.currentTime,padT)+8;ci=1-ci;}
-    var ct=v.currentTime||0;
-    if(lastV>=0&&!v.paused){ST.forEach(function(s){var hit=(lastV<s[0]&&ct>=s[0])||(ct<lastV&&(s[0]>lastV||ct>=s[0]));if(hit&&!muted)swish(AC.currentTime+.01,s[1],s[2]);});}
-    lastV=ct;requestAnimationFrame(tick);
-  }
+  var on=false,muted=false,unlockedAt=0;
   function show(){btn.setAttribute('aria-pressed',muted||!on?'true':'false');}
   var TAPS=['pointerdown','pointerup','touchend','click','keydown'];
   function firstTap(){
-    if(tapDone)return;
+    if(on)return;
     try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
-    if(!AC)init();if(!AC)return;
-    function go(){
-      if(tapDone||AC.state!=='running')return;tapDone=true;unlockedAt=Date.now();
-      TAPS.forEach(function(n){window.removeEventListener(n,firstTap,true);});
-      on=true;padT=AC.currentTime+.1;lastV=v.currentTime||0;show();requestAnimationFrame(tick);
-    }
-    try{var p=AC.resume();if(p&&p.then)p.then(go,function(){});}catch(e){}
-    go();
+    v.muted=false;
+    var p=v.play&&v.play();
+    function ok(){if(on||v.muted)return;on=true;unlockedAt=Date.now();TAPS.forEach(function(n){window.removeEventListener(n,firstTap,true);});show();}
+    if(p&&p.then)p.then(ok,function(){v.muted=true;try{v.play();}catch(e){}});else ok();
   }
   TAPS.forEach(function(n){window.addEventListener(n,firstTap,true);});
-  btn.addEventListener('click',function(){
-    if(!tapDone||Date.now()-unlockedAt<700)return;
-    muted=!muted;MG.gain.setTargetAtTime(muted?0:.8,AC.currentTime,.05);show();
-  });
+  btn.addEventListener('click',function(){if(!on||Date.now()-unlockedAt<700)return;muted=!muted;v.muted=muted;show();});
   show();
 })();
 </script>
