@@ -374,6 +374,11 @@
    "source": "/allfourpawsfullsite",
    "destination": "/allfourpawsfullsite/",
    "permanent": false
+  },
+  {
+   "source": "/chloe",
+   "destination": "/chloe/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -844,6 +849,14 @@
   {
    "source": "/((?!(?:b|img|play|mini|hub|cards|robots\\.txt|sitemap\\.xml|api/(?:desk|up|unpack|cards|stats))(?:/|$)).+)",
    "destination": "https://ads-view-phi.vercel.app/$1"
+  },
+  {
+   "source": "/chloe/",
+   "destination": "/mini/bohemia/"
+  },
+  {
+   "source": "/chloe/:f*",
+   "destination": "/mini/bohemia/:f*"
   }
  ],
  "headers": [
@@ -2044,6 +2057,24 @@
   },
   {
    "source": "/play/gruumer",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chloe/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/chloe/",
    "headers": [
     {
      "key": "X-Robots-Tag",

@@ -513,7 +513,8 @@ body.mob .toast{top:12px}
   .tabs{justify-self:end}
 }
 @media (max-width:900px){
-  .stage.both{grid-template-columns:1fr}
+  .stage.both{grid-template-columns:minmax(0,1fr)}
+  .stage.both>*{min-width:0}
   .both .left{position:relative;top:auto}
   .money{grid-template-columns:1fr}
   .drops{grid-template-columns:1fr}
@@ -580,6 +581,17 @@ body.mob .toast{top:12px}
   .qs,.stash{grid-template-columns:1fr}
   .drop .big{font-size:28px}
 }
+
+/* sound toggle */
+.top-e{justify-self:end;display:flex;align-items:center;gap:18px}
+.snd{flex:0 0 auto;width:40px;height:40px;border-radius:var(--r);display:grid;place-items:center;color:var(--ink-2);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line);transition:color .5s var(--ease),background .5s var(--ease)}
+.snd:hover{background:var(--blush-3);color:var(--ink)}
+.snd svg{width:20px;height:20px;overflow:visible}
+.snd .x{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease)}
+.snd.off{color:var(--ink-3)}
+.snd.off .x{stroke-dashoffset:0}
+@media (max-width:1100px){.top-in{grid-template-columns:auto 1fr auto}}
+@media (max-width:760px){.top-in{grid-template-columns:1fr}.top-e{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:14px}}
 
 /* ═════════ owner’s ═════════ */
 
@@ -887,7 +899,8 @@ body.mob .toast{top:12px}
   .ow-lock{min-height:0;padding-block:8px}
   .env{padding:188px 20px 26px}
   .pad{grid-template-columns:repeat(3,minmax(0,76px))}
-  .ow-desk{grid-template-columns:1fr;gap:16px}
+  .ow-desk{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ow-desk>*{min-width:0}
   .spine{position:relative;top:auto;padding:22px 14px 14px}
   .spine::after{right:18px}
   .mono{grid-template-columns:auto;padding-bottom:14px}
@@ -1018,7 +1031,7 @@ body.mob .toast{top:12px}
       <button class="tab" role="tab" data-go="together">Side by side</button>
       <button class="tab" role="tab" data-go="owner">Owner’s</button>
     </nav>
-    <span class="top-r">from my hands to yours</span>
+    <div class="top-e"><span class="top-r">from my hands to yours</span><button class="snd" id="snd" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V6.2l9-2v11.3"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/><path class="x" d="M3.5 3.5l17 17"/></svg></button></div>
   </div>
 </header>
 
@@ -1898,6 +1911,105 @@ function size(){
 }
 window.addEventListener("resize",size);
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),true));
+
+/* ═════════ sound: her site's music, the desk's quiet sounds ═════════ */
+const SND={ctx:null,muted:false,unlocked:false,playing:false,timer:null,stopT:null,next:0,step:0};
+try{SND.muted=localStorage.getItem("boh-snd")==="off"}catch(_){}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function sndInit(){
+  if(SND.ctx)return SND.ctx;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  const c=new AC();SND.ctx=c;
+  const out=c.createGain();out.gain.value=SND.muted?0:1;out.connect(c.destination);SND.out=out;
+  const soft=c.createBiquadFilter();soft.type="lowpass";soft.frequency.value=3400;soft.Q.value=.4;soft.connect(out);
+  const len=Math.floor(c.sampleRate*3.4),ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}
+  const verb=c.createConvolver();verb.buffer=ir;verb.connect(soft);
+  const bus=(lvl,wet)=>{const g=c.createGain();g.gain.value=lvl;g.connect(soft);const s=c.createGain();s.gain.value=wet;g.connect(s);s.connect(verb);return g};
+  const mLvl=bus(.12,.9);SND.music=c.createGain();SND.music.gain.value=0;SND.music.connect(mLvl);
+  SND.fx=bus(.12,.35);
+  return c;
+}
+/* a music-box note: a pure tone with a soft octave shimmer */
+function bell(dest,f,t,dur,amp){
+  const c=SND.ctx,g=c.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.014);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(dest);
+  [[1,1],[2.004,.22],[3.01,.05]].forEach(([m,a])=>{const o=c.createOscillator(),og=c.createGain();o.type="sine";o.frequency.value=f*m;
+    og.gain.setValueAtTime(a,t);if(m>1)og.gain.exponentialRampToValueAtTime(.0001,t+dur*.4);o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.05)});
+}
+/* a felt tap, for keys and small buttons */
+function tap(dest,f,t,dur,amp){
+  const c=SND.ctx,o=c.createOscillator(),g=c.createGain();o.type="sine";
+  o.frequency.setValueAtTime(f*1.08,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.03);
+}
+/* a warm pad under each chord */
+function pad(notes,t,dur){
+  const c=SND.ctx,lp=c.createBiquadFilter(),g=c.createGain();lp.type="lowpass";lp.frequency.value=760;lp.Q.value=.2;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+2.6);g.gain.setValueAtTime(.075,t+dur-.4);g.gain.linearRampToValueAtTime(0,t+dur+2.4);
+  lp.connect(g);g.connect(SND.music);
+  notes.forEach((m,i)=>[-4,4].forEach(dt=>{const o=c.createOscillator();o.type="triangle";o.frequency.value=mf(m);o.detune.value=dt+i;o.connect(lp);o.start(t);o.stop(t+dur+2.5)}));
+}
+const BEAT=.8;
+const PROG=[
+  {root:41,pad:[53,57,60,64],mel:[77,81,84,88,89]},
+  {root:38,pad:[50,53,57,64],mel:[74,77,81,84,88]},
+  {root:46,pad:[46,53,57,62],mel:[74,77,81,82,86]},
+  {root:36,pad:[48,55,62,64],mel:[76,79,81,84,86]}
+];
+const PATS=[[0,2,1,3,2,4,3,null],[1,3,2,null,4,3,1,2],[0,1,3,2,null,4,2,3]];
+function sched(){
+  const c=SND.ctx;if(!c||!SND.playing)return;
+  while(SND.next<c.currentTime+1.2){
+    const t=SND.next,b=SND.step%8,ch=PROG[Math.floor(SND.step/8)%PROG.length],pat=PATS[Math.floor(SND.step/32)%PATS.length];
+    if(b===0){pad(ch.pad,t,BEAT*8);bell(SND.music,mf(ch.root+12),t,3.6,.1)}
+    const ix=pat[b];
+    if(ix!==null&&Math.random()>.16)bell(SND.music,mf(ch.mel[ix]),t+(Math.random()-.5)*.03,2.8,.12+Math.random()*.06);
+    if(b===5&&Math.random()<.3)bell(SND.music,mf(ch.mel[(SND.step>>3)%ch.mel.length]+12),t+BEAT*.5,2,.045);
+    SND.next+=BEAT;SND.step++;
+  }
+}
+function musicWanted(){return SND.unlocked&&!SND.muted&&S.view==="site"&&!document.hidden}
+function musicSync(){
+  const c=SND.ctx;if(!c)return;const want=musicWanted(),t=c.currentTime;
+  SND.music.gain.cancelScheduledValues(t);SND.music.gain.setTargetAtTime(want?1:0,t,want?1.4:.45);
+  if(want){clearTimeout(SND.stopT);if(!SND.playing){SND.playing=true;SND.next=Math.max(SND.next,t+.2);sched();SND.timer=setInterval(sched,250)}}
+  else if(SND.playing){clearTimeout(SND.stopT);SND.stopT=setTimeout(()=>{if(!musicWanted()){SND.playing=false;clearInterval(SND.timer);SND.timer=null}},2600)}
+}
+function sfx(kind){
+  if(!SND.ctx||SND.muted)return;const d=SND.fx,t=SND.ctx.currentTime+.01,v=1+(Math.random()-.5)*.02;
+  if(kind==="tab"){bell(d,mf(81)*v,t,.55,.5);bell(d,mf(88)*v,t+.075,.7,.32)}
+  else if(kind==="key"){tap(d,mf(79)*v,t,.14,.55)}
+  else if(kind==="unlock"){[77,81,84,89].forEach((m,i)=>bell(d,mf(m),t+.12*i,1.5,.42-.05*i))}
+  else if(kind==="lock"){[84,81,77].forEach((m,i)=>bell(d,mf(m),t+.1*i,1.1,.38))}
+  else if(kind==="chime"){bell(d,mf(84)*v,t,1,.45);bell(d,mf(91)*v,t+.09,1.2,.28)}
+  else tap(d,mf(86)*v,t,.1,.45);
+}
+function sndUnlock(e){
+  const c=sndInit();if(!c)return;
+  if(c.state!=="running"){try{c.resume()}catch(_){}}
+  if(!SND.unlocked){SND.unlocked=true;if(!(e&&e.target&&e.target.closest&&e.target.closest(".snd")))musicSync()}
+}
+["pointerdown","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,e=>{if(!SND.unlocked||!SND.ctx||SND.ctx.state!=="running")sndUnlock(e)},{capture:true,passive:true}));
+const sndBtn=document.getElementById("snd");
+function sndPaint(){sndBtn.classList.toggle("off",SND.muted);sndBtn.setAttribute("aria-pressed",SND.muted);sndBtn.setAttribute("aria-label",SND.muted?"Turn sound on":"Mute sound")}
+sndPaint();
+sndBtn.addEventListener("click",()=>{
+  SND.muted=!SND.muted;try{localStorage.setItem("boh-snd",SND.muted?"off":"on")}catch(_){}
+  sndPaint();const c=sndInit();if(c){SND.out.gain.cancelScheduledValues(c.currentTime);SND.out.gain.setTargetAtTime(SND.muted?0:1,c.currentTime,.25)}musicSync();
+});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,path.wd");if(!t||!t.closest("[data-ledger],#ownerStage"))return;const d=t.dataset;
+  let k="tick";
+  if(t.closest(".idx")||d.osec||d.book)k="tab";
+  else if(d.okey){if(O.pin.length>=4)return;k=d.okey==="face"||(d.okey!=="del"&&O.pin.length===3)?"unlock":"key"}
+  else if(t.hasAttribute("data-olock"))k="lock";
+  else if(t.hasAttribute("data-oapprove")||d.osort||d.oreview||d.ogrant||d.move!==undefined)k="chime";
+  sfx(k);
+},true);
+document.addEventListener("visibilitychange",musicSync);
+const _goS=go;go=function(v,n){_goS(v,n);musicSync()};
 
 siteGrid();siteForm(false);renderApp();renderBooks();try{renderOwner()}catch(e){console.error(e)}
 go(location.hash.slice(1)||"site",true);
