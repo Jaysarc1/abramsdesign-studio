@@ -163,19 +163,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
 <style>
 :root{--adsc:26px}
-#ads-credit{position:relative;z-index:31;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:var(--adsc);margin:0;padding:0 16px;background:#F2EFED;color:#191818;font:500 10px/1 "Figtree","Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background-color 1s}
+#ads-credit{position:sticky;top:0;z-index:31;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:var(--adsc);margin:0;padding:0 16px;background:#F2EFED;color:#191818;font:500 10px/1 "Figtree","Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background-color 1s}
 #ads-credit span{display:block;color:inherit;opacity:1;transition:opacity .5s ease}
 #ads-credit:hover span,#ads-credit:focus-visible span{opacity:1}
 #ads-credit:focus-visible{outline:1px solid currentColor;outline-offset:-5px}
+#ads-credit .adsdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d23b2d;margin-right:8px;vertical-align:1px;text-indent:0}
+#ads-credit u{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
 #hd{translate:0 var(--adsy,var(--adsc))}
 </style>
-<a id="ads-credit" href="https://abramsdesign.studio" target="_blank" rel="noopener"><span>Concept by Abrams Design Studio</span></a>
+<a id="ads-credit" href="https://abramsdesign.studio" target="_blank" rel="noopener"><span><i class="adsdot" aria-hidden="true"></i>Concept by <u>Abrams Design Studio</u></span></a>
 <div class="ho-hold">
 <script>
 (() => {
   /* headers pinned to the window start under the line, then settle to the top as it scrolls away */
   const b = document.getElementById('ads-credit'), R = document.documentElement;
-  const y = () => R.style.setProperty('--adsy', Math.max(0, b.offsetHeight - scrollY) + 'px');
+  const y = () => R.style.setProperty('--adsy', b.offsetHeight + 'px');
   y(); addEventListener('scroll', y, { passive: true }); addEventListener('resize', y);
   const sky = b.dataset.sky && document.querySelector(b.dataset.sky);
   if (sky) { const c = () => b.style.setProperty('--ads-sky', getComputedStyle(sky).getPropertyValue('--skyt').trim() || '#1B3358'); new MutationObserver(c).observe(sky, { attributes: true, attributeFilter: ['style'] }); }
