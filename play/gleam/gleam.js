@@ -177,6 +177,20 @@ h3{margin:12px 0 7px;font:600 12px/1 "Martian Mono",monospace;letter-spacing:.14
 .tap{position:absolute;z-index:12;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.7);pointer-events:none;opacity:0;transform:scale(.4);transition:left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),opacity .25s,transform .25s}
 .tap.on{opacity:1;transform:scale(1)}.tap.pr{transform:scale(.7)}
 @media (prefers-reduced-motion:reduce){.vw,.sp,.sh,.ring .fg{transition:none}.pill .lv,.hint.on,.steps li.nw i::before{animation:none}}
+
+.yt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:8px 14px 8px 8px;border-radius:14px;background:linear-gradient(120deg,#16334a,#132637 60%)}
+.yt img{display:block;width:44px;height:78px;border-radius:6px;object-fit:cover;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.yt b{display:block;font:600 14px/1.15 "Hanken Grotesk",sans-serif}
+.yt small{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--mut)}
+.yt svg{width:16px;height:16px;fill:none;stroke:var(--bead);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.yr{position:absolute;z-index:9;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 16px 14px;background:rgba(4,9,14,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.yr.on{opacity:1;visibility:visible;transition:opacity .5s}
+.yr canvas{display:block;width:212px;height:377px;border-radius:14px;box-shadow:0 0 0 1px rgba(238,243,247,.12),0 24px 44px -18px rgba(0,0,0,.85);transform:translateY(26px) scale(.94);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1) .08s,opacity .6s ease .08s}
+.yr.on canvas{transform:none;opacity:1}
+.yr .ya{display:grid;grid-template-columns:1fr 84px;gap:8px;width:212px;opacity:0;transition:opacity .5s ease .45s}
+.yr.on .ya{opacity:1}
+.yr .ya .cta{margin:0}
+.yr .yx{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 13px/1 "Hanken Grotesk",sans-serif;padding:12px 0}
 `;
 
 const ICON = {
@@ -190,6 +204,78 @@ const SB = '<b>9:41</b><i class="di"></i><svg viewBox="0 0 46 11"><rect x="0" y=
 
 // the Gleam wordmark: white reads Clean, the blue sparkle and arch complete Gleam
 const WM = "<svg class=\"wmk\" viewBox=\"20 0 2055 681\" role=\"img\" aria-label=\"Gleam\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M285.0 661.3C186.9 654.5 110.5 612.4 62.0 538.4C21.0 475.9 9.1 386.8 31.6 312.2C60.8 215.6 142.5 144.0 243.4 126.5C284.7 119.4 335.2 120.4 374.0 129.0C392.9 133.2 427.6 144.8 431.8 148.2C433.4 149.6 433.5 148.6 429.2 174.0C427.5 183.6 425.6 197.7 424.9 205.2C423.4 220.9 423.2 221.1 415.7 216.3C403.4 208.5 379.7 199.0 360.1 193.9C320.6 183.7 268.9 184.9 232.9 197.0C170.9 217.7 122.7 268.3 104.9 331.0C95.7 363.7 94.4 406.1 101.6 440.0C122.0 535.7 201.7 596.0 308.0 596.1C353.4 596.2 390.9 587.1 427.4 567.0C441.0 559.5 441.5 559.5 443.4 566.2C447.1 579.2 452.2 606.7 453.5 620.7C454.2 627.9 454.2 627.9 447.3 631.3C403.7 653.2 339.4 665.1 285.0 661.3ZM868.6 661.0C829.6 657.2 799.7 643.4 775.7 618.0C770.5 612.5 765.8 608.0 765.2 608.0C764.6 608.0 761.3 610.0 757.8 612.4C688.3 660.7 618.0 673.9 577.3 646.2C560.2 634.6 542.7 613.2 530.6 589.2C528.6 585.2 526.6 582.0 526.1 582.0C525.6 582.0 522.8 583.9 519.8 586.3C499.5 602.8 466.6 623.8 463.3 622.5C461.8 622.0 462.0 617.1 464.0 605.0C464.5 602.0 465.4 596.1 466.1 592.0C469.4 570.8 480.3 535.4 485.5 528.6C487.3 526.2 492.5 518.7 497.0 511.9C517.5 481.1 540.4 468.4 598.0 455.5C620.0 450.6 625.0 450.1 625.0 452.7C625.0 457.0 604.8 505.4 594.4 526.2C586.7 541.5 586.7 540.8 593.9 555.7C602.7 573.9 613.2 588.0 621.0 592.0C627.5 595.3 635.0 596.3 648.6 595.7C673.0 594.7 696.9 585.4 727.0 565.4C744.5 553.7 743.6 555.2 741.4 541.9C737.2 516.7 739.6 477.2 747.0 448.7C772.9 349.2 843.3 282.9 923.5 282.7C979.3 282.6 1011.2 309.1 1014.6 358.7C1019.4 428.7 958.1 500.9 848.3 554.7C836.6 560.5 826.8 565.6 826.4 566.1C825.4 567.7 831.8 576.6 838.2 582.5C854.6 597.7 883.5 604.6 913.7 600.6C969.4 593.2 1027.7 560.0 1085.3 502.8C1094.0 494.1 1101.6 487.0 1102.2 487.0C1102.8 487.0 1108.5 481.9 1114.9 475.6C1156.2 435.2 1214.1 421.6 1336.5 423.4C1360.4 423.7 1359.5 424.2 1358.6 413.3C1355.0 366.0 1326.7 338.9 1275.8 333.8C1237.2 329.9 1195.9 341.7 1153.7 368.7C1150.0 371.1 1146.4 373.0 1145.6 373.0C1144.8 373.0 1138.8 363.4 1132.1 351.8C1125.5 340.1 1119.0 328.8 1117.8 326.7C1114.8 321.7 1115.4 321.0 1128.6 312.8C1194.0 272.3 1278.4 261.7 1343.0 285.7C1386.2 301.7 1414.4 333.4 1426.0 379.1C1431.1 399.0 1431.2 400.0 1432.0 495.0C1432.8 591.2 1432.9 591.7 1438.7 625.5C1440.7 637.0 1442.4 648.1 1442.4 650.0C1442.5 653.5 1442.5 653.5 1406.7 653.8C1371.0 654.0 1371.0 654.0 1370.0 651.8C1368.6 648.3 1365.0 622.9 1364.3 611.3C1364.0 605.7 1363.3 600.5 1362.9 599.8C1362.2 598.9 1358.9 601.8 1350.5 610.7C1318.8 644.1 1281.7 660.3 1233.4 661.7C1164.6 663.7 1108.9 632.6 1092.9 583.0C1091.4 578.4 1089.7 574.4 1089.2 574.2C1088.7 574.1 1084.0 577.5 1078.9 581.8C1039.7 614.7 1006.2 633.9 962.7 648.4C931.0 659.0 896.1 663.7 868.6 661.0ZM1497.2 652.8C1495.3 650.9 1495.5 284.7 1497.4 283.1C1498.3 282.3 1508.4 282.0 1532.6 282.2L1566.5 282.5L1566.8 308.5C1566.9 322.7 1567.4 334.8 1567.9 335.3C1568.4 335.8 1572.0 332.0 1576.2 326.3C1603.1 290.9 1638.1 273.6 1682.5 273.6C1747.7 273.6 1798.1 315.4 1816.0 384.2C1823.4 412.9 1823.4 411.4 1823.7 530.0C1823.9 588.6 1823.7 640.3 1823.3 645.0L1822.5 653.5L1786.5 653.5L1750.5 653.5L1749.9 535.5C1749.4 418.2 1749.4 417.4 1747.2 407.8C1736.9 362.6 1710.9 337.4 1671.6 334.4C1624.2 330.7 1584.8 366.0 1573.3 422.3C1571.8 429.6 1571.6 443.4 1571.1 542.0L1570.5 653.5L1534.5 653.8C1507.3 654.0 1498.1 653.7 1497.2 652.8ZM1270.4 601.5C1309.4 592.6 1336.4 572.9 1350.4 542.9C1357.6 527.6 1359.9 514.9 1360.0 491.8C1360.0 477.0 1360.0 477.0 1357.2 476.3C1353.0 475.3 1271.1 477.8 1256.5 479.5C1191.1 487.0 1161.0 507.9 1161.0 546.0C1161.0 574.5 1184.9 597.4 1220.5 603.0C1229.5 604.3 1262.2 603.4 1270.4 601.5ZM816.9 514.8C881.0 478.9 930.0 434.6 943.0 400.9C951.1 379.9 949.7 360.7 939.2 350.3C926.9 338.0 904.0 338.1 883.0 350.4C848.7 370.5 819.7 421.4 810.4 477.5C808.7 488.0 808.0 514.6 809.3 516.8C810.4 518.5 810.5 518.4 816.9 514.8ZM618.5 439.4C596.8 435.7 577.9 431.6 577.0 430.4C576.2 429.5 577.6 423.7 582.4 408.8C613.4 312.1 628.4 227.5 625.1 167.9C621.4 101.5 609.7 76.4 585.5 83.1C579.5 84.8 569.2 95.6 564.7 105.0C555.1 125.1 549.8 149.7 544.8 199.0C542.8 218.3 543.2 295.8 545.3 323.0C548.5 361.9 550.7 382.2 555.1 412.7C557.0 425.6 556.4 425.8 540.4 417.7C516.0 405.4 496.4 386.8 485.8 365.7C480.3 354.6 478.8 337.0 478.7 278.5C478.4 178.2 491.2 116.3 521.5 70.5C536.5 48.0 557.7 31.4 582.0 23.4C593.1 19.8 614.8 19.2 624.0 22.4C658.0 34.1 676.8 67.6 684.2 129.5C685.9 143.6 685.9 195.2 684.2 212.0C678.4 268.8 670.6 308.2 652.4 371.0C638.2 420.0 630.1 442.0 626.8 440.9C626.6 440.8 622.9 440.2 618.5 439.4ZM1842.5 354.8C1840.9 350.8 1836.1 339.4 1831.8 329.6C1827.5 319.7 1824.0 310.9 1824.0 309.9C1824.0 308.3 1836.7 299.4 1848.2 293.1L1854.0 290.0L1854.2 323.2C1854.5 356.5 1854.5 356.5 1851.4 359.2C1846.7 363.4 1845.6 362.8 1842.5 354.8Z\"/><path fill=\"var(--bead)\" fill-rule=\"evenodd\" d=\"M2003.2 652.8C2002.3 651.9 2002.0 625.3 2002.0 539.4C2002.0 445.4 2001.8 425.2 2000.5 415.7C1995.7 379.0 1980.5 355.3 1953.5 342.4C1923.1 328.0 1885.9 333.1 1855.5 356.0C1847.4 362.1 1846.2 362.5 1844.9 359.9C1844.2 358.6 1826.5 317.3 1824.6 312.4C1821.4 304.4 1864.7 282.4 1896.5 275.8C1912.2 272.6 1943.3 272.6 1959.6 275.8C2005.6 284.9 2038.7 309.3 2058.2 348.5C2066.0 364.1 2070.5 379.6 2074.1 403.5C2075.9 414.8 2076.6 650.6 2074.9 652.6C2073.3 654.5 2005.1 654.7 2003.2 652.8ZM455.1 531.8C453.9 528.3 451.7 523.2 450.4 520.4C449.1 517.6 448.0 514.8 448.0 514.3C448.0 512.8 438.6 498.8 436.2 496.6C435.0 495.5 434.0 494.0 434.0 493.2C434.0 491.5 413.7 471.0 412.1 471.0C411.4 471.0 407.5 468.1 403.3 464.5C399.1 460.9 394.5 457.7 393.1 457.3C391.7 457.0 389.4 456.1 388.0 455.4C383.7 453.1 371.5 448.3 368.2 447.5C363.4 446.5 363.5 445.4 368.7 444.0C371.3 443.4 373.9 442.5 374.5 442.0C376.5 440.4 383.1 437.0 384.2 437.0C384.8 437.0 388.1 435.3 391.4 433.1C394.8 431.0 400.6 427.4 404.5 425.2C414.2 419.6 429.0 404.7 438.2 391.3C445.2 381.2 453.0 367.3 453.0 365.0C453.0 363.6 457.4 354.0 458.0 354.0C458.3 354.0 459.1 356.7 459.7 360.1C460.3 363.4 461.6 367.0 462.4 367.9C463.3 368.9 464.5 371.2 465.1 373.1C465.8 375.0 467.3 377.9 468.6 379.7C469.9 381.4 471.0 383.4 471.0 384.1C471.0 384.8 472.7 387.4 474.8 389.9C476.9 392.4 481.0 397.6 484.0 401.5C492.7 412.9 510.4 427.8 519.0 430.8C519.8 431.1 521.2 431.9 522.0 432.6C524.1 434.4 535.2 440.0 536.6 440.0C537.2 440.0 538.3 440.7 539.0 441.4C539.6 442.2 542.6 443.4 545.7 444.1C550.9 445.3 551.0 445.4 548.8 446.6C547.5 447.3 545.7 447.9 544.7 448.0C543.8 448.0 542.2 448.4 541.2 449.0C540.3 449.5 537.7 450.6 535.5 451.6C527.5 454.9 520.4 458.4 517.3 460.7C515.6 462.0 513.8 463.0 513.3 463.0C512.9 463.0 509.1 466.0 505.0 469.6C500.9 473.2 495.8 477.4 493.8 478.9C487.4 483.7 465.0 515.0 465.0 519.1C465.0 520.2 463.9 522.7 462.6 524.8C461.2 526.8 459.8 530.6 459.5 533.2C458.6 539.5 457.9 539.2 455.1 531.8ZM1462.0 255.7C1462.0 252.7 1457.4 231.7 1455.7 226.5C1447.5 202.6 1436.5 194.1 1405.6 188.0C1391.4 185.2 1391.0 185.1 1391.0 184.1C1391.0 183.7 1395.9 182.3 1401.9 181.1C1440.6 173.6 1452.2 162.9 1459.0 128.5C1462.7 109.8 1463.1 109.2 1465.0 119.8C1472.6 162.2 1483.7 173.9 1523.3 181.0C1538.9 183.8 1538.9 184.7 1523.1 187.5C1485.3 194.3 1472.1 207.3 1466.0 244.0C1464.3 254.6 1463.9 256.0 1462.9 256.0C1462.4 256.0 1462.0 255.9 1462.0 255.7ZM1591.0 150.0C1586.8 132.9 1580.4 126.4 1564.2 122.4C1559.5 121.3 1555.5 119.9 1555.3 119.3C1555.1 118.7 1558.8 117.3 1563.6 116.1C1581.4 111.6 1587.2 105.5 1591.5 86.2C1592.4 82.3 1593.5 79.0 1593.9 79.0C1594.4 79.0 1595.5 82.3 1596.5 86.2C1601.3 106.5 1608.0 112.8 1629.7 117.5C1634.6 118.5 1634.6 119.8 1629.8 121.1C1605.6 127.7 1602.1 131.2 1596.0 154.8C1594.4 160.9 1593.5 160.1 1591.0 150.0Z\"/></svg>";
+
+/* ---------- Your year: a mirror-finish card of the year's details, made to be shared ---------- */
+const YEAR = 2026;
+const YR = {details:14, score:98, hours:41, rain:3, who:'Dani R.', car:'Black sedan'};
+const YR_HREF = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;500;600&family=Martian+Mono:wght@500&display=swap';
+function yrFonts(){
+  if (!document.querySelector('link[data-yr="gleam"]')){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = YR_HREF; l.dataset.yr = 'gleam'; document.head.appendChild(l); }
+  return Promise.all(['200 100px "Hanken Grotesk"', '500 62px "Hanken Grotesk"', '600 62px "Hanken Grotesk"', '500 62px "Martian Mono"'].map(f => document.fonts.load(f).catch(() => {})));
+}
+const svgImg = (svg, w, h) => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `).replace(/currentColor/g, '#eef3f7')); });
+async function drawGleamYear(cv, brand, kind){
+  const W = 1080, H = 1920, M = 96, c = cv.getContext('2d');
+  cv.width = W; cv.height = H;
+  const [mark, car] = await Promise.all([svgImg(WM.replace(/var\(--bead\)/g, '#8fd6f2'), 2055, 681), svgImg(carSVG('yr', kind), 770, 250)]);
+  const font = (w, px, f) => { c.font = `${w} ${px}px "${f || 'Hanken Grotesk'}"`; };
+  const track = (t, x, y, sp, al) => { const tw = c.measureText(t).width + sp * (t.length - 1); let px = al === 'c' ? x - tw / 2 : al === 'r' ? x - tw : x; [...t].forEach(ch => { c.fillText(ch, px, y); px += c.measureText(ch).width + sp; }); };
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+
+  /* a showroom: deep navy, one soft light from above */
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d1c29'); g.addColorStop(.55, '#07111a'); g.addColorStop(1, '#04090e');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(W / 2, 640, 0, W / 2, 640, 700); g.addColorStop(0, 'rgba(143,214,242,.15)'); g.addColorStop(1, 'rgba(143,214,242,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  /* the mark, and whose year it was */
+  if (mark) { const mh = 96, mw = mh * 2055 / 681; c.drawImage(mark, (W - mw) / 2, 132, mw, mh); }
+  font(500, 62, 'Martian Mono'); c.fillStyle = '#8fd6f2';
+  track(brand ? brand.toUpperCase() : 'YOUR ' + YEAR, W / 2, 336, brand ? 6 : 10, 'c');
+
+  /* the number, in chrome: sky above the horizon, road below */
+  const n = String(YR.details); font(200, 620);
+  const m = c.measureText(n), NB = 846, top = NB - m.actualBoundingBoxAscent;
+  g = c.createLinearGradient(0, top, 0, NB);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.3, '#d9f0fa'); g.addColorStop(.52, '#8fd6f2'); g.addColorStop(.525, '#13283a'); g.addColorStop(.66, '#2f5d7a'); g.addColorStop(1, '#dfeaf2');
+  const nx = (W - (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)) / 2 + m.actualBoundingBoxLeft;
+  c.fillStyle = g; c.fillText(n, nx, NB);
+  const spark = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill(); };
+  const sx = nx + m.actualBoundingBoxRight - m.actualBoundingBoxLeft - 12, sy = top - 4;
+  spark(sx, sy, 52, '#ffffff'); spark(sx + 62, sy + 76, 22, '#8fd6f2');
+
+  font(500, 72); c.fillStyle = '#eef3f7'; c.textAlign = 'center';
+  c.fillText(brand ? 'details in ' + YEAR : 'details this year', W / 2, NB + 108); c.textAlign = 'left';
+
+  /* the car on the showroom floor, and its reflection */
+  const cw = 888, ch = cw * 250 / 770, cx = (W - cw) / 2, cy = NB + 150, floor = cy + ch;
+  if (car) {
+    c.drawImage(car, cx, cy, cw, ch);
+    const off = document.createElement('canvas'); off.width = cw; off.height = ch;
+    const o = off.getContext('2d'); o.translate(0, ch); o.scale(1, -1); o.drawImage(car, 0, 0, cw, ch); o.setTransform(1, 0, 0, 1, 0, 0);
+    const rg = o.createLinearGradient(0, 0, 0, ch * .42); rg.addColorStop(0, 'rgba(0,0,0,.3)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    o.globalCompositeOperation = 'destination-in'; o.fillStyle = rg; o.fillRect(0, 0, cw, ch);
+    c.drawImage(off, cx, floor, cw, ch);
+  }
+  g = c.createLinearGradient(M, 0, W - M, 0); g.addColorStop(0, 'rgba(143,214,242,0)'); g.addColorStop(.5, 'rgba(143,214,242,.45)'); g.addColorStop(1, 'rgba(143,214,242,0)');
+  c.fillStyle = g; c.fillRect(M, floor - 1, W - 2 * M, 2);
+
+  /* the ledger */
+  const rows = [['Shine Score', YR.score + ''], ['Hours of hand work', YR.hours + ''], ['Rain days we moved', YR.rain + '']];
+  let ry = floor + 154;
+  rows.forEach(([k, v], i) => {
+    c.fillStyle = 'rgba(238,243,247,.12)'; c.fillRect(M, ry - 78, W - 2 * M, 2);
+    font(500, 62); c.fillStyle = '#a6b7c6'; c.fillText(k, M, ry);
+    font(600, 62); c.fillStyle = i ? '#eef3f7' : '#f2c14e'; c.textAlign = 'right'; c.fillText(v, W - M, ry); c.textAlign = 'left';
+    ry += 110;
+  });
+  c.fillStyle = 'rgba(238,243,247,.12)'; c.fillRect(M, ry - 78, W - 2 * M, 2);
+
+  /* signed */
+  font(500, 62, 'Martian Mono'); c.fillStyle = '#a6b7c6';
+  c.fillStyle = '#eef3f7'; track(YR.who.toUpperCase(), M, H - 120, 4); c.fillStyle = '#a6b7c6';
+  track(KINDS[kind || 'car'].name.toUpperCase(), W - M, H - 120, 4, 'r');
+}
 
 class SAApp extends HTMLElement {
   connectedCallback(){
@@ -209,6 +295,7 @@ class SAApp extends HTMLElement {
       <section class="vw" data-v="results"></section>
       <div class="scrim"></div><div class="sh"></div>
       <div class="toast"></div>
+      <div class="yr" aria-hidden="true"><canvas role="img" aria-label="Your year with Gleam"></canvas><div class="ya"><button class="cta ys">Share</button><button class="yx">Close</button></div></div>
       <nav class="tb"><button data-t="book">${ICON.book}Book</button><button data-t="live">${ICON.live}Live</button><button data-t="results">${ICON.results}Results</button><button data-t="garage">${ICON.garage}Garage</button></nav>
       <div class="tap"></div>
     </div></div>`;
@@ -222,6 +309,7 @@ class SAApp extends HTMLElement {
     // a real touch ends the demo, from the state it is in
     this.$('.sc').addEventListener('pointerdown', e => { if (e.isTrusted && this.demo) this.stopDemo(); }, true);
     this.buildBook(); this.buildGarage(); this.buildResults();
+    this.yearInit();
     const go = () => { this.later(() => { this.$('.sp').classList.add('off'); this.show('book'); if (this.demo) this.runDemo(); }, 1500); };
     if (this.demo && 'IntersectionObserver' in window){
       this.$('.sp').style.animationPlayState = 'paused';
@@ -496,13 +584,41 @@ class SAApp extends HTMLElement {
   buildGarage(){
     const v = this.$('[data-v="garage"]'), p = this.st.prefs;
     v.innerHTML = `<div class="hd"><span class="br">Garage</span><span class="by">2 cars</span></div>
+      <button class="yt"><img alt=""${this._yth ? ` src="${this._yth}"` : ''}><span><b>Your ${YEAR}, detailed</b><small>${YR.details} details. Share your year.</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
       <div class="gc"><div class="th">${carSVG('g1', this.st.kind)}</div><div class="row"><b>${KINDS[this.st.kind].name}</b><small>Daily</small></div><div class="due">${this.dueTxt || 'Wax due in 3 weeks'}</div></div>
       <div class="gc"><div class="th" style="filter:invert(.86) hue-rotate(180deg) saturate(.3)">${carSVG('g2')}</div><div class="row"><b>White sedan</b><small>Weekends</small></div><div class="due">Interior due next month</div></div>
       <h3>How you like it</h3>
       <div class="pref"><span>Unscented interior</span><button class="sw${p.scent ? ' on' : ''}" data-p="scent" aria-label="Unscented interior"></button></div>
       <div class="pref"><span>Skip tire shine</span><button class="sw${p.shine ? ' on' : ''}" data-p="shine" aria-label="Skip tire shine"></button></div>
       <div class="pref"><span>Pet hair focus</span><button class="sw${p.pet ? ' on' : ''}" data-p="pet" aria-label="Pet hair focus"></button></div>`;
+    v.querySelector('.yt').addEventListener('click', () => this.openYear());
     v.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => { p[b.dataset.p] = !p[b.dataset.p]; b.classList.toggle('on', p[b.dataset.p]); this.toast('Saved for every visit'); }));
+  }
+
+  /* ---------- Your year ---------- */
+  yearInit(){
+    this._touch = matchMedia('(pointer:coarse)').matches;
+    this.$('.ys').textContent = this._touch ? 'Share' : 'Download';
+    this.$('.ys').addEventListener('click', () => this.shareYear());
+    this.$('.yx').addEventListener('click', () => this.closeYear());
+    this.drawYear();
+  }
+  drawYear(){
+    const kind = this.st.kind;
+    if (this._yk === kind && this._yp) return this._yp;
+    this._yk = kind; const cv = this.$('.yr canvas'), name = 'my-' + YEAR + '-with-gleam.png';
+    return this._yp = yrFonts().then(() => drawGleamYear(cv, this.getAttribute('brand') ? (this.getAttribute('brand') + (this.getAttribute('brand-sub') ? ' ' + this.getAttribute('brand-sub') : '')) : '', kind)).then(() => new Promise(res => {
+      this._yth = cv.toDataURL('image/jpeg', .7); const im = this.$('[data-v="garage"] .yt img'); if (im) im.src = this._yth;
+      cv.toBlob(b => { this._yf = b && new File([b], name, {type:'image/png'}); res(); }, 'image/png');
+    }));
+  }
+  openYear(){ return this.drawYear().then(() => { const y = this.$('.yr'); y.classList.add('on'); y.setAttribute('aria-hidden', 'false'); }); }
+  closeYear(){ const y = this.$('.yr'); y.classList.remove('on'); y.setAttribute('aria-hidden', 'true'); }
+  shareYear(){
+    const f = this._yf, b = this.getAttribute('brand'), title = 'My ' + YEAR + ' with ' + (b || 'Gleam');
+    if (this._touch && f && navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f], title}).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = f ? URL.createObjectURL(f) : this.$('.yr canvas').toDataURL('image/png'); a.download = 'my-' + YEAR + '-with-gleam.png'; document.body.appendChild(a); a.click(); a.remove();
+    this.toast('Saved. Post it anywhere.');
   }
 
   /* ---------- Demo ---------- */
@@ -531,7 +647,7 @@ class SAApp extends HTMLElement {
   demoDone(){
     if (!this.demo) return;
     const ba = this.$('[data-v="done"] .ba'); let t0 = performance.now();
-    const sw = now => { if (!this.demo) return; const k = (now - t0) / 2600; ba.style.setProperty('--x', (50 + 42 * Math.sin(k * Math.PI * 2)) + '%'); if (k < 1) this._raf = requestAnimationFrame(sw); else { ba.style.setProperty('--x', '50%'); this.later(() => this.tapAt('[data-v="done"] .stars button:nth-child(5)', () => this.later(() => { if (!this.demo) return; this.reset(); this.$('.sp').classList.remove('off'); this.later(() => { this.$('.sp').classList.add('off'); this.show('book'); this.runDemo(); }, 1600); }, 2600)), 300); } };
+    const sw = now => { if (!this.demo) return; const k = (now - t0) / 2600; ba.style.setProperty('--x', (50 + 42 * Math.sin(k * Math.PI * 2)) + '%'); if (k < 1) this._raf = requestAnimationFrame(sw); else { ba.style.setProperty('--x', '50%'); this.later(() => this.tapAt('[data-v="done"] .stars button:nth-child(5)', () => { this.later(() => { if (this.demo) this.openYear(); }, 1400); this.later(() => { if (!this.demo) return; this.closeYear(); this.reset(); this.$('.sp').classList.remove('off'); this.later(() => { this.$('.sp').classList.add('off'); this.show('book'); this.runDemo(); }, 1600); }, 6600); }), 300); } };
     this.later(() => { t0 = performance.now(); this._raf = requestAnimationFrame(sw); }, 1600);
   }
   stopDemo(){

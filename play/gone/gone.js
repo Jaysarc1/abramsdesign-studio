@@ -109,12 +109,26 @@ h3 em{font-style:normal;color:var(--or)}
 .toast .ab button+button{background:#E6D6EE;color:var(--bg)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.vw,.trk,.bed .m i,.toast{transition:none}.stg li.now i,.pic .lv i{animation:none}}
+
+.yt{appearance:none;border:0;margin-top:auto;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;height:92px;padding:8px 14px 8px 8px;border-radius:14px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.yt img{display:block;width:44px;height:76px;border-radius:6px;object-fit:cover;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.yt b{display:block;font:900 15px/1 "Archivo","Arial Black",sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
+.yt small{display:block;margin-top:6px;font-size:12px;line-height:1.3;color:var(--mut)}
+.yt svg{width:16px;height:16px;fill:none;stroke:var(--or);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.row3.yr3{margin-top:0}
+.yr{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 16px 14px;background:rgba(23,8,31,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.yr.on{opacity:1;pointer-events:auto}
+.yr canvas{display:block;width:212px;height:377px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,252,247,.12),0 24px 44px -18px rgba(0,0,0,.8);transform:translateY(26px) scale(.94);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1) .08s,opacity .6s ease .08s}
+.yr.on canvas{transform:none;opacity:1}
+.yr .ya{display:grid;grid-template-columns:1fr 84px;gap:8px;width:212px;opacity:0;transition:opacity .5s ease .45s}
+.yr.on .ya{opacity:1}
+.yr .yx{appearance:none;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 14px/1 "Figtree",sans-serif;min-height:44px;cursor:pointer}
 `;
 
 
 /* theme="lime" re-colours the app in lime and black; crew="..." and hours="..." swap the crew line and the hours pill. Defaults stay as they were. */
 const LIME_MAP = {"#17081F": "#0B0C09", "#2A0E37": "#121410", "#3A1A49": "#1D2019", "#45245A": "#2A2E24", "#4B2A5C": "#2E3229", "#5C3A70": "#5B5E4C", "#7C6488": "#6C7263", "#B49BC3": "#A7AE8D", "#C4ADD1": "#BEC4A6", "#C93E0D": "#97A20F", "#CDB9D8": "#C6CBB5", "#D2BEDD": "#CCD1B6", "#D9C7E3": "#D5DABF", "#E24A12": "#B4C015", "#E6D6EE": "#E2E6CD", "#F3E9F8": "#EDF0DC", "#FF5A1F": "#D5E21F", "#FFC83D": "#E2C48E", "#FFD76E": "#EBD3A6", "#FFFCF7": "#FBFBF4"};
-const LIME_CSS = `.cta,.it[aria-pressed="true"],.it[aria-pressed="true"] span,.av{color:#121410}`;
+const LIME_CSS = `.yr{background:rgba(11,12,9,.84)}.cta,.it[aria-pressed="true"],.it[aria-pressed="true"] span,.av{color:#121410}`;
 function skin(el, html){
   const th = el.getAttribute('theme'), crew = el.getAttribute('crew'), hrs = el.getAttribute('hours');
   if (th === 'lime'){
@@ -128,6 +142,89 @@ function skin(el, html){
 }
 function crewOf(el){ const c = el.getAttribute('crew'); return c ? c.replace(/[<&"]/g, '') : 'Abdo'; }
 
+
+/* ---------- Your year: a poster of everything that left, made to be shared ---------- */
+const YEAR = 2026;
+const YR = {lbs:3420, pickups:4, donated:11, recycled:23, disposed:6, who:'Dana A.'};
+const YR_FONTS = {
+  base:{d:'Archivo', b:'Figtree', m:'Martian Mono', x:true, href:'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@500;600;700&family=Martian+Mono:wght@500&display=swap'},
+  lime:{d:'Sofia Sans Condensed', b:'Onest', m:'Space Mono', x:false, href:'https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800;900&family=Onest:wght@500;600;700&family=Space+Mono:wght@700&display=swap'}
+};
+function yrFonts(F){
+  if (!document.querySelector('link[data-yr="' + F.d + '"]')){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = F.href; l.dataset.yr = F.d; document.head.appendChild(l); }
+  const st = F.x ? 'ultra-expanded ' : '';
+  return Promise.all([`900 ${st}100px "${F.d}"`, `600 64px "${F.b}"`, `700 64px "${F.b}"`, `500 62px "${F.m}"`, `700 62px "${F.m}"`].map(f => document.fonts.load(f).catch(() => {}))).catch(() => {});
+}
+function drawGoneYear(cv, P, F, brand){
+  const W = 1080, H = 1920, M = 84, c = cv.getContext('2d');
+  cv.width = W; cv.height = H;
+  const st = v => { if ('fontStretch' in c) c.fontStretch = v; };
+  const disp = px => { c.font = `900 ${px}px "${F.d}"`; st(F.x ? 'ultra-expanded' : 'normal'); };
+  const body = (w, px) => { c.font = `${w} ${px}px "${F.b}"`; st('normal'); };
+  const mono = px => { c.font = `${F.m === 'Space Mono' ? 700 : 500} ${px}px "${F.m}"`; st('normal'); };
+  const tw = (t, sp) => c.measureText(t).width + sp * (t.length - 1);
+  const track = (t, x, y, sp, right) => { let px = right ? x - tw(t, sp) : x; [...t].forEach(ch => { c.fillText(ch, px, y); px += c.measureText(ch).width + sp; }); };
+  const ink = t => { const m = c.measureText(t); return m.actualBoundingBoxLeft + m.actualBoundingBoxRight; };
+  const fit = (t, maxW, start) => { let px = start; disp(px); while (ink(t) > maxW && px > 40) { px -= 2; disp(px); } return px; };
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  const IW = W - 2 * M;
+
+  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
+
+  /* the stack: how much, and where it went */
+  const num = YR.lbs.toLocaleString('en-US');
+  /* three lines where the type is wide, two where it runs condensed: whichever fills the slab without overrunning it */
+  const plan = ls => { const sz = ls.map(t => fit(t, IW, 520)); let y = 282; const bs = []; ls.forEach((t, i) => { disp(sz[i]); const m = c.measureText(t); y += m.actualBoundingBoxAscent; bs.push(y); y += Math.max(m.actualBoundingBoxDescent, 0) + 26; }); return {ls, sz, bs}; };
+  let L = plan([num, 'LBS.', 'GONE.']);
+  if (L.bs[2] > 960) L = plan([num, 'LBS. GONE.']);
+  if (L.bs[L.bs.length - 1] > 960) { const k = (960 - 282) / (L.bs[L.bs.length - 1] - 282); L.sz = L.sz.map(z => Math.floor(z * k)); let y = 282; L.bs = []; L.ls.forEach((t, i) => { disp(L.sz[i]); const m = c.measureText(t); y += m.actualBoundingBoxAscent; L.bs.push(y); y += Math.max(m.actualBoundingBoxDescent, 0) + 26; }); }
+  const lines = L.ls, sizes = L.sz, base = L.bs, last = lines.length - 1;
+  const SL = base[last] + 86;
+  c.fillStyle = P.or; c.fillRect(0, 0, W, SL);
+
+  /* top line: whose year it was, and the year */
+  c.fillStyle = P.deep;
+  const tag = (brand || 'Gone').toUpperCase(), yr = String(YEAR);
+  mono(62); const yw = tw(yr, 10);
+  let sp = 10; while (sp > 0 && tw(tag, sp) + yw + 56 > IW) sp--;
+  if (tw(tag, sp) + yw + 56 > IW) { disp(62); st('normal'); sp = 4; }
+  track(tag, M, 178, sp);
+  mono(62); track(yr, W - M, 178, 10, true);
+  c.fillRect(M, 214, IW, 6);
+
+  lines.forEach((t, i) => {
+    disp(sizes[i]); const m = c.measureText(t), x = M + m.actualBoundingBoxLeft;
+    if (i < last) { c.fillStyle = P.deep; c.fillText(t, x, base[i]); }
+    else { const body = t.slice(0, -1); c.fillStyle = P.deep; c.fillText(body, x, base[i]); c.fillStyle = P.ink; c.fillText('.', x + c.measureText(body).width, base[i]); }
+  });
+
+  /* the pile, to scale, and the count behind each colour */
+  const tot = YR.donated + YR.recycled + YR.disposed;
+  const seg = [[YR.disposed, P.lil, 'disposed'], [YR.recycled, P.sun, 'recycled'], [YR.donated, P.ok, 'donated']];
+  const top = SL + 96, R1 = top + 50, KB = H - 186 - 96 - 88, gap = Math.max(100, (KB - 186 - R1) / 2);
+  let ry = R1; const rows = [...seg].reverse();
+  rows.forEach(([n, col, w]) => {
+    c.fillStyle = col; c.beginPath(); c.roundRect(M, ry - 50, 50, 50, 12); c.fill();
+    disp(80); c.fillStyle = P.ink; const nw = c.measureText(String(n)).width; c.fillText(String(n), M + 84, ry);
+    body(600, 64); c.fillStyle = P.mut; c.fillText(w, M + 84 + nw + 24, ry);
+    ry += gap;
+  });
+  const kept = Math.round((YR.donated + YR.recycled) / tot * 100) + '%';
+  disp(132); c.fillStyle = P.ok; c.fillText(kept, M + c.measureText(kept).actualBoundingBoxLeft, KB);
+  body(700, 64); c.fillStyle = P.ink; c.fillText('never saw a landfill.', M, KB + 88);
+
+  /* the pile itself: one column, to scale, bottom to top */
+  const PX = W - M - 230, PW = 230, PB = KB + 88, PT = top, G = 10, ph = PB - PT - G * 2;
+  let py = PT;
+  seg.forEach(([n, col]) => { const h = ph * n / tot; c.fillStyle = col; c.beginPath(); c.roundRect(PX, py, PW, h, 12); c.fill(); py += h + G; });
+
+  /* signed */
+  c.fillStyle = P.line; c.fillRect(M, H - 186, IW, 3);
+  mono(62); c.fillStyle = P.mut;
+  track(YR.who.toUpperCase(), M, H - 92, 8);
+  track(YR.pickups + ' PICKUPS', W - M, H - 92, 8, true);
+}
+
 let N = 0;
 class JBApp extends HTMLElement {
   connectedCallback(){
@@ -136,6 +233,7 @@ class JBApp extends HTMLElement {
     R.innerHTML = `<style>${CSS}</style><div class="ph" role="group" aria-label="Gone${this.getAttribute('brand') ? ', the ' + this.getAttribute('brand').replace(/[<&"]/g, '') + ' app' : ''}"><div class="sc">
 <div class="sb"><span class="tm">9:41</span><span class="di"></span><span>5G</span></div>
 <div class="toast" id="toast"></div>
+<div class="yr" aria-hidden="true"><canvas role="img" aria-label="Your ${YEAR} with Gone"></canvas><div class="ya"><button class="cta ys" type="button">Share</button><button class="yx" type="button">Close</button></div></div>
 
 <section class="vw on" data-v="quote">
   <div class="top"><span class="br">${TRUCK}Gone</span><span class="pill">Daily 7 to 8</span></div>
@@ -166,7 +264,8 @@ class JBApp extends HTMLElement {
   <div class="ba"><div>${GARAGE_AFTER}</div><div class="bf">${GARAGE_BEFORE}</div><span class="tg tb">Before</span><span class="tg ta">After</span><span class="ln"></span><span class="kn"><svg width="16" height="12" viewBox="0 0 30 20" aria-hidden="true"><path d="M10 3L3 10l7 7M20 3l7 7-7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><input type="range" min="4" max="96" value="70" aria-label="Compare the space before and after"></div>
   <div class="went"><div class="d"><b class="nd">0</b><small>Donated</small></div><div class="r"><b class="nr">0</b><small>Recycled</small></div><div class="x"><b class="nx">0</b><small>Disposed</small></div></div>
   <div class="paid"><span>Paid, same as quoted</span><b class="pd">$0</b></div>
-  <div class="row3"><button type="button" class="pr" data-act="tip">Tip crew</button><button type="button" data-act="rev">Review</button><button type="button" data-act="again">Book again</button></div>
+  <button class="yt" type="button" data-act="year"><img alt=""><span><b>Your ${YEAR}</b><small>${YR.lbs.toLocaleString('en-US')} lbs gone. Share the poster.</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+  <div class="row3 yr3"><button type="button" class="pr" data-act="tip">Tip crew</button><button type="button" data-act="rev">Review</button><button type="button" data-act="again">Book again</button></div>
 </section>
 </div></div>`;
     if (this.hasAttribute('theme') || this.hasAttribute('crew') || this.hasAttribute('hours')) R.innerHTML = skin(this, R.innerHTML);
@@ -176,6 +275,23 @@ class JBApp extends HTMLElement {
     const later = (f, ms) => { st.t.push(setTimeout(f, ms)); };
     const clearAll = () => { st.t.forEach(clearTimeout); st.t = []; cancelAnimationFrame(st.raf); };
     const toast = (html, ms) => { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); if (ms) later(() => t.classList.remove('on'), ms); };
+    /* your year: drawn once the fonts are in, opened from the swept screen (and at the end of the demo) */
+    const lime = this.getAttribute('theme') === 'lime', F = lime ? YR_FONTS.lime : YR_FONTS.base;
+    const pc = h => lime ? (LIME_MAP[h] || h) : h;
+    const YP = {bg:pc('#2A0E37'), deep:pc('#2A0E37'), or:pc('#FF5A1F'), ink:pc('#FFFCF7'), ok:pc('#7FE0B0'), sun:pc('#FFC83D'), lil:pc('#B49BC3'), mut:pc('#CDB9D8'), line:'rgba(255,252,247,.16)'};
+    const ycv = $('.yr canvas'), ybrand = this.getAttribute('brand');
+    const touch = matchMedia('(pointer:coarse)').matches;
+    $('.ys').textContent = touch ? 'Share' : 'Download';
+    const yfile = 'my-' + YEAR + '-with-gone.png';
+    st.yready = yrFonts(F).then(() => new Promise(res => { drawGoneYear(ycv, YP, F, ybrand); $('.yt img').src = ycv.toDataURL('image/jpeg', .7); ycv.toBlob(b => { st.yf = b && new File([b], yfile, {type:'image/png'}); res(); }, 'image/png'); }));
+    const openYear = () => st.yready.then(() => { $('.yr').classList.add('on'); $('.yr').setAttribute('aria-hidden', 'false'); });
+    const closeYear = () => { $('.yr').classList.remove('on'); $('.yr').setAttribute('aria-hidden', 'true'); };
+    const shareYear = () => {
+      const f = st.yf, title = 'My ' + YEAR + ' with ' + (ybrand || 'Gone');
+      if (touch && f && navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f], title}).catch(() => {}); return; }
+      const a = document.createElement('a'); a.href = f ? URL.createObjectURL(f) : ycv.toDataURL('image/png'); a.download = yfile; document.body.appendChild(a); a.click(); a.remove();
+      toast('Saved. Post it anywhere.', 1800);
+    };
     const price = () => ITEMS.filter(i => st.sel.has(i.k)).reduce((a,i) => a + i.p, 0);
     const vol = () => ITEMS.filter(i => st.sel.has(i.k)).reduce((a,i) => a + i.v, 0);
     const draw = () => {
@@ -212,10 +328,10 @@ class JBApp extends HTMLElement {
         const c = {Donated:0, Recycled:0, Disposed:0}; st.sel.forEach(k => c[FATE[k]]++);
         $('.nd').textContent = c.Donated; $('.nr').textContent = c.Recycled; $('.nx').textContent = c.Disposed; $('.pd').textContent = '$' + price();
         const ba = $('.ba'), inp = $('.ba input');
-        if (st.demo) { let t0 = 0; const run = now => { if (!t0) t0 = now; const f = Math.min(1, (now - t0) / 2600), e = 1 - Math.pow(1 - f, 3), x = 92 - 84 * e; ba.style.setProperty('--x', x + '%'); inp.value = x; if (f < 1) st.raf = requestAnimationFrame(run); }; later(() => { st.raf = requestAnimationFrame(run); }, 500); later(restart, 7200); }
+        if (st.demo) { let t0 = 0; const run = now => { if (!t0) t0 = now; const f = Math.min(1, (now - t0) / 2600), e = 1 - Math.pow(1 - f, 3), x = 92 - 84 * e; ba.style.setProperty('--x', x + '%'); inp.value = x; if (f < 1) st.raf = requestAnimationFrame(run); }; later(() => { st.raf = requestAnimationFrame(run); }, 500); later(openYear, 4600); later(restart, 9800); }
       }
     };
-    const restart = () => { clearAll(); st.sel = new Set(); draw(); show('quote'); if (st.demo) demoQuote(); };
+    const restart = () => { clearAll(); closeYear(); st.sel = new Set(); draw(); show('quote'); if (st.demo) demoQuote(); };
     const demoQuote = () => { ['couch','boxes','cabinets','mattress'].forEach((k, i) => later(() => { st.sel.add(k); draw(); }, 700 + i * 650)); later(() => show('map'), 700 + 4 * 650 + 900); };
 
     /* touching the phone hands it over */
@@ -229,6 +345,9 @@ class JBApp extends HTMLElement {
     R.querySelector('[data-act="tip"]').addEventListener('click', () => toast('Tip is up to you, and only after the sweep.<div class="ab"><button type="button">$10</button><button type="button">Not now</button></div>', 0));
     R.querySelector('[data-act="rev"]').addEventListener('click', () => toast('Thanks. Your review goes to ' + crewOf(this) + ' first.', 2000));
     R.querySelector('[data-act="again"]').addEventListener('click', restart);
+    R.querySelector('[data-act="year"]').addEventListener('click', openYear);
+    $('.ys').addEventListener('click', shareYear);
+    $('.yx').addEventListener('click', closeYear);
     $('#toast').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { const t = $('#toast'); t.classList.remove('on'); } });
 
 
