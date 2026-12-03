@@ -147,14 +147,22 @@ button.tr:hover{background:var(--tint)}
 .rs div.tr:hover{background:var(--tint)}
 .touch>div{font:400 16px/1.4 var(--text)}
 .yes{color:var(--green)}.no{color:var(--red)}
+.trs .tr{grid-template-columns:2fr repeat(6,1fr)}
+.trs .tr .n{font:500 20px/1 var(--display);font-stretch:105%}
+.trs .tr .lbl{display:none;margin-bottom:6px}
+.feed .tr{grid-template-columns:120px 1.6fr 1.3fr 1.4fr 90px 110px}
+.feed .tr.mine{opacity:.5}
+.tbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:16px}
+.wrap>h2{font:600 13px/1 var(--display);font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;margin:32px 0 14px}
 
-@media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.tr{grid-template-columns:2fr 110px 1fr 1.4fr}.tr .hide{display:none}.tally .tr{grid-template-columns:2fr repeat(5,1fr)}.rs .tr{grid-template-columns:1.3fr 1fr 1fr 2fr}}
+@media (max-width:1100px){.trs .tr{grid-template-columns:1.6fr repeat(6,1fr)}.feed .tr{grid-template-columns:100px 1.4fr 1.2fr 1.2fr 80px 100px}.grid{grid-template-columns:repeat(2,1fr)}.tr{grid-template-columns:2fr 110px 1fr 1.4fr}.tr .hide{display:none}.tally .tr{grid-template-columns:2fr repeat(5,1fr)}.rs .tr{grid-template-columns:1.3fr 1fr 1fr 2fr}}
 @media (max-width:899px){
   :root{--bar:auto}
   .bar{grid-template-columns:1fr;justify-items:center;gap:14px;padding:16px var(--gr) 14px var(--gl)}
   .mark{justify-content:center}
   .sides{width:100%;max-width:460px}
-  .sides button{flex:1;justify-content:center;padding:12px 2px;font-size:12px;gap:4px;letter-spacing:.04em}
+  .sides{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .sides button{justify-content:center;padding:12px 2px;font-size:12px;gap:6px;letter-spacing:.06em}
   .tools{display:none}
   .stats{grid-template-columns:repeat(2,1fr);text-align:center}
   .stat{border-bottom:1px solid var(--rule);padding:16px}
@@ -191,6 +199,12 @@ button.tr:hover{background:var(--tint)}
   .tally .tr.th{display:grid}
   .tally .tr.th>:first-child{display:none}
   .rs .tr{grid-template-columns:1fr}
+  .trs .tr{grid-template-columns:repeat(3,1fr);gap:8px 10px}
+  .trs .tr>:first-child{grid-column:1/-1}
+  .trs .tr .n{font-size:18px}
+  .trs .tr .lbl{display:block}
+  .feed .tr{grid-template-columns:1fr}
+  .tbar{justify-content:center}
   .sent{text-align:center;border-left:0;border-top:2px solid var(--patina);border-radius:0 0 var(--r) var(--r)}
   .card .row{justify-content:center}
 }
@@ -205,6 +219,7 @@ button.tr:hover{background:var(--tint)}
     <button data-v="notes" aria-pressed="false">Notes <i id="cNotes">0</i></button>
     <button data-v="pipeline" aria-pressed="false">Pipeline <i id="cLeads">0</i></button>
     <button data-v="results" aria-pressed="false">Results <i id="cRes">0</i></button>
+    <button data-v="traffic" aria-pressed="false">Traffic <i id="cTr">0</i></button>
   </nav>
   <div class="tools"><button class="btn sm" id="reload" hidden>Refresh</button></div>
 </header>
@@ -281,6 +296,15 @@ button.tr:hover{background:var(--tint)}
       <div class="chips" id="rFilter" style="margin-bottom:16px"></div>
       <div class="table rs" id="rTable"></div>
     </section>
+    <section id="vTraffic" class="wrap" hidden>
+      <h1>Traffic</h1>
+      <p class="lede">Every QR card scan and every visit to a site, with where, on what and for how long. Your own visits stop counting once you open the Front Door on a device.</p>
+      <div class="tbar"><div class="chips" id="tPeriod"></div><div class="chips" id="tOpts"></div></div>
+      <div class="counts" id="tCounts"></div>
+      <div class="table trs" id="tSites"></div>
+      <h2>Latest activity</h2>
+      <div class="table feed" id="tFeed"></div>
+    </section>
   </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -300,7 +324,7 @@ const RES={sent:'Sent',no_answer:'No answer',replied:'Replied',interested:'Inter
 const NS={new:'New',approved:'Approved',done:'Done',declined:'Declined'};
 const ROUTE=['No site: pitch Starter','Broken site: Starter or Refresh','Dated template: Refresh','Forgettable: Refresh or Signature','Good site: Signature','Excellent site: low priority'];
 const RATE=['None','Broken','Dated','Forgettable','Good','Excellent'];
-let key=store.get('fd_key')||'', S=null, INBOX=[], view='sites', cur=null, grp='All', oF='Active', nF='new', leadRating=null, rInd='', rF='Pitched';
+let key=store.get('fd_key')||'', S=null, INBOX=[], view='sites', cur=null, grp='All', oF='Active', nF='new', leadRating=null, rInd='', rF='Pitched', TR=null, tP='30 days', tBots=false;
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
 async function api(body){
@@ -315,7 +339,7 @@ function lockMsg(why){
   $('#lockMsg').textContent=m;
 }
 async function open_(){
-  try{await api({a:'load'});store.set('fd_key',key);$('#lock').hidden=true;$('#app').hidden=false;$('#tabs').hidden=false;$('#reload').hidden=false;render()}
+  try{await api({a:'load'});store.set('fd_key',key);$('#lock').hidden=true;$('#app').hidden=false;$('#tabs').hidden=false;$('#reload').hidden=false;render();loadTraffic()}
   catch(e){if(e.why==='key')store.set('fd_key',null);$('#lock').hidden=false;lockMsg(e.why)}
 }
 $('#lockForm').onsubmit=e=>{e.preventDefault();key=$('#key').value.trim();if(key)open_()};
@@ -328,7 +352,7 @@ const later=s=>STAGE[s.stage]&&['contacted','talking','quoted','won','lost'].inc
 
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
-  ['sites','outreach','notes','pipeline','results'].forEach(v=>$('#v'+v[0].toUpperCase()+v.slice(1)).hidden=v!==view);
+  ['sites','outreach','notes','pipeline','results','traffic'].forEach(v=>$('#v'+v[0].toUpperCase()+v.slice(1)).hidden=v!==view);
   const all=sites(), fresh=INBOX.filter(n=>n.status==='new').length;
   $('#cSites').textContent=all.length;
   $('#cOut').textContent=all.filter(later).length;
@@ -345,7 +369,8 @@ function render(){
   $('#sTalk').textContent=n('talking').length; $('#sTalkE').textContent=all.filter(s=>s.due&&s.due<=today()&&!['won','lost'].includes(s.stage)).length+' due now';
   $('#sQuote').textContent=money(sum(n('quoted'))); $('#sQuoteE').textContent=n('quoted').length+' open';
   $('#sWon').textContent=money(sum(n('won'))); $('#sWonE').textContent=n('won').length+' clients';
-  ({sites:rSites,outreach:rOut,notes:rNotes,pipeline:rLeads,results:rResults})[view]();
+  $('#cTr').textContent=TR?events(7).filter(e=>e.k==='scan'||e.k==='visit').length:'·';
+  ({sites:rSites,outreach:rOut,notes:rNotes,pipeline:rLeads,results:rResults,traffic:rTraffic})[view]();
 }
 
 /* Sites */
@@ -410,6 +435,7 @@ function rDetail(){
         <label class="field" style="grid-column:span 3"><span class="cap">Next step</span><input class="in" name="next" value="${esc(s.next)}" maxlength="240"></label>
         <div class="row"><button class="btn dark" type="submit">Log it</button></div>
       </form></div>
+    <div class="sect"><h2>Traffic <span class="cap">all time</span></h2>${siteTraffic(cur)}</div>
     <div class="sect"><h2>Client notes <span class="cap">${notes.length}</span></h2>
       ${notes.length?notes.map(noteCard).join(''):'<p class="empty">No notes yet. Send the owner their notes link once they’re on board.</p>'}</div>
   </div>`;
@@ -474,6 +500,60 @@ function rResults(){
   $('#rTable').innerHTML=`<div class="tr th"><span class="cap">Business</span><span class="cap">Pitched</span><span class="cap">Result</span><span class="cap">Notes and what was sent</span></div>`+(list.map(row).join('')||'<div class="tr"><p class="empty">Nothing here yet.</p></div>');
   const go=b=>{cur=b.dataset.s;view='sites';render();document.body.classList.add('viewing')};
   $('#rTable').querySelectorAll('div.tr[data-s]').forEach(b=>{b.onclick=e=>{if(!e.target.closest('a'))go(b)};b.onkeydown=e=>{if(e.key==='Enter')go(b)}});
+}
+
+/* Traffic */
+const BOTS=/^(Council Bluffs|Ashburn|Boardman|The Dalles|Prineville|Quincy)$/i;
+const DAY=864e5;
+async function loadTraffic(fresh){try{const j=await api({a:'traffic',fresh:!!fresh});TR=j;render()}catch(e){}}
+function nameOf(s){const o=S.sites[s];if(o)return o.n;return String(s).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
+function events(days){
+  if(!TR)return [];
+  const me=new Set(TR.me||[]), since=days?Date.now()-days*DAY:0;
+  const out=[];
+  for(const x of TR.scans)out.push(Object.assign({k:'scan'},x));
+  for(const x of TR.oldViews)out.push(Object.assign({k:'visit'},x));
+  for(const x of TR.hits)out.push(Object.assign({k:'visit'},x));
+  return out.filter(e=>e.at>=since).map(e=>Object.assign(e,{mine:!!(e.vid&&me.has(e.vid)),bot:BOTS.test(e.ci||'')}))
+    .filter(e=>tBots||(!e.mine&&!e.bot)).sort((a,b)=>b.at-a.at);
+}
+const dur=ms=>{if(!ms)return '';const s=Math.round(ms/1000);return s<60?s+'s':Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'};
+const when=t=>{const d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+function tally(list){
+  const v=list.filter(e=>e.k==='visit'),sc=list.filter(e=>e.k==='scan'),timed=v.filter(e=>e.ms>1000);
+  return {scans:sc.length,visits:v.length,people:new Set(list.map(e=>e.vid).filter(Boolean)).size,avg:timed.length?timed.reduce((a,e)=>a+e.ms,0)/timed.length:0,
+    lastScan:sc[0]&&sc[0].at,lastVisit:v[0]&&v[0].at};
+}
+function siteTraffic(s){
+  if(!TR)return '<p class="empty">Loading traffic.</p>';
+  const t=tally(events(0).filter(e=>e.s===s));
+  if(!t.scans&&!t.visits)return '<p class="empty">No scans or visits yet.</p>';
+  return `<div class="counts"><div class="count"><span class="cap">QR scans</span><b>${t.scans}</b></div><div class="count"><span class="cap">Visits</span><b>${t.visits}</b></div><div class="count"><span class="cap">Avg time</span><b>${dur(t.avg)||'·'}</b></div></div><p class="route">${t.lastScan?'Last scan '+when(t.lastScan)+'. ':''}${t.lastVisit?'Last visit '+when(t.lastVisit)+'.':''}</p>`;
+}
+function rTraffic(){
+  const P={'7 days':7,'30 days':30,'All time':0};
+  $('#tPeriod').innerHTML=Object.keys(P).map(x=>`<button class="chip" aria-pressed="${x===tP}">${x}</button>`).join('');
+  $('#tPeriod').querySelectorAll('button').forEach(b=>b.onclick=()=>{tP=b.textContent;rTraffic()});
+  $('#tOpts').innerHTML=`<button class="chip" id="tB" aria-pressed="${tBots}">Show mine and bots</button><button class="chip" id="tR">Refresh</button>`;
+  $('#tB').onclick=()=>{tBots=!tBots;rTraffic()};
+  $('#tR').onclick=async()=>{toast('Checking for new scans');await loadTraffic(true);toast('Up to date')};
+  if(!TR){$('#tCounts').innerHTML='<p class="empty">Loading traffic.</p>';$('#tSites').innerHTML='';$('#tFeed').innerHTML='';return}
+  const list=events(P[tP]), t=tally(list);
+  $('#tCounts').innerHTML=[['QR scans',t.scans],['Visits',t.visits],['Visitors',t.people],['Avg time on page',dur(t.avg)||'·']].map(([l,v])=>`<div class="count"><span class="cap">${l}</span><b>${v}</b></div>`).join('');
+  const by={};for(const e of list)(by[e.s]=by[e.s]||[]).push(e);
+  const rows=Object.entries(by).map(([s,l])=>Object.assign({s},tally(l))).sort((a,b)=>Math.max(b.lastScan||0,b.lastVisit||0)-Math.max(a.lastScan||0,a.lastVisit||0));
+  const c=(l,v,cl)=>`<div><span class="cap lbl">${l}</span><span class="${cl||'sm'}">${v}</span></div>`;
+  $('#tSites').innerHTML=`<div class="tr th"><span class="cap">Site</span><span class="cap">QR scans</span><span class="cap">Last scan</span><span class="cap">Visits</span><span class="cap">Visitors</span><span class="cap">Avg time</span><span class="cap">Last visit</span></div>`+
+    (rows.map(r=>`<div class="tr" data-s="${esc(r.s)}" role="button" tabindex="0" style="cursor:pointer"><div class="nm">${esc(nameOf(r.s))}</div>${c('QR scans',r.scans,'n')}${c('Last scan',r.lastScan?fmtD(new Date(r.lastScan).toLocaleDateString('en-CA')):'·')}${c('Visits',r.visits,'n')}${c('Visitors',r.people||'·')}${c('Avg time',dur(r.avg)||'·')}${c('Last visit',r.lastVisit?fmtD(new Date(r.lastVisit).toLocaleDateString('en-CA')):'·')}</div>`).join('')||'<div class="tr"><p class="empty">Nothing in this period.</p></div>');
+  $('#tSites').querySelectorAll('div.tr[data-s]').forEach(b=>b.onclick=()=>{if(!S.sites[b.dataset.s])return;cur=b.dataset.s;view='sites';render();document.body.classList.add('viewing')});
+  const feed=list.slice(0,80);
+  $('#tFeed').innerHTML=`<div class="tr th"><span class="cap">When</span><span class="cap">Site</span><span class="cap">What</span><span class="cap">Where</span><span class="cap">Time</span><span class="cap">Who</span></div>`+
+    (feed.map(e=>`<div class="tr${e.mine||e.bot?' mine':''}"><span class="sm">${when(e.at)}</span><div class="nm">${esc(nameOf(e.s))}</div>
+      <span class="sm">${e.k==='scan'?'QR scan':'Visit · '+esc(e.pg||'landing')+(e.src==='qr'?' · from QR':e.src==='link'&&e.ref?' · from '+esc(e.ref):'')}</span>
+      <span class="sm">${esc([e.ci,e.rg].filter(Boolean).join(', ')||'·')}${e.dv?' · '+esc(e.dv):''}${e.bot?' · likely a bot':''}</span>
+      <span class="sm">${dur(e.ms)||'·'}</span>
+      <span class="sm">${e.vid?`<button class="btn sm" data-me="${esc(e.vid)}" data-on="${!e.mine}">${e.mine?'Not me':'That’s me'}</button>`:''}</span></div>`).join('')||'<div class="tr"><p class="empty">Nothing in this period.</p></div>');
+  $('#tFeed').querySelectorAll('[data-me]').forEach(b=>b.onclick=async()=>{try{const j=await api({a:'me',vid:b.dataset.me,on:b.dataset.on==='true'});TR.me=j.me;toast(b.dataset.on==='true'?'Hidden: that device is you':'Counted again');render()}catch(e){toast('Couldn’t save that.')}});
 }
 
 /* Outreach */

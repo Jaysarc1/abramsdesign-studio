@@ -7,6 +7,7 @@
 const crypto = require('crypto');
 const SEED = require('./_fd-sites.js');
 const PITCHES = require('./_fd-pitches.js');
+const T = require('./_fd-traffic.js');
 
 const ACCESS = 'private';
 const STATE = 'fd/state.json';
@@ -188,6 +189,8 @@ module.exports = async (req, res) => {
     }
 
     if (b.a === 'load') {
+      // Whoever opens the Front Door is Jason: his own visits to the sites stop counting on this device.
+      res.setHeader('Set-Cookie', 'fd_me=1; Domain=abramsdesign.studio; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax');
       const [st, inbox] = await Promise.all([loadState(), readJson(INBOX, [])]);
       return res.json({ ok: true, state: st, inbox, lists: { STAGES, TIERS, CHANNELS, RESULTS, NOTE_STATUS, LEAD_STATUS } });
     }
@@ -269,6 +272,24 @@ module.exports = async (req, res) => {
       await writeJson(STATE, (st.updated = new Date().toISOString(), st));
       await logDay({ k: 'lead' });
       return res.json({ ok: true, state: st });
+    }
+
+    if (b.a === 'traffic') {
+      const now = new Date();
+      const months = [0, 1, 2].map((i) => T.month(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 15)));
+      const [old, ...hits] = await Promise.all([T.legacy(!!b.fresh)].concat(months.map((m) => T.readJson(T.hitsPath(m), []))));
+      const st = await loadState();
+      return res.json({ ok: true, scans: old.scans, oldViews: old.views, hits: [].concat(...hits.reverse()), me: st.me || [], at: old.at });
+    }
+
+    if (b.a === 'me') {
+      const st = await loadState();
+      const vid = str(b.vid, 16);
+      if (!vid) return res.status(400).json({ ok: false });
+      st.me = (st.me || []).filter((x) => x !== vid);
+      if (b.on !== false) st.me.push(vid);
+      await writeJson(STATE, (st.updated = new Date().toISOString(), st));
+      return res.json({ ok: true, me: st.me });
     }
 
     if (b.a === 'log') {
