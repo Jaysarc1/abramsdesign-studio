@@ -1,6 +1,41 @@
 {
  "redirects": [
   {
+   "source": "/aaa-custom-pools/:rest*",
+   "destination": "/aaa/",
+   "permanent": false
+  },
+  {
+   "source": "/compson-associates/:rest*",
+   "destination": "/compson/",
+   "permanent": false
+  },
+  {
+   "source": "/embick-roofing/:rest*",
+   "destination": "/embick/",
+   "permanent": false
+  },
+  {
+   "source": "/jennifer-garrigues/:rest*",
+   "destination": "/garrigues/",
+   "permanent": false
+  },
+  {
+   "source": "/gisondo-law/:rest*",
+   "destination": "/gisondo/",
+   "permanent": false
+  },
+  {
+   "source": "/marc-julien-homes/:rest*",
+   "destination": "/marc-julien/",
+   "permanent": false
+  },
+  {
+   "source": "/urban-design-studio/:rest*",
+   "destination": "/uds/",
+   "permanent": false
+  },
+  {
    "source": "/mini",
    "destination": "/mini/",
    "permanent": false

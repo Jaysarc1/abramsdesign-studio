@@ -3,28 +3,28 @@
 // Unknown addresses are passed on to abramsdesign.studio unchanged and not counted.
 const T = require('./_fd-traffic.js');
 const SITE = 'https://abramsdesign.studio/';
-// card id (as printed, with its 6-letter code) -> where it lands
+// card id (as printed, with its 6-letter code) -> where it lands (Dec 3: seven moved from old copies to the current Landings)
 const CARDS = {
-  'aaa-custom-pools-k30l7t': 'aaa-custom-pools',
+  'aaa-custom-pools-k30l7t': 'aaa/',
   'american-aircraft-r4v8kq': 'american-aircraft',
   'amrl-z0j1ps': 'amrl',
   'boyd-m54zuz': 'boyd',
   'burlington-rockenbach-yi6n0c': 'burlington-rockenbach',
-  'compson-k49y8m': 'compson-associates',
+  'compson-k49y8m': 'compson/',
   'dasign-m2x7td': 'dasign',
   'edwards-air-ioma1f': 'edwards-air',
-  'embick-mi4eer': 'embick-roofing',
-  'garrigues-2vp48u': 'jennifer-garrigues',
-  'gisondo-981rx5': 'gisondo-law',
+  'embick-mi4eer': 'embick/',
+  'garrigues-2vp48u': 'garrigues/',
+  'gisondo-981rx5': 'gisondo/',
   'handal-6uon45': 'handal',
   'harolds-5rib6d': 'harolds',
   'harris-hill-krl29r': 'harris-hill',
-  'marc-julien-d1kzn1': 'marc-julien-homes',
+  'marc-julien-d1kzn1': 'marc-julien/',
   'mark-timothy-wz5tvq': 'mark-timothy',
   'rybovich-21z5o3': 'rybovich',
   'smith-moore-waj66v': 'smith-moore',
   'steiger-e21wnq': 'steiger',
-  'urban-design-studio-kng1al': 'urban-design-studio'
+  'urban-design-studio-kng1al': 'uds/'
 };
 // short names that scanned the same card on the old forwarder
 const ALIAS = { harrishill: 'harris-hill-krl29r', uds: 'urban-design-studio-kng1al' };
