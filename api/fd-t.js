@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
       const where = T.fromPath(str(b.p, 200));
       let ref = '';
       try { ref = b.r ? new URL(String(b.r)).hostname : ''; } catch (e) {}
-      const qr = !!jar.ads_fwd || ref === 'view.abramsdesign.studio';
+      const qr = !!jar.fd_qr || !!jar.ads_fwd || ref === 'view.abramsdesign.studio';
       if (ref === 'abramsdesign.studio' || ref === 'www.abramsdesign.studio') ref = '';
       list.push({
         id, at: Date.now(), s: where.s, pg: where.pg, src: qr ? 'qr' : ref ? 'link' : 'direct', ref: ref.slice(0, 80),

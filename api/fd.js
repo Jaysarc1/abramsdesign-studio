@@ -277,9 +277,11 @@ module.exports = async (req, res) => {
     if (b.a === 'traffic') {
       const now = new Date();
       const months = [0, 1, 2].map((i) => T.month(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 15)));
-      const [old, ...hits] = await Promise.all([T.legacy(!!b.fresh)].concat(months.map((m) => T.readJson(T.hitsPath(m), []))));
+      const [old, ...files] = await Promise.all([T.legacy(!!b.fresh)].concat(
+        months.map((m) => T.readJson(T.hitsPath(m), [])), months.map((m) => T.readJson('fd/scans/' + m + '.json', []))));
+      const hits = files.slice(0, 3), scans = files.slice(3);
       const st = await loadState();
-      return res.json({ ok: true, scans: old.scans, oldViews: old.views, hits: [].concat(...hits.reverse()), me: st.me || [], at: old.at });
+      return res.json({ ok: true, scans: old.scans.concat(...scans), oldViews: old.views, hits: [].concat(...hits.reverse()), me: st.me || [], at: old.at });
     }
 
     if (b.a === 'me') {

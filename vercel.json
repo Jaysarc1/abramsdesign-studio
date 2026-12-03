@@ -383,6 +383,16 @@
  ],
  "rewrites": [
   {
+   "source": "/:path*",
+   "has": [
+    {
+     "type": "host",
+     "value": "view.abramsdesign.studio"
+    }
+   ],
+   "destination": "/api/fd-q?p=:path*"
+  },
+  {
    "source": "/americanaircraftsalesfullsite/",
    "destination": "/mini/americanaircraftsales-live/"
   },
@@ -860,6 +870,21 @@
   }
  ],
  "headers": [
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "view.abramsdesign.studio"
+    }
+   ],
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
   {
    "source": "/front-door/(.*)",
    "headers": [
