@@ -584,7 +584,7 @@ class SAApp extends HTMLElement {
   buildGarage(){
     const v = this.$('[data-v="garage"]'), p = this.st.prefs;
     v.innerHTML = `<div class="hd"><span class="br">Garage</span><span class="by">2 cars</span></div>
-      <button class="yt"><img alt=""${this._yth ? ` src="${this._yth}"` : ''}><span><b>Your ${YEAR}, detailed</b><small>${YR.details} details. Share your year.</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      <button class="yt"><img alt=""${this._yth ? ` src="${this._yth}"` : ''}><span><b>Your ${YEAR}</b><small>${YR.details} details. Share your year.</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
       <div class="gc"><div class="th">${carSVG('g1', this.st.kind)}</div><div class="row"><b>${KINDS[this.st.kind].name}</b><small>Daily</small></div><div class="due">${this.dueTxt || 'Wax due in 3 weeks'}</div></div>
       <div class="gc"><div class="th" style="filter:invert(.86) hue-rotate(180deg) saturate(.3)">${carSVG('g2')}</div><div class="row"><b>White sedan</b><small>Weekends</small></div><div class="due">Interior due next month</div></div>
       <h3>How you like it</h3>
