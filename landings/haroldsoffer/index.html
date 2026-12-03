@@ -263,6 +263,11 @@ h1{margin:0;font-family:var(--serif);font-weight:300;font-variation-settings:"op
   .tier .r-n{grid-column:1;grid-row:1}
   .tier .r-p{grid-column:2;grid-row:1}
   .tier .dnote{text-align:left}
+  /* dec3: Optional Care lines up at the very bottom of all three offers */
+  .tiers{align-items:stretch}
+  .tiers>.tier{display:flex;flex-direction:column;padding-bottom:6px}
+  .tier>.copt{margin-top:auto}
+  .tier>:nth-last-child(2){margin-bottom:22px}
 }
 .blk .terms,.terms{display:block}
 @media print{.room>.lock,.otabs{display:none}.tiers>.tier{display:block!important}}
