@@ -1058,8 +1058,13 @@ transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}
 /* nov26: every label and figure centred on its field, on desktop as on the phone */
 .fields label,.su-row label{text-align:center}
 .calc .in input{text-align:center}
-/* nov26: the first year sits right under the monthly line, the full commitment in plain sight */
-.tier-sub.tier-yr{padding-top:6px}
+/* dec3: Care sits below what's included, marked optional, apart from the offer */
+.opt{display:grid;grid-template-columns:148px minmax(0,1fr) auto;column-gap:28px;row-gap:8px;align-items:baseline;margin-top:22px;padding:18px 0 16px;border-top:1px solid var(--graphite)}
+.opt .opt-t{grid-column:1/-1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--patina)}
+@media (min-width:1000px){.tier .opt{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}.tier .opt .r-d{grid-column:1/-1;grid-row:3;font-size:15px}.tier .opt .r-n{grid-column:1;grid-row:2}.tier .opt .r-p{grid-column:2;grid-row:2}}
+@media (max-width:640px){.tier .opt{grid-template-columns:1fr;text-align:center}.tier .opt .r-p{text-align:center;margin-top:4px}}
+/* dec3: the logo's why, spelled out under the close-up */
+.cur .why{display:block;margin-top:12px;font-family:var(--text);font-size:15px;line-height:1.45;color:var(--pencil);text-transform:none;letter-spacing:0}
 
 /* nov30: the offer serif's hairlines about twice as thick (his yes), everywhere it's used */
 .ttl h2,h1,.r-n,.r-p,.was,.anchor,.price,.care-p,.amt,.blk-n,.blk-p,.logic p,.in input,.res,.tier-h h3,.tier-p,.tier-mo,.su-q,.otabs b{-webkit-text-stroke:.018em currentColor;paint-order:stroke fill}
@@ -1160,20 +1165,17 @@ transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}
         <section class="tier tier-rec rv o-on" id="tier-1" role="tabpanel" aria-labelledby="o-1">
           <span class="rec">Recommended</span>
           <div class="tier-h"><span class="mono tier-n">I</span><h3>Open the Gate</h3><span class="tier-p">$10,500</span></div>
-          <div class="tier-sub"><span class="mono">Then every month</span><span class="tier-mo">$1,500<span class="per"> / mo</span></span></div>
-          <div class="tier-sub tier-yr"><span class="mono">First year</span><span class="tier-mo">$28,500</span></div>
           <ul class="rows">
             <li><span class="r-n">Website</span><span class="r-d">The full Upper Garden site, with your menu, events and private parties.</span><span class="r-p"><span class="was">$25,000</span>$7,500<small>Founding rate</small></span></li>
-            <li><span class="r-n">Logo refresh</span><span class="r-d">Your mark refined, with palette, type and a usage guide.<span class="cur"><img src="img/ug-current.webp" alt="Garden, from the current Upper Garden logo file" width="488" height="150" loading="lazy"><span class="mono">Your current file, up close</span></span></span><span class="r-p">$3,000</span></li>
+            <li><span class="r-n">Logo refresh</span><span class="r-d">Your mark refined, with palette, type and a usage guide.<span class="cur"><img src="img/ug-current.webp" alt="Garden, from the current Upper Garden logo file" width="488" height="150" loading="lazy"><span class="mono">Your current file, up close</span><span class="why">Why: your current logo is a low-resolution image, so it blurs and breaks apart up close, as you can see above. It can&rsquo;t be cut into a sign, printed cleanly on cups and bags, or recolored, so we redraw it as clean artwork that stays sharp at any size.</span></span></span><span class="r-p">$3,000</span></li>
             <li><span class="r-n">Domain</span><span class="r-d">theuppergardenwpb.com*</span><span class="r-p">At cost</span></li>
-            <li><span class="r-n">Care</span><span class="r-d">Hosting, security, monthly edits, a new section each quarter.</span><span class="r-p">$1,500<span class="per"> / mo</span></span></li>
           </ul>
           <p class="dnote">*This domain is available for purchase.</p>
+          <div class="opt"><span class="mono opt-t">Optional</span><span class="r-n">Care</span><span class="r-d">Hosting, security, monthly edits, a new section each quarter.</span><span class="r-p">$1,500<span class="per"> / mo</span></span></div>
         </section>
         <section class="tier rv" id="tier-2" role="tabpanel" aria-labelledby="o-2">
           <div class="tier-h"><span class="mono tier-n">II</span><h3>Grow</h3><span class="tier-p">$13,500</span></div>
           <div class="tier-sub"><span class="mono">Then every month</span><span class="tier-mo">$8,500<span class="per"> / mo</span></span></div>
-          <div class="tier-sub tier-yr"><span class="mono">First year</span><span class="tier-mo">$115,500</span></div>
           <ul class="rows">
             <li><span class="r-n">Open the Gate</span><span class="r-d">Website, logo refresh, domain and care.</span><span class="r-p">$10,500</span></li>
             <li><span class="r-n">Ads setup</span><span class="r-d">Google and Meta campaigns, tracked from the first click to the order.</span><span class="r-p">$1,500</span></li>
@@ -1185,7 +1187,6 @@ transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}
         <section class="tier rv" id="tier-3" role="tabpanel" aria-labelledby="o-3">
           <div class="tier-h"><span class="mono tier-n">III</span><h3>Full Garden</h3><span class="tier-p">$43,000</span></div>
           <div class="tier-sub"><span class="mono">Then every month</span><span class="tier-mo">$9,500<span class="per"> / mo</span></span></div>
-          <div class="tier-sub tier-yr"><span class="mono">First year</span><span class="tier-mo">$157,000</span></div>
           <ul class="rows">
             <li><span class="r-n">Grow</span><span class="r-d">Website, logo, care, ads, content and your Neighborhood Card.</span><span class="r-p">$13,500</span></li>
             <li><span class="r-n">Complete platform</span><span class="r-d">Owner hub, points and memberships, tap to pay, and your own app.</span><span class="r-p"><span class="was">$32,500</span>$29,500</span></li>
