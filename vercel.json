@@ -383,14 +383,14 @@
  ],
  "rewrites": [
   {
-   "source": "/:path*",
+   "source": "/(.*)",
    "has": [
     {
      "type": "host",
      "value": "view.abramsdesign.studio"
     }
    ],
-   "destination": "/api/fd-q?p=:path*"
+   "destination": "/api/fd-q?p=$1"
   },
   {
    "source": "/americanaircraftsalesfullsite/",
