@@ -1063,6 +1063,9 @@ transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}
 .copt .copt-t{grid-column:1/-1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--patina)}
 @media (min-width:1000px){.tier .copt{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}.tier .copt .r-d{grid-column:1/-1;grid-row:3;font-size:15px}.tier .copt .r-n{grid-column:1;grid-row:2}.tier .copt .r-p{grid-column:2;grid-row:2}}
 @media (max-width:640px){.tier .copt{grid-template-columns:1fr;text-align:center}.tier .copt .r-p{text-align:center;margin-top:4px}}
+/* dec3: with Care out, Open the Gate has no monthly line; on desktop an empty slot keeps its rows level with Grow and Full Garden */
+.tier-hold{display:none}
+@media (min-width:1000px){.tier-hold{display:flex;visibility:hidden}}
 /* dec3: the logo's why, spelled out under the close-up */
 .cur .why{display:block;margin-top:12px;font-family:var(--text);font-size:15px;line-height:1.45;color:var(--pencil);text-transform:none;letter-spacing:0}
 
@@ -1165,6 +1168,7 @@ transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}
         <section class="tier tier-rec rv o-on" id="tier-1" role="tabpanel" aria-labelledby="o-1">
           <span class="rec">Recommended</span>
           <div class="tier-h"><span class="mono tier-n">I</span><h3>Open the Gate</h3><span class="tier-p">$10,500</span></div>
+          <div class="tier-sub tier-hold" aria-hidden="true"><span class="mono">Then every month</span><span class="tier-mo">$0</span></div>
           <ul class="rows">
             <li><span class="r-n">Website</span><span class="r-d">The full Upper Garden site, with your menu, events and private parties.</span><span class="r-p"><span class="was">$25,000</span>$7,500<small>Founding rate</small></span></li>
             <li><span class="r-n">Logo refresh</span><span class="r-d">Your mark refined, with palette, type and a usage guide.<span class="cur"><img src="img/ug-current.webp" alt="Garden, from the current Upper Garden logo file" width="488" height="150" loading="lazy"><span class="mono">Your current file, up close</span><span class="why">Why: your current logo is a low-resolution image, so it blurs and breaks apart up close, as you can see above. It can&rsquo;t be cut into a sign, printed cleanly on cups and bags, or recolored, so we redraw it as clean artwork that stays sharp at any size.</span></span></span><span class="r-p">$3,000</span></li>
