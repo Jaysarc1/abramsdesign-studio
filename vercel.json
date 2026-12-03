@@ -2063,6 +2063,22 @@
      "value": "noindex, nofollow, noarchive"
     }
    ]
+  },  {
+   "source": "/play/ferro/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },  {
+   "source": "/play/ferro",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
   },
   {
    "source": "/chloe/(.*)",
