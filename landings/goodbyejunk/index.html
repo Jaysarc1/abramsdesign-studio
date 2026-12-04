@@ -316,15 +316,15 @@ body{font-feature-settings:"ss01"}
       <span class="gb-plate"><i>Good-Bye</i><b>Junk Removal</b></span><span class="gb-low" aria-hidden="true">Low<br>Prices</span>
     </a>
     <nav aria-label="Main">
-      <a href="https://abramsdesign.studio/goodbyejunkfullsite/#haul" target="_blank" rel="noopener">What we take</a>
-      <a href="https://abramsdesign.studio/goodbyejunkfullsite/#how" target="_blank" rel="noopener">How it goes</a>
-      <a href="https://abramsdesign.studio/goodbyejunkfullsite/#reviews" target="_blank" rel="noopener">Reviews</a>
+      <a class="gb-nolink">What we take</a>
+      <a class="gb-nolink">How it goes</a>
+      <a class="gb-nolink">Reviews</a>
     </nav>
     <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <a href="https://abramsdesign.studio/goodbyejunkfullsite/#haul" target="_blank" rel="noopener">What we take</a><a href="https://abramsdesign.studio/goodbyejunkfullsite/#how" target="_blank" rel="noopener">How it goes</a><a href="https://abramsdesign.studio/goodbyejunkfullsite/#reviews" target="_blank" rel="noopener">Reviews</a><a href="https://abramsdesign.studio/goodbyejunkfullsite/#pile" target="_blank" rel="noopener">Get a price</a>
+  <a class="gb-nolink">What we take</a><a class="gb-nolink">How it goes</a><a class="gb-nolink">Reviews</a><a class="gb-nolink">Get a price</a>
   <button class="btn" id="menuClose" type="button">Close</button>
 </div>
 
@@ -992,4 +992,8 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="gb-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.gb-nolink{cursor:default;text-decoration:none}
+nav a.gb-nolink:hover{color:var(--plum-2)}
+</style>
 </body></html>
