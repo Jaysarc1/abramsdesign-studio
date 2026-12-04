@@ -306,7 +306,7 @@ body{font-feature-settings:"ss01"}
         <path d="M80 430l40-30 30 26 40-36 30 34 60-22 20 28 80-30 30 30 60-16 40 22" fill="none" stroke="#121410" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
         <g fill="#6C7263"><circle cx="140" cy="452" r="9"/><circle cx="300" cy="460" r="12"/><circle cx="420" cy="448" r="8"/><circle cx="520" cy="462" r="10"/><rect x="200" y="440" width="34" height="16" rx="4" transform="rotate(-18 217 448)"/></g>
       </svg>
-      <span class="tag t-b">Before</span><span class="tag t-a">After</span>
+      <span class="tagclip tc-b" aria-hidden="true"><span class="tag t-b">Before</span></span><span class="tagclip tc-a" aria-hidden="true"><span class="tag t-a">After</span></span>
       <div class="line"></div>
       <div class="knob" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M10 3L3 10l7 7M20 3l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <input type="range" min="4" max="96" value="62" id="baRange" aria-label="Drag to compare the garage before and after">
@@ -525,4 +525,9 @@ body{font-feature-settings:"ss01"}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="gb-ba-tags">/* Dec 4: one word on each photo, clipped at the slider line like the photos */
+.ba .tagclip{position:absolute;inset:0;pointer-events:none}
+.ba .tc-b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .tc-a{clip-path:inset(0 0 0 var(--x))}
+</style>
 </body></html>
