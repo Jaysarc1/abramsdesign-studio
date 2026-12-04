@@ -436,7 +436,48 @@ html.landing .flight~section,html.landing footer{display:none}
 }
 </style>
 
-<script>document.documentElement.classList.add('landing');window.AAS_FULL='https://abramsdesign.studio/americanaircraftsalesfullsite/'</script>
+<script id="ads-gate">/* Dec 4 (Jason, every studio site with sound): nothing moves until the visitor taps or touches the screen, so the
+   first touch also turns the sound on; if nobody touches it, it starts on its own after a few seconds.
+   It holds the page's clock: timers, animation frames, CSS and Web animations and videos wait, then carry on. */
+(function(){try{
+  if(window.top!==window)return;
+  if(/[?&]pv=/.test(location.search))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var HOLD=6000,held=true,R=document.documentElement,W=window,P=W.performance;
+  var pnow=P.now.bind(P),dnow=Date.now,t0=pnow(),off=0;
+  var sT=W.setTimeout,cT=W.clearTimeout,sI=W.setInterval,cI=W.clearInterval,rAF=W.requestAnimationFrame,cAF=W.cancelAnimationFrame;
+  var q=[],seq=0,map={},vids=[],anims=[];
+  R.classList.add('ads-hold');
+  var st=document.createElement('style');st.id='ads-gate-css';
+  st.textContent='html.ads-hold *,html.ads-hold *::before,html.ads-hold *::after{animation-play-state:paused!important}';
+  (document.head||R).appendChild(st);
+  function vnow(){return held?t0-off:pnow()-off}
+  P.now=function(){return vnow()};
+  Date.now=function(){return dnow()-(held?pnow()-t0:0)-off};
+  W.setTimeout=function(f,d){if(!held)return sT.apply(W,arguments);var a=[].slice.call(arguments,2),id=-(++seq);q.push({id:id,f:f,d:d,a:a,i:0});return id};
+  W.setInterval=function(f,d){if(!held)return sI.apply(W,arguments);var a=[].slice.call(arguments,2),id=-(++seq);q.push({id:id,f:f,d:d,a:a,i:1});return id};
+  W.clearTimeout=function(id){if(id<0){if(map[id]!=null)return cT(map[id]);q=q.filter(function(x){return x.id!==id});return}return cT(id)};
+  W.clearInterval=function(id){if(id<0){if(map[id]!=null)return cI(map[id]);q=q.filter(function(x){return x.id!==id});return}return cI(id)};
+  W.requestAnimationFrame=function(f){return rAF.call(W,function(ts){f(held?t0-off:ts-off)})};
+  W.cancelAnimationFrame=function(id){return cAF.call(W,id)};
+  var EA=Element.prototype.animate;
+  if(EA)Element.prototype.animate=function(){var an=EA.apply(this,arguments);if(held){try{an.pause();anims.push(an)}catch(e){}}return an};
+  var IO=W.IntersectionObserver,ioq=[];
+  if(IO){var NIO=function(cb,o){var me,pend=new Map(),io=new IO(function(es,ob){if(held){es.forEach(function(e){pend.set(e.target,e)});if(ioq.indexOf(fl)<0)ioq.push(fl);return}cb(es,ob)},o);function fl(){if(pend.size){var es=Array.from(pend.values());pend.clear();try{cb(es,io)}catch(e){}}}return io};NIO.prototype=IO.prototype;W.IntersectionObserver=NIO}
+  document.addEventListener('play',function(e){var m=e.target;if(held&&m&&m.pause){m.pause();if(vids.indexOf(m)<0)vids.push(m)}},true);
+  function go(){
+    if(!held)return;held=false;off+=pnow()-t0;
+    W.removeEventListener('pointerdown',go,true);W.removeEventListener('touchstart',go,true);W.removeEventListener('keydown',go,true);
+    R.classList.remove('ads-hold');
+    q.forEach(function(x){var real=(x.i?sI:sT).apply(W,[x.f,x.d].concat(x.a));map[x.id]=real});q=[];
+    ioq.forEach(function(f){f()});ioq=[];
+    anims.forEach(function(an){try{an.play()}catch(e){}});anims=[];
+    vids.forEach(function(m){try{var p=m.play();p&&p.catch&&p.catch(function(){})}catch(e){}});vids=[];
+  }
+  W.addEventListener('pointerdown',go,true);W.addEventListener('touchstart',go,true);W.addEventListener('keydown',go,true);
+  sT.call(W,go,HOLD);
+  W.__adsGate={release:go,held:function(){return held}};
+}catch(e){}})();</script><script>document.documentElement.classList.add('landing');window.AAS_FULL='https://abramsdesign.studio/americanaircraftsalesfullsite/'</script>
 <a id="ads-credit" href="https://abramsdesign.studio" target="_blank" rel="noopener"><span>Concept by Abrams Design Studio</span></a>
 
 <section class="flight" id="flight" data-band="sky" aria-label="American Aircraft Sales">

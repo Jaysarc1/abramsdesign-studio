@@ -1186,7 +1186,48 @@ body.mob .toast{top:12px}
 
 <div class="btoast" id="btoast"><svg viewBox="-30 -30 60 60"><use href="#bloom" x="-30" y="-30" width="60" height="60"/></svg><div><div class="hand" id="btT"></div><small id="btS"></small></div></div>
 
-<script>
+<script id="ads-gate">/* Dec 4 (Jason, every studio site with sound): nothing moves until the visitor taps or touches the screen, so the
+   first touch also turns the sound on; if nobody touches it, it starts on its own after a few seconds.
+   It holds the page's clock: timers, animation frames, CSS and Web animations and videos wait, then carry on. */
+(function(){try{
+  if(window.top!==window)return;
+  if(/[?&]pv=/.test(location.search))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var HOLD=6000,held=true,R=document.documentElement,W=window,P=W.performance;
+  var pnow=P.now.bind(P),dnow=Date.now,t0=pnow(),off=0;
+  var sT=W.setTimeout,cT=W.clearTimeout,sI=W.setInterval,cI=W.clearInterval,rAF=W.requestAnimationFrame,cAF=W.cancelAnimationFrame;
+  var q=[],seq=0,map={},vids=[],anims=[];
+  R.classList.add('ads-hold');
+  var st=document.createElement('style');st.id='ads-gate-css';
+  st.textContent='html.ads-hold *,html.ads-hold *::before,html.ads-hold *::after{animation-play-state:paused!important}';
+  (document.head||R).appendChild(st);
+  function vnow(){return held?t0-off:pnow()-off}
+  P.now=function(){return vnow()};
+  Date.now=function(){return dnow()-(held?pnow()-t0:0)-off};
+  W.setTimeout=function(f,d){if(!held)return sT.apply(W,arguments);var a=[].slice.call(arguments,2),id=-(++seq);q.push({id:id,f:f,d:d,a:a,i:0});return id};
+  W.setInterval=function(f,d){if(!held)return sI.apply(W,arguments);var a=[].slice.call(arguments,2),id=-(++seq);q.push({id:id,f:f,d:d,a:a,i:1});return id};
+  W.clearTimeout=function(id){if(id<0){if(map[id]!=null)return cT(map[id]);q=q.filter(function(x){return x.id!==id});return}return cT(id)};
+  W.clearInterval=function(id){if(id<0){if(map[id]!=null)return cI(map[id]);q=q.filter(function(x){return x.id!==id});return}return cI(id)};
+  W.requestAnimationFrame=function(f){return rAF.call(W,function(ts){f(held?t0-off:ts-off)})};
+  W.cancelAnimationFrame=function(id){return cAF.call(W,id)};
+  var EA=Element.prototype.animate;
+  if(EA)Element.prototype.animate=function(){var an=EA.apply(this,arguments);if(held){try{an.pause();anims.push(an)}catch(e){}}return an};
+  var IO=W.IntersectionObserver,ioq=[];
+  if(IO){var NIO=function(cb,o){var me,pend=new Map(),io=new IO(function(es,ob){if(held){es.forEach(function(e){pend.set(e.target,e)});if(ioq.indexOf(fl)<0)ioq.push(fl);return}cb(es,ob)},o);function fl(){if(pend.size){var es=Array.from(pend.values());pend.clear();try{cb(es,io)}catch(e){}}}return io};NIO.prototype=IO.prototype;W.IntersectionObserver=NIO}
+  document.addEventListener('play',function(e){var m=e.target;if(held&&m&&m.pause){m.pause();if(vids.indexOf(m)<0)vids.push(m)}},true);
+  function go(){
+    if(!held)return;held=false;off+=pnow()-t0;
+    W.removeEventListener('pointerdown',go,true);W.removeEventListener('touchstart',go,true);W.removeEventListener('keydown',go,true);
+    R.classList.remove('ads-hold');
+    q.forEach(function(x){var real=(x.i?sI:sT).apply(W,[x.f,x.d].concat(x.a));map[x.id]=real});q=[];
+    ioq.forEach(function(f){f()});ioq=[];
+    anims.forEach(function(an){try{an.play()}catch(e){}});anims=[];
+    vids.forEach(function(m){try{var p=m.play();p&&p.catch&&p.catch(function(){})}catch(e){}});vids=[];
+  }
+  W.addEventListener('pointerdown',go,true);W.addEventListener('touchstart',go,true);W.addEventListener('keydown',go,true);
+  sT.call(W,go,HOLD);
+  W.__adsGate={release:go,held:function(){return held}};
+}catch(e){}})();</script><script>
 (function(){
 const DROPS = {"Sep 29":[["Fleur Sheer Mini",278,1],["Champagne Petal Maxi",278,1],["Mabel Ribbon Blouse",168,0],["Crochet Dune Blouse",158,1],["Sugarplum Yoke Blouse",168,0],["Milky Drape Blouse",172,0],["Willow Lace Cami",172,1],["Seraphine Halter Wrap",162,0],["Lucille Halter Top",162,1],["Mariposa Lace Cami",172,0],["Colette Yoke Top",168,1],["Honeycomb Lace Cami",158,1],["Cecile Lace Cami",172,0],["Belle Lace Cami",158,0],["Solene Embroidered Capri",185,0],["Odette Lace Halter",142,0],["Vivenne Lace Halter",135,0],["Cloud Ruffle Bloomers",118,1],["Estelle Embroidered Blouse",175,0],["Luna Lace Cami",142,0],["Paloma Crochet Shawl",185,1],["Peachy Lace Ruffled Mini",175,1],["Buttercream Boatneck Blouse",175,1],["Peach Blossom Shawl",210,0],["Chloe Cutwork Set",345,0],["Amelie Cutwork Bubble Blouse",175,0],["Celeste Bell Sleeve Mini",198,0],["Ivory Pearl Bloom Tunic",215,0],["Butterscotch Ruffle Mini",225,0],["Vintage Vanilla Lace Set",395,0],["Aurelia Cutwork Maxi",355,0],["Emilia Cutwork Capri",192,0],["Ivory Meadow Mini",198,0],["Lilac Pillow Pant",150,0],["Ivory Meadow Capri",178,1],["Sea Moss Embroidered Maxi",278,1]],"Oct 15":[["Primrose Capri",192,0],["Evangeline Capri",192,0],["Buttercup Cutwork Capri",192,0],["Heirloom Medallion Capri",192,0],["Ivory Blossom Capri",192,0],["Garden Bloom Capri",185,0],["Vivienne Cutwork Capri",192,1],["Estelle Floral Capri",192,0],["Florence Lace Capri",185,0],["Colette Crochet Capri",192,1],["Chantilly Capri",192,0],["Honey Belle Capri",178,1],["Camille Capri",185,0],["Margot Capri",178,0],["Estelle Lace Capri",185,0],["Celeste Cutwork Capri",185,1],["Petal Keepsake Capri",185,0],["Ivory Swirl Capri",192,0],["Neapolitan Swirl Capri",178,1],["Cecily Capri",178,0],["Maribel Capri Set",345,0],["Adeline Capri Set",305,1],["Leonora Lace Capri Set",325,1],["Lucienne Lace Capri Set",325,0],["Seraphine Capri Set",345,0]],"Oct 28":[["Poppy Lace Cami",158,1],["The Sunday Lace Blouse",132,0],["Marigold Lace Set",345,1],["The Mirabelle Lace Bermuda",152,0],["Garden Bloom Maxi",140,0],["The Aubergine Lace Capri",185,1],["Tea Stained Keepsake Maxi",125,1],["Delilah Embroidered Mini",210,1],["The Louisa Mini",195,1],["Arabella Linen Mini",225,1],["Flora Crochet Shift Dress",245,0],["The Josephina Maxi",268,1],["Maple Crochet Yoke Top",168,0],["The Delilah Ruffle Bermudas",152,1],["Maisie Lace Camisole",158,1],["The Estelle Lace Midi",138,1],["The Cecily Crochet Blouse",195,0],["Primrose Tunic Blouse",168,0],["Elara Drape Top",185,0],["Lucetta Lace Capri",192,0],["The Lilia Lace Midi",138,0],["Solenne Crochet Poncho",172,1],["Paloma Cutwork Blouse",165,1],["Evelina Lace Maxi",268,1],["Chantilly Boatneck Blouse",175,1],["The Eloise Midi",155,1],["Margot Lace Midi",138,1],["Camilla Linen Cutwork Pants",192,1],["The Amorette Halter Top",158,1],["Buttercup Lace Set",375,1]]};
 const PHOTO = {
