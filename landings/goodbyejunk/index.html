@@ -996,4 +996,13 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
 a.gb-nolink{cursor:default;text-decoration:none}
 nav a.gb-nolink:hover{color:var(--plum-2)}
 </style>
+<style id="gb-mobile-hero">/* Dec 4 (Jason, phones only): before/after 25% bigger, half the space under the nav, hero pinned with no scroll until the offers come up */
+@media (max-width:760px){
+  .lhero{padding-bottom:0}
+  .lhero .ba{width:min(100%,45svh)}
+  .lhero .hero{justify-content:flex-start}
+  .lhero .hero::before{content:"";flex:1 1 0}
+  .lhero .hero::after{content:"";flex:3 1 0}
+}
+</style>
 </body></html>
