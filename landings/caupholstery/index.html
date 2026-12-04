@@ -103,7 +103,7 @@ a{color:inherit}
 </style></head><body><div class="credit"><div class="wrap"><span class="dot" aria-hidden="true"></span>Concept by <a href="https://abramsdesign.studio" target="_blank" rel="noopener">Abrams Design Studio</a></div></div><div class="lhero"><div class="ca-hero" id="top">
 <header class="ca-top"><div class="wrap">
   <a class="mark" href="#top" aria-label="C&amp;A Custom Upholstery"><b>C<i>&amp;</i>A</b><span>Custom Upholstery</span></a>
-  <nav class="ca-nav" aria-label="Main"><a href="https://abramsdesign.studio/caupholsteryfullsite/#work">The work</a><a href="https://abramsdesign.studio/caupholsteryfullsite/#fabric">Fabric</a><a href="https://abramsdesign.studio/caupholsteryfullsite/#reviews">Reviews</a></nav>
+  <nav class="ca-nav" aria-label="Main"><a class="ads-nolink">The work</a><a class="ads-nolink">Fabric</a><a class="ads-nolink">Reviews</a></nav>
 </div></header>
 <main class="stage"><div class="wrap">
   <div class="copy"><h1><span>Same bones,</span><em>new life.</em></h1>
@@ -628,4 +628,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

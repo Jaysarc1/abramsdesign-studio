@@ -269,15 +269,15 @@ html.jb-intro .top .mark:not(.fx) b{clip-path:inset(0 100% 0 0)}
       <b>The Junk<br><i>Buddiez</i></b>
     </a>
     <nav aria-label="Main">
-      <a href="https://abramsdesign.studio/junkbuddiezfullsite/#haul" target="_blank" rel="noopener">What we take</a>
-      <a href="https://abramsdesign.studio/junkbuddiezfullsite/#how" target="_blank" rel="noopener">How it goes</a>
-      <a href="https://abramsdesign.studio/junkbuddiezfullsite/#reviews" target="_blank" rel="noopener">Reviews</a>
+      <a class="ads-nolink">What we take</a>
+      <a class="ads-nolink">How it goes</a>
+      <a class="ads-nolink">Reviews</a>
     </nav>
     <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <a href="https://abramsdesign.studio/junkbuddiezfullsite/#haul" target="_blank" rel="noopener">What we take</a><a href="https://abramsdesign.studio/junkbuddiezfullsite/#how" target="_blank" rel="noopener">How it goes</a><a href="https://abramsdesign.studio/junkbuddiezfullsite/#reviews" target="_blank" rel="noopener">Reviews</a><a href="https://abramsdesign.studio/junkbuddiezfullsite/#pile" target="_blank" rel="noopener">Get it gone</a>
+  <a class="ads-nolink">What we take</a><a class="ads-nolink">How it goes</a><a class="ads-nolink">Reviews</a><a class="ads-nolink">Get it gone</a>
   <button class="btn" id="menuClose" type="button">Close</button>
 </div>
 
@@ -948,4 +948,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

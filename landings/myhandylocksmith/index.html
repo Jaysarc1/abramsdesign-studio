@@ -330,15 +330,15 @@ html.entering .lhero .hero .rv{transition-delay:.15s}
       <b>My Handy <i>Locksmith</i></b>
     </a>
     <nav aria-label="Main">
-      <a href="https://abramsdesign.studio/myhandylocksmithfullsite/#timed" target="_blank" rel="noopener">How fast</a>
-      <a href="https://abramsdesign.studio/myhandylocksmithfullsite/#calls" target="_blank" rel="noopener">The calls</a>
-      <a href="https://abramsdesign.studio/myhandylocksmithfullsite/#reviews" target="_blank" rel="noopener">Reviews</a>
+      <a class="ads-nolink">How fast</a>
+      <a class="ads-nolink">The calls</a>
+      <a class="ads-nolink">Reviews</a>
     </nav>
     <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <a href="https://abramsdesign.studio/myhandylocksmithfullsite/#timed" target="_blank" rel="noopener">How fast</a><a href="https://abramsdesign.studio/myhandylocksmithfullsite/#calls" target="_blank" rel="noopener">The calls</a><a href="https://abramsdesign.studio/myhandylocksmithfullsite/#reviews" target="_blank" rel="noopener">Reviews</a><a href="https://abramsdesign.studio/myhandylocksmithfullsite/#line" target="_blank" rel="noopener">Locked out?</a>
+  <a class="ads-nolink">How fast</a><a class="ads-nolink">The calls</a><a class="ads-nolink">Reviews</a><a class="ads-nolink">Locked out?</a>
   <button class="btn btn-line" id="menuClose" type="button">Close</button>
 </div>
 
@@ -900,4 +900,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

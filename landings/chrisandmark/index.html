@@ -194,10 +194,10 @@ html.cms-seq.cms-go .hero .facts{transition-delay:1s}
     <div class="wrap">
       <a class="logo" href="#top">Chris <span>&amp;</span> Mark Screens</a>
       <ul>
-        <li><a href="https://abramsdesign.studio/chrisandmarkfullsite/#screens">Screens</a></li>
-        <li><a href="https://abramsdesign.studio/chrisandmarkfullsite/#mesh-guide">Mesh</a></li>
-        <li><a href="https://abramsdesign.studio/chrisandmarkfullsite/#reviews">Reviews</a></li>
-        <li><a href="https://abramsdesign.studio/chrisandmarkfullsite/#quote">Free quote</a></li>
+        <li><a class="ads-nolink">Screens</a></li>
+        <li><a class="ads-nolink">Mesh</a></li>
+        <li><a class="ads-nolink">Reviews</a></li>
+        <li><a class="ads-nolink">Free quote</a></li>
       </ul>
     </div>
   </nav>
@@ -627,4 +627,7 @@ al();addEventListener('resize',al);if(document.fonts)document.fonts.ready.then(a
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

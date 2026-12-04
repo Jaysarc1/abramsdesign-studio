@@ -495,8 +495,8 @@ html.wm-peek.wm-walk .lhero{transform:none;filter:none;transition:transform 1.6s
       </div>
       <div class="dial-box rv" style="--d:.25s">
         <div class="hb" role="group" aria-label="Rodney’s buttons">
-          <a class="hk" href="https://abramsdesign.studio/rodneysfullsite/#price" target="_blank" rel="noopener"><span class="cap" aria-hidden="true">$</span><b>Pricing</b></a>
-          <a class="hk" href="https://abramsdesign.studio/rodneysfullsite/#reviews" target="_blank" rel="noopener"><span class="cap" aria-hidden="true">★</span><b>Reviews</b></a>
+          <a class="hk ads-nolink"><span class="cap" aria-hidden="true">$</span><b>Pricing</b></a>
+          <a class="hk ads-nolink"><span class="cap" aria-hidden="true">★</span><b>Reviews</b></a>
           <button class="hk" type="button" id="hvol" aria-pressed="false" aria-label="Volume, sound on"><span class="cap"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Volume</b><em>On</em></button>
         </div>
         <div class="dial" id="dial" aria-hidden="true">
@@ -1170,4 +1170,7 @@ b.addEventListener('click',function(){window.__rodMute=!window.__rodMute;sync();
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

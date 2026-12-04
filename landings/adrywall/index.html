@@ -275,9 +275,9 @@ footer .wrap{flex-direction:column;align-items:center;justify-content:center;tex
     <b>Drywall &amp; Finish</b>
   </a>
   <nav aria-label="Sections">
-    <a href="https://abramsdesign.studio/adrywallfullsite/#repairs">Repairs</a>
-    <a href="https://abramsdesign.studio/adrywallfullsite/#levels">Finish levels</a>
-    <a href="https://abramsdesign.studio/adrywallfullsite/#reviews">Reviews</a>
+    <a class="ads-nolink">Repairs</a>
+    <a class="ads-nolink">Finish levels</a>
+    <a class="ads-nolink">Reviews</a>
   </nav>
 </header>
 
@@ -1026,4 +1026,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

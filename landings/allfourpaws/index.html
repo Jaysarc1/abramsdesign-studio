@@ -257,12 +257,12 @@ footer .wrap{border-top:1px solid rgba(243,240,228,.14);padding-top:28px}
 <div class="lhero">
 <section class="hero linen" aria-label="All Four Paws of Florida">
   <div class="wrap top">
-    <a class="brand" href="/allfourpawsfullsite/" aria-label="All Four Paws of Florida"><img src="afp-logo.webp" alt="All Four Paws of Florida" width="462" height="505"></a>
+    <a class="brand ads-nolink" aria-label="All Four Paws of Florida"><img src="afp-logo.webp" alt="All Four Paws of Florida" width="462" height="505"></a>
     <ul class="links">
-      <li><a href="/allfourpawsfullsite/#care">Care</a></li>
-      <li><a href="/allfourpawsfullsite/#report">Report card</a></li>
-      <li><a href="/allfourpawsfullsite/#team">Team</a></li>
-      <li><a href="/allfourpawsfullsite/#book">Book</a></li>
+      <li><a class="ads-nolink">Care</a></li>
+      <li><a class="ads-nolink">Report card</a></li>
+      <li><a class="ads-nolink">Team</a></li>
+      <li><a class="ads-nolink">Book</a></li>
     </ul>
   </div>
   <div class="wrap stage">
@@ -623,5 +623,8 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body>
 </html>

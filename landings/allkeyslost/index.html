@@ -90,7 +90,7 @@ a.logo i{display:inline-block;width:20px;height:20px;flex:none}
   <header>
     <div class="wrap">
       <a class="logo" href="#" aria-label="All Keys Lost Locksmith"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5" fill="none" stroke="#C77D1A" stroke-width="2.6"/><path d="M12.4 12H22M18.5 12v3.6M21 12v2.6" fill="none" stroke="#C77D1A" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>All Keys <span>Lost</span></b></a>
-      <nav aria-label="Site"><ul><li><a href="https://abramsdesign.studio/allkeyslostfullsite/#lockouts">Lockouts</a></li><li><a href="https://abramsdesign.studio/allkeyslostfullsite/#car-keys">Car keys</a></li><li><a href="https://abramsdesign.studio/allkeyslostfullsite/#reviews">Reviews</a></li></ul></nav>
+      <nav aria-label="Site"><ul><li><a class="ads-nolink">Lockouts</a></li><li><a class="ads-nolink">Car keys</a></li><li><a class="ads-nolink">Reviews</a></li></ul></nav>
     </div>
   </header>
   <div class="copy">
@@ -661,4 +661,7 @@ h1 em{font-style:italic}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

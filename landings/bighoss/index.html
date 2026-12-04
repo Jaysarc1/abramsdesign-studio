@@ -240,13 +240,13 @@ header.hero p.say{animation:bh-rise 1.4s cubic-bezier(.2,.7,.1,1) 1.85s both}
 <nav class="bh-nav">
   <div class="wrap">
     <ul class="nl">
-      <li><a href="https://abramsdesign.studio/bighossfullsite/#work">The work</a></li>
-      <li><a href="https://abramsdesign.studio/bighossfullsite/#reviews">Reviews</a></li>
+      <li><a class="ads-nolink">The work</a></li>
+      <li><a class="ads-nolink">Reviews</a></li>
     </ul>
     <a class="logo" href="#top" aria-label="Big Hoss Welding and Fabrication"><span class="lk"><i aria-hidden="true"></i><b>Big Hoss</b><i aria-hidden="true"></i></span><small>Welding &amp; Fabrication</small></a>
     <ul class="nr">
       <li class="open24"><i aria-hidden="true"></i>Open 24 hours</li>
-      <li><a href="https://abramsdesign.studio/bighossfullsite/#call">Call</a></li>
+      <li><a class="ads-nolink">Call</a></li>
     </ul>
   </div>
 </nav>
@@ -578,4 +578,7 @@ st();addEventListener('resize',st);if('ResizeObserver'in window)new ResizeObserv
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
 </style>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

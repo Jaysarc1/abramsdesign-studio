@@ -265,8 +265,8 @@ footer{padding-block:44px 60px;text-align:center;font-size:14px;color:var(--ink-
 <div class="orbitals" id="orbitals" aria-hidden="true"></div>
 <header class="wrap top">
   <nav class="left" aria-label="Sections">
-    <a href="https://abramsdesign.studio/supernovafullsite/#care">Grooming</a>
-    <a href="https://abramsdesign.studio/supernovafullsite/#voices">Reviews</a><span class="navrev" id="navrev" tabindex="0" aria-label="Show reviews"><svg class="navstar" width="13" height="13" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg><span class="pop" id="pop" aria-live="polite"></span></span>
+    <a class="ads-nolink">Grooming</a>
+    <a class="ads-nolink">Reviews</a><span class="navrev" id="navrev" tabindex="0" aria-label="Show reviews"><svg class="navstar" width="13" height="13" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z"/></svg><span class="pop" id="pop" aria-live="polite"></span></span>
   </nav>
   <div class="brand">
     <span class="logostar" id="logostar" tabindex="0" aria-label="Contact Sasha"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0 L15.6 10.4 L26 13 L15.6 15.6 L13 26 L10.4 15.6 L0 13 L10.4 10.4 Z" style="fill:var(--nova)"/></svg><span class="cpop" id="cpop"><a class="cp-phone" href="tel:+15615240019">561-524-0019</a><span class="cp-line">Turtle Cove, West Palm Beach</span><span class="cp-line">Open 9 to 6, seven days</span></span></span>
@@ -933,4 +933,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
 </style>
 <script src="/play/gruumer/gruumer.js" defer></script>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>

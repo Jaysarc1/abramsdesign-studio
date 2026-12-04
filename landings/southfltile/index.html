@@ -258,9 +258,9 @@ footer{padding-block:40px 56px}
       <span class="mark-name">South FL. Tile<span>Installation &amp; Restoration</span></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="https://abramsdesign.studio/southfltilefullsite/#work">The work</a>
-      <a href="https://abramsdesign.studio/southfltilefullsite/#process">How a job runs</a>
-      <a href="https://abramsdesign.studio/southfltilefullsite/#reviews">Reviews</a>
+      <a class="ads-nolink">The work</a>
+      <a class="ads-nolink">How a job runs</a>
+      <a class="ads-nolink">Reviews</a>
     </nav>
   </header>
 
@@ -737,4 +737,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
 })();
 </script>
 <script src="/t.js" defer></script>
+<style id="ads-nolink">/* Dec 4: Landing menu items show as text only, nothing links into the full site */
+a.ads-nolink{pointer-events:none;cursor:default}
+</style>
 </body></html>
