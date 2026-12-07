@@ -2670,7 +2670,7 @@ header nav a.opt:hover{color:var(--graphite)}
     function smoke(now){if(!smOn)return;if(now-smLast>38){smLast=now;var go=cl.contains('hs-go');if(!puff(go)&&go){smOn=0;return;}if(!go||Math.random()<.6)puff(go);}requestAnimationFrame(smoke);}
     function smokeOn(){if(RM||!sm||!wr||!sm.animate)return;smOn=1;smLast=0;requestAnimationFrame(smoke);}
     /* the running order */
-    hkT0=Date.now();at(350,function(){cl.add('hs-eng');sfx('v8');engBed();if(top)camGo(0);});
+    hkT0=Date.now();/* Dec 7: while the page waits for the first tap, the engine bay is already up, so the screen is never blank */if(document.documentElement.classList.contains('ads-hold'))cl.add('hs-eng');at(350,function(){cl.add('hs-eng');sfx('v8');engBed();if(top)camGo(0);});
     /* batch 16: three revs through the hold, each catching the last one's tail */
     setTimeout(function(){sfx('v8');},2550);setTimeout(function(){sfx('v8');},4750);
     /* batch 22: the engine keeps revving as the camera pulls out, at half (the third rev's tail eases down with it), and the last rev before the car drives off is back at full */
