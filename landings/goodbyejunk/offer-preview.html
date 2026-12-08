@@ -37,9 +37,10 @@ h1,h2,.r-n,.r-p,.tot-p{-webkit-text-stroke:.018em currentColor;paint-order:strok
 /* cover: their truck, their colors */
 .cover{position:relative;background:var(--ink);color:#F4F2EA;text-align:center}
 .cv-img{position:relative;aspect-ratio:16/9;overflow:hidden}
+.cv-img{background:var(--ink)}
 .cv-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
 .on .cv-img img{transform:none}
-.cv-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,13,0) 45%,rgba(15,15,13,.86) 88%,var(--ink))}
+.cv-img::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(to bottom,rgba(15,15,13,0) 45%,rgba(15,15,13,.86) 88%,var(--ink))}
 .cv-tx{position:relative;margin-top:clamp(-120px,-12vw,-64px);padding:0 var(--pad) clamp(40px,6vw,56px);display:flex;flex-direction:column;align-items:center;gap:14px}
 .cv-tx .mono{color:rgba(244,242,234,.62)}
 .wm{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;line-height:1}
@@ -109,10 +110,9 @@ h1,h2,.r-n,.r-p,.tot-p{-webkit-text-stroke:.018em currentColor;paint-order:strok
     </header>
     <div class="page">
       <section class="rv">
-        <div class="grp-h"><span class="mono lbl">The site</span><span class="mono">Choose one</span></div>
+        <div class="grp-h"><span class="mono lbl">The site</span></div>
         <ul class="rows">
-          <li><span class="r-n">One-page scroll</span><span class="r-d">One page, built for phones first. The truck, your reviews, what you haul and how to book, all in one scroll.</span><span class="r-p">$1,500</span></li>
-          <li><span class="r-n">Animated site</span><span class="r-d">The site you&rsquo;ve seen: the truck clears the page piece by piece, with sound and soft music, up to three pages.</span><span class="r-p"><span class="was">$4,500</span>$2,500<small>As you saw it</small></span></li>
+          <li><span class="r-n">Animated site</span><span class="r-d">One page, one scroll, built for phones first. The truck clears the page piece by piece, with sound and soft music, then your reviews, what you haul and how to book.</span><span class="r-p"><span class="was">$4,500</span>$2,500</span></li>
         </ul>
       </section>
       <section class="rv">
