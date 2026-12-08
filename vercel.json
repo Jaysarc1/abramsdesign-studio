@@ -241,6 +241,11 @@
    "permanent": false
   },
   {
+   "source": "/goodbyejunkoffer",
+   "destination": "/goodbyejunkoffer/",
+   "permanent": false
+  },
+  {
    "source": "/bighoss",
    "destination": "/bighoss/",
    "permanent": false
@@ -650,6 +655,14 @@
   {
    "source": "/haroldsoffer/:f*",
    "destination": "/landings/haroldsoffer/:f*"
+  },
+  {
+   "source": "/goodbyejunkoffer/",
+   "destination": "/landings/goodbyejunkoffer/"
+  },
+  {
+   "source": "/goodbyejunkoffer/:f*",
+   "destination": "/landings/goodbyejunkoffer/:f*"
   },
   {
    "source": "/bighoss/",
@@ -1522,6 +1535,32 @@
    ]
   },
   {
+   "source": "/goodbyejunkoffer/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    }
+   ]
+  },
+  {
+   "source": "/goodbyejunkoffer",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    }
+   ]
+  },
+  {
    "source": "/bighoss/(.*)",
    "headers": [
     {
@@ -2123,7 +2162,8 @@
      "value": "noindex, nofollow, noarchive"
     }
    ]
-  },  {
+  },
+  {
    "source": "/play/ferro/(.*)",
    "headers": [
     {
@@ -2131,7 +2171,8 @@
      "value": "noindex, nofollow, noarchive"
     }
    ]
-  },  {
+  },
+  {
    "source": "/play/ferro",
    "headers": [
     {
