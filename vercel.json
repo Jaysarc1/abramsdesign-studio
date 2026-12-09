@@ -433,6 +433,10 @@
    "destination": "/api/fd-q?p=$1"
   },
   {
+   "source": "/cross",
+   "destination": "/cross/index.html"
+  },
+  {
    "source": "/americanaircraftsalesfullsite/",
    "destination": "/mini/americanaircraftsales-live/"
   },
