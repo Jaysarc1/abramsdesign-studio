@@ -2,6 +2,7 @@ User-agent: *
 Allow: /$
 Allow: /img/
 Allow: /sitemap.xml$
+Allow: /scf/
 Disallow: /
 
 Sitemap: https://abramsdesign.studio/sitemap.xml

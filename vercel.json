@@ -419,6 +419,11 @@
    "source": "/chloe",
    "destination": "/chloe/",
    "permanent": false
+  },
+  {
+   "source": "/scf",
+   "destination": "/scf/",
+   "permanent": false
   }
  ],
  "rewrites": [
@@ -435,6 +440,14 @@
   {
    "source": "/cross",
    "destination": "/cross/index.html"
+  },
+  {
+   "source": "/scf/",
+   "destination": "/mini/scf/"
+  },
+  {
+   "source": "/scf/:f*",
+   "destination": "/mini/scf/:f*"
   },
   {
    "source": "/americanaircraftsalesfullsite/",
@@ -2196,6 +2209,24 @@
   },
   {
    "source": "/chloe/",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/scf/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow, noarchive"
+    }
+   ]
+  },
+  {
+   "source": "/scf/",
    "headers": [
     {
      "key": "X-Robots-Tag",
