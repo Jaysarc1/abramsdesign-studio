@@ -116,16 +116,22 @@ a{text-decoration:none}
 (function(){
   var SIDES={
     full:[
-      {s:'handal',t:'Handal Plastic Surgery'},
-      {s:'harris-hill',t:'Harris Hill Farm'},
-      {s:'rybovich',t:'Michael Rybovich & Sons'},
-      {s:'destany',t:'Baila con Destany'},
-      {s:'bohemia',t:'Bohemia by Chlo'},
-      {s:'americanaircraftsales',t:'American Aircraft Sales'},
       {s:'abrams-places',t:'Abrams Places, church land'},
+      {s:'arden-offers',t:'Arden, Three Offers'},
+      {s:'destany',t:'Baila con Vanessa'},
+      {s:'bohemia',t:'Bohemia by Chlo'},
+      {s:'handal',t:'Handal Plastic Surgery'},
+      {s:'lunas',t:"Luna's Coffee",u:'/play/lunas-signature/signature.html'},
+      {s:'soft-riot',t:'Soft Riot',u:'/play/soft-riot/'},
+      {s:'rybovich',t:'Michael Rybovich & Sons'},
+      {s:'americanaircraftsales',t:'American Aircraft Sales'},
+      {s:'harris-hill',t:'Harris Hill Farm'},
       {s:'abramsdesign-studio',t:'abramsdesign.studio',u:'/'}
     ],
     land:[
+      {s:'apr',t:'Appliance Professional Repair',u:'/apr/'},
+      {s:'excelsa',t:'Excelsa Gardens'},
+      {s:'goodbyejunk',t:'Good-Bye Junk Removal'},
       {s:'boyd',t:'Boyd Nurseries'},
       {s:'gil-walsh',t:'Gil Walsh Interiors'},
       {s:'burlington',t:'Burlington & Rockenbach',u:'/burlington-rockenbach/'},
@@ -134,7 +140,9 @@ a{text-decoration:none}
       {s:'harris-hill-landing',t:'Harris Hill Farm',u:'harris-hill-fullsite/landing-hero.html'}
     ]
   };
-  for(var k0 in SIDES)SIDES[k0].sort(function(a,b){return a.t.localeCompare(b.t,'en',{sensitivity:'base'})});
+  /* A to Z, with Harris Hill Farm always last (Dec 16, his ask) */
+  var LAST={'harris-hill':1,'harris-hill-landing':1};
+  for(var k0 in SIDES)SIDES[k0].sort(function(a,b){return ((LAST[a.s]||0)-(LAST[b.s]||0))||a.t.localeCompare(b.t,'en',{sensitivity:'base'})});
   document.querySelectorAll('[data-side]').forEach(function(b){var i=b.querySelector('i');if(i)i.textContent=String(SIDES[b.dataset.side].length).padStart(2,'0')});
   var rail=document.getElementById('rail'),frame=document.getElementById('frame'),
       open=document.getElementById('open'),vopen=document.getElementById('vopen'),

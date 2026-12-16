@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-page="tools"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arden House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@500&display=swap">
+<style>
+:root{--stone:#ECEAE5;--stone-2:#E2DFD8;--ink:#191A18;--ink-3:#7C7E76;--rule:rgba(25,26,24,.16);--night:#121311;--on:#F6F5F1;--on-2:rgba(246,245,241,.8);--teak:#8C5B3A;
+  --sans:"Outfit","Avenir Next","Helvetica Neue",Arial,sans-serif;--head:"Inter","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --gut:max(clamp(20px,5vw,72px),env(safe-area-inset-left,0px));--gut-r:max(clamp(20px,5vw,72px),env(safe-area-inset-right,0px));--g:clamp(12px,1.25vw,20px);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stone);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--teak);outline-offset:3px}
+.lab{font-weight:500;font-size:12px;line-height:1;letter-spacing:.2em;text-transform:uppercase}
+.wm{display:block}.wm svg{display:block;width:100%;height:auto;fill:currentColor;overflow:visible}
+.render{filter:saturate(.91)}
+/* the Desk: one frame, one quiet list */
+.top{height:72px}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.wrap{max-width:1440px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+.top .wm{width:132px}
+.sym{display:flex;gap:8px;margin-right:-9px}
+.sym span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:var(--ink)}
+.sym svg,.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.proj{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:4px 0 28px}
+.proj h1{margin:0;font-family:var(--head);font-weight:500;font-size:clamp(26px,2.2vw,34px);letter-spacing:-.035em;line-height:1}
+.proj .k{display:flex;align-items:baseline;gap:18px}
+.proj .lab{color:var(--ink-3)}
+.desk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);height:calc(100vh - 72px - 68px - 64px);height:calc(100svh - 72px - 68px - 64px);min-height:600px;max-height:860px}
+.t0{opacity:0;transform:translateY(12px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+html.done .t0{opacity:1;transform:none}
+/* the frame */
+.fr{grid-column:1/9;position:relative;overflow:hidden;background:var(--stone-2);color:var(--on)}
+.fr .pv{position:absolute;inset:0;opacity:0;transition:opacity 1.1s cubic-bezier(.45,0,.25,1);pointer-events:none}
+.fr .pv.on{opacity:1;pointer-events:auto}
+.fr .pv.on .cap{pointer-events:none}.fr .pv.on .cap .go{pointer-events:auto}
+.fr .pv video{position:absolute;left:0;top:0;width:100%;height:calc(100% * 918 / 880);object-fit:cover;object-position:50% 0}
+.fr .pv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s cubic-bezier(.25,.1,.45,1)}
+.fr .pv.on>img{transform:none}
+.fr .pv:not(.co)::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,19,17,.5) 0%,rgba(18,19,17,0) 34%);pointer-events:none}
+.fr .cap{position:absolute;left:32px;right:32px;bottom:28px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.fr .cap h2{margin:0;font-family:var(--head);font-weight:500;font-size:clamp(26px,2.2vw,34px);letter-spacing:-.035em;line-height:1}
+.fr .cap .lab{display:block;margin-top:14px;color:var(--on-2)}
+.fr .cap .go{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:12px;border:1px solid rgba(246,245,241,.42);color:var(--on);transition:background .5s var(--ease),border-color .5s var(--ease)}
+.fr .cap .go:hover{background:rgba(246,245,241,.12);border-color:var(--on)}
+.fr .cap .go svg{width:12px;height:12px}
+.b img{object-position:50% 18%}
+/* tools you can use right in the frame */
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-width:40px;padding:0 11.6px 0 14px;margin:0;border:0;border-radius:12px;background:rgba(246,245,241,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .45s var(--ease),color .45s var(--ease),opacity .6s var(--ease)}
+.chip:hover{background:#F6F5F1}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--on)}
+.chip.sq{width:40px;padding:0}
+.chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ctl{position:absolute;z-index:3;top:28px;right:32px;display:flex;gap:8px}
+.ctl .chip.ct{cursor:default;gap:0;letter-spacing:.08em;padding:0 13.04px 0 14px;font-variant-numeric:tabular-nums}
+.ct i{font-style:normal;margin:0 7px 0 6px;color:var(--ink-3)}
+.nav{position:absolute;z-index:3;top:50%;width:44px;height:44px;margin-top:-22px}
+.nav.pr{left:32px}.nav.nx{right:32px}
+.nav svg{width:18px;height:18px}
+[data-drag]{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+[data-drag].grab{cursor:grabbing}
+/* model: drag to turn */
+.m .spin{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity .35s var(--ease)}
+.m .spin.on{opacity:1}
+.m .ctl .chip{pointer-events:none;transition:opacity .8s var(--ease)}
+.m.used .ctl .chip{opacity:0}
+/* plans: two floors, zoom and pan */
+.pz{position:absolute;inset:0;overflow:hidden;background:#FAFBF8}
+.pzi{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.pzi.anim{transition:transform .55s var(--ease)}
+.pzi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:88px 24px 96px;opacity:0;transition:opacity .7s var(--ease);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pzi img.on{opacity:1}
+/* library: the shelf runs sideways */
+.belt{position:absolute;inset:0;display:flex;align-items:flex-end;overflow-x:auto;overflow-y:hidden;background:#EBE6DC;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.belt::-webkit-scrollbar{display:none}
+.belt img{flex:none;height:min(100%,420px);width:auto;max-width:none;-webkit-user-drag:none}
+/* room board: board or render */
+.rbw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease)}
+.rbw img.on{opacity:1}
+.rbw img.bd{object-fit:contain;background:#F4F1EB;padding:88px 24px 96px}
+/* renders: flip through */
+.rs{position:absolute;inset:0;overflow:hidden}
+.rs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;transform:scale(1.05);transition:opacity 1s cubic-bezier(.45,0,.25,1),transform 7s cubic-bezier(.25,.1,.45,1);-webkit-user-drag:none}
+.rs img.on{opacity:1;transform:none}
+/* change orders: the frame turns to paper */
+.fr .co{background:#F6F5F1;color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(32px,6vw,96px)}
+.fr .co .cap{position:static;display:block;margin-bottom:28px}
+.fr .co .cap .lab{color:var(--ink-3)}
+.co ul{list-style:none;margin:0;padding:0}
+.co li{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);font-size:17px;line-height:1.3}
+.co li:last-child{border-bottom:1px solid var(--rule)}
+.co em{font-style:normal;flex:none;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:12px;border:1px solid var(--rule);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.co em.ok{background:var(--ink);border-color:var(--ink);color:var(--on)}
+/* the list */
+.tl{grid-column:9/13;list-style:none;margin:0;padding:0 0 0 clamp(8px,1.6vw,28px);display:flex;flex-direction:column}
+.tl li{flex:1;display:flex;border-top:1px solid var(--rule)}
+.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl a,.tl button{flex:1;display:flex;align-items:center;gap:18px;padding:0;margin:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.tl .ic{flex:none;color:var(--ink-3);transition:color .5s var(--ease)}
+.tl b{font-family:var(--head);font-weight:500;font-size:clamp(18px,1.4vw,21px);letter-spacing:-.025em;line-height:1;color:rgba(25,26,24,.5);transition:color .5s var(--ease)}
+.tl .ar{flex:none;margin-left:auto;width:12px;height:12px;color:var(--ink);opacity:0;transform:translateX(-6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.tl .on b{color:var(--ink)}.tl .on .ic{color:var(--ink)}
+.tl .on .ar{opacity:1;transform:none}
+.tl .n{margin-left:auto;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--ink-3)}
+.tl .on .n{display:none}
+.tl .n~.ar{margin-left:14px}.tl .on .n~.ar{margin-left:auto}
+.foot{height:64px;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+@media (max-width:860px){
+  .top{height:64px}.top .wm{width:120px}
+  .proj{flex-direction:column;gap:12px;padding:4px 0 20px}
+  .desk{display:block;height:auto;min-height:0;max-height:none}
+  .fr{aspect-ratio:4/3}
+  .fr .cap{left:20px;right:20px;bottom:20px}
+  .fr .cap .lab{display:none}
+  .ctl{top:20px;right:20px}.nav.pr{left:20px}.nav.nx{right:20px}
+  .pzi img,.rbw img.bd{padding:72px 16px 52px}
+  .belt img{height:86%}
+  .tl .ar{transform:rotate(90deg)!important}
+  .fr .co{padding:0 20px}.fr .co .cap{margin-bottom:16px}.co li{height:48px;font-size:15px}
+  .tl{padding:20px 0 0}
+  .tl li{flex:none;height:60px}
+  .tl .ar{opacity:1;transform:none;color:var(--ink-3)}.tl b{color:var(--ink)}.tl .ic{color:var(--ink)}
+  .tl .n{display:inline!important}
+  .foot{height:auto;padding:32px 0 max(32px,env(safe-area-inset-bottom,0px))}
+}
+@media (pointer:coarse){.chip{height:44px;min-width:44px}.chip.sq{width:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="track.js" defer></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wmk" viewBox="2.40 27.40 712.30 73.70"><path d="M25.700000000000003 101.0Q19.0 101.0 13.75 97.7Q8.5 94.4 5.45 88.7Q2.4000000000000004 83.0 2.4000000000000004 75.7Q2.4000000000000004 68.4 5.45 62.7Q8.5 57.0 13.75 53.7Q19.0 50.4 25.700000000000003 50.4Q30.6 50.4 34.55 52.3Q38.5 54.199999999999996 41.0 57.55Q43.5 60.9 43.800000000000004 65.19999999999999V86.2Q43.5 90.5 41.05 93.85Q38.6 97.2 34.6 99.1Q30.6 101.0 25.700000000000003 101.0ZM28.8 87.2Q33.7 87.2 36.7 83.95Q39.7 80.7 39.7 75.7Q39.7 72.3 38.35 69.69999999999999Q37.0 67.1 34.55 65.64999999999999Q32.1 64.19999999999999 28.900000000000002 64.19999999999999Q25.700000000000003 64.19999999999999 23.25 65.64999999999999Q20.8 67.1 19.35 69.69999999999999Q17.900000000000002 72.3 17.900000000000002 75.7Q17.900000000000002 79.0 19.300000000000004 81.6Q20.700000000000003 84.2 23.200000000000003 85.7Q25.700000000000003 87.2 28.8 87.2ZM39.1 100.0V86.9L41.400000000000006 75.1L39.1 63.3V51.4H54.1V100.0ZM63.9 100.0V51.4H79.2V100.0ZM79.2 73.3 72.8 68.3Q74.7 59.8 79.2 55.099999999999994Q83.7 50.4 91.7 50.4Q95.2 50.4 97.85 51.45Q100.5 52.5 102.5 54.699999999999996L93.4 66.19999999999999Q92.4 65.1 90.9 64.5Q89.4 63.9 87.5 63.9Q83.7 63.9 81.45 66.25Q79.2 68.6 79.2 73.3ZM124.9 101.0Q118.00000000000001 101.0 112.65 97.7Q107.30000000000001 94.4 104.25000000000001 88.7Q101.20000000000002 83.0 101.20000000000002 75.7Q101.20000000000002 68.4 104.25000000000001 62.7Q107.30000000000001 57.0 112.65 53.7Q118.00000000000001 50.4 124.9 50.4Q129.9 50.4 133.95 52.3Q138.0 54.199999999999996 140.65 57.55Q143.3 60.9 143.60000000000002 65.19999999999999V85.7Q143.3 90.0 140.70000000000002 93.45Q138.10000000000002 96.9 134.0 98.95Q129.9 101.0 124.9 101.0ZM127.60000000000001 87.2Q130.9 87.2 133.3 85.75Q135.70000000000002 84.3 137.10000000000002 81.69999999999999Q138.5 79.1 138.5 75.7Q138.5 72.3 137.15 69.75Q135.8 67.19999999999999 133.35000000000002 65.69999999999999Q130.9 64.19999999999999 127.70000000000002 64.19999999999999Q124.50000000000001 64.19999999999999 122.05000000000001 65.69999999999999Q119.60000000000001 67.19999999999999 118.15 69.8Q116.70000000000002 72.4 116.70000000000002 75.7Q116.70000000000002 79.0 118.10000000000002 81.6Q119.50000000000001 84.2 122.00000000000001 85.7Q124.50000000000001 87.2 127.60000000000001 87.2ZM152.9 100.0H137.9V86.9L140.20000000000002 75.1L137.60000000000002 63.3V27.39999999999999H152.9ZM186.70000000000002 101.1Q178.8 101.1 172.65 97.85Q166.5 94.6 163.0 88.8Q159.5 83.0 159.5 75.7Q159.5 68.4 162.95 62.650000000000006Q166.4 56.9 172.3 53.599999999999994Q178.20000000000002 50.3 185.60000000000002 50.3Q192.8 50.3 198.3 53.4Q203.8 56.5 206.95000000000002 62.0Q210.10000000000002 67.5 210.10000000000002 74.6Q210.10000000000002 75.9 209.95000000000002 77.35Q209.8 78.8 209.4 80.7L167.5 80.8V70.3L202.9 70.2L196.3 74.6Q196.20000000000002 70.4 195.0 67.65Q193.8 64.9 191.45000000000002 63.45Q189.10000000000002 62.0 185.70000000000002 62.0Q182.10000000000002 62.0 179.45000000000002 63.65Q176.8 65.3 175.35000000000002 68.3Q173.9 71.3 173.9 75.6Q173.9 79.9 175.45 82.95Q177.0 86.0 179.85000000000002 87.65Q182.70000000000002 89.3 186.60000000000002 89.3Q190.20000000000002 89.3 193.10000000000002 88.05Q196.0 86.8 198.20000000000002 84.3L206.60000000000002 92.7Q203.0 96.9 197.9 99.0Q192.8 101.1 186.70000000000002 101.1ZM248.60000000000002 100.0V72.3Q248.60000000000002 68.5 246.25000000000003 66.15Q243.90000000000003 63.8 240.3 63.8Q237.8 63.8 235.90000000000003 64.85Q234.00000000000003 65.9 232.90000000000003 67.85Q231.8 69.8 231.8 72.3L225.90000000000003 69.4Q225.90000000000003 63.699999999999996 228.40000000000003 59.39999999999999Q230.90000000000003 55.099999999999994 235.35000000000002 52.75Q239.8 50.4 245.40000000000003 50.4Q250.8 50.4 254.95000000000002 52.95Q259.1 55.5 261.5 59.7Q263.90000000000003 63.9 263.90000000000003 68.9V100.0ZM216.50000000000003 100.0V51.4H231.8V100.0Z"/><path d="M311.3 101.0Q304.6 101.0 299.3 97.75Q294.0 94.5 290.95000000000005 89.0Q287.90000000000003 83.5 287.90000000000003 76.6Q287.90000000000003 69.6 290.95000000000005 64.05Q294.0 58.5 299.3 55.25Q304.6 52.0 311.2 52.0Q316.6 52.0 320.85 54.15Q325.1 56.3 327.75 60.15Q330.40000000000003 64.0 331.0 69.1V83.8Q330.40000000000003 88.9 327.75 92.80000000000001Q325.1 96.7 320.85 98.85Q316.6 101.0 311.3 101.0ZM312.40000000000003 94.3Q319.7 94.3 324.15 89.4Q328.6 84.5 328.6 76.5Q328.6 71.2 326.55 67.15Q324.5 63.1 320.85 60.849999999999994Q317.2 58.599999999999994 312.3 58.599999999999994Q307.3 58.599999999999994 303.45000000000005 60.89999999999999Q299.6 63.199999999999996 297.35 67.25Q295.1 71.3 295.1 76.5Q295.1 81.7 297.35 85.7Q299.6 89.7 303.5 92.0Q307.40000000000003 94.3 312.40000000000003 94.3ZM328.20000000000005 100.0V87.4L329.6 75.8L328.20000000000005 64.5V53.0H335.20000000000005V100.0ZM349.40000000000003 100.0V53.0H356.40000000000003V100.0ZM356.40000000000003 72.6 353.5 71.3Q353.5 62.4 357.85 57.2Q362.2 52.0 369.8 52.0Q373.3 52.0 376.20000000000005 53.25Q379.1 54.5 381.6 57.199999999999996L377.0 62.1Q375.3 60.199999999999996 373.25 59.39999999999999Q371.2 58.599999999999994 368.6 58.599999999999994Q363.2 58.599999999999994 359.8 62.14999999999999Q356.40000000000003 65.69999999999999 356.40000000000003 72.6ZM408.8 101.0Q401.90000000000003 101.0 396.35 97.75Q390.8 94.5 387.55 88.9Q384.3 83.3 384.3 76.4Q384.3 69.5 387.55 63.95Q390.8 58.4 396.35 55.2Q401.90000000000003 52.0 408.8 52.0Q414.1 52.0 418.70000000000005 54.0Q423.3 56.0 426.5 59.599999999999994L421.90000000000003 64.3Q419.5 61.599999999999994 416.1 60.14999999999999Q412.7 58.699999999999996 408.8 58.699999999999996Q403.8 58.699999999999996 399.9 61.0Q396.0 63.3 393.8 67.25Q391.6 71.2 391.6 76.4Q391.6 81.5 393.8 85.55Q396.0 89.6 399.9 91.9Q403.8 94.2 408.8 94.2Q412.8 94.2 416.20000000000005 92.75Q419.6 91.3 422.0 88.6L426.70000000000005 93.3Q423.40000000000003 97.0 418.75 99.0Q414.1 101.0 408.8 101.0ZM470.7 100.0V72.4Q470.7 66.19999999999999 467.04999999999995 62.349999999999994Q463.4 58.5 457.4 58.5Q453.29999999999995 58.5 450.19999999999993 60.3Q447.09999999999997 62.1 445.29999999999995 65.2Q443.5 68.3 443.5 72.3L440.29999999999995 70.5Q440.29999999999995 65.19999999999999 442.79999999999995 60.99999999999999Q445.29999999999995 56.8 449.54999999999995 54.4Q453.79999999999995 52.0 459.29999999999995 52.0Q464.7 52.0 468.9 54.45Q473.09999999999997 56.9 475.44999999999993 61.2Q477.79999999999995 65.5 477.79999999999995 71.2V100.0ZM436.5 100.0V29.200000000000003H443.5V100.0ZM490.90000000000003 100.0V53.0H498.0V100.0ZM494.40000000000003 42.8Q492.40000000000003 42.8 491.0 41.349999999999994Q489.6 39.9 489.6 37.9Q489.6 35.8 491.0 34.4Q492.40000000000003 33.0 494.40000000000003 33.0Q496.6 33.0 497.95000000000005 34.4Q499.3 35.8 499.3 37.9Q499.3 39.9 497.95000000000005 41.349999999999994Q496.6 42.8 494.40000000000003 42.8ZM519.5 100.0V33.2H526.5V100.0ZM507.6 59.3V53.0H538.3000000000001V59.3ZM567.9 101.0Q560.8000000000001 101.0 555.2 97.8Q549.6 94.6 546.35 89.0Q543.1 83.4 543.1 76.4Q543.1 69.5 546.3 63.95Q549.5 58.4 555.0 55.2Q560.5 52.0 567.3000000000001 52.0Q573.7 52.0 578.6500000000001 54.9Q583.6 57.8 586.45 62.949999999999996Q589.3000000000001 68.1 589.3000000000001 74.8Q589.3000000000001 75.6 589.2 76.65Q589.1 77.7 588.8000000000001 79.1H548.1V73.1H585.0L582.5 75.3Q582.6 70.1 580.75 66.35Q578.9 62.6 575.45 60.55Q572.0 58.5 567.1 58.5Q562.0 58.5 558.2 60.7Q554.4 62.9 552.25 66.85Q550.1 70.8 550.1 76.2Q550.1 81.6 552.35 85.69999999999999Q554.6 89.8 558.6500000000001 92.1Q562.7 94.4 568.0 94.4Q572.3000000000001 94.4 575.9000000000001 92.85Q579.5 91.3 582.0 88.2L586.5 92.8Q583.2 96.7 578.35 98.85Q573.5 101.0 567.9 101.0ZM621.4000000000001 101.0Q614.5000000000001 101.0 608.95 97.75Q603.4000000000001 94.5 600.1500000000001 88.9Q596.9000000000001 83.3 596.9000000000001 76.4Q596.9000000000001 69.5 600.1500000000001 63.95Q603.4000000000001 58.4 608.95 55.2Q614.5000000000001 52.0 621.4000000000001 52.0Q626.7 52.0 631.3000000000001 54.0Q635.9000000000001 56.0 639.1000000000001 59.599999999999994L634.5000000000001 64.3Q632.1000000000001 61.599999999999994 628.7 60.14999999999999Q625.3000000000001 58.699999999999996 621.4000000000001 58.699999999999996Q616.4000000000001 58.699999999999996 612.5000000000001 61.0Q608.6000000000001 63.3 606.4000000000001 67.25Q604.2 71.2 604.2 76.4Q604.2 81.5 606.4000000000001 85.55Q608.6000000000001 89.6 612.5000000000001 91.9Q616.4000000000001 94.2 621.4000000000001 94.2Q625.4000000000001 94.2 628.8000000000001 92.75Q632.2 91.3 634.6000000000001 88.6L639.3000000000001 93.3Q636.0000000000001 97.0 631.3500000000001 99.0Q626.7 101.0 621.4000000000001 101.0ZM656.0 100.0V33.2H663.0V100.0ZM644.1 59.3V53.0H674.8000000000001V59.3ZM697.8 101.0Q694.0 101.0 690.5 99.95Q687.0 98.9 684.15 97.0Q681.3 95.1 679.1999999999999 92.5L683.6999999999999 87.9Q686.5 91.3 690.05 92.94999999999999Q693.5999999999999 94.6 698.0 94.6Q702.6999999999999 94.6 705.3499999999999 92.8Q708.0 91.0 708.0 87.8Q708.0 84.8 706.0999999999999 83.1Q704.1999999999999 81.4 701.25 80.4Q698.3 79.4 695.0 78.45Q691.6999999999999 77.5 688.6999999999999 76.05Q685.6999999999999 74.6 683.8499999999999 72.0Q682.0 69.4 682.0 65.19999999999999Q682.0 61.199999999999996 683.95 58.25Q685.9 55.3 689.55 53.65Q693.1999999999999 52.0 698.1999999999999 52.0Q703.5 52.0 707.8 53.9Q712.0999999999999 55.8 714.6999999999999 59.5L710.1999999999999 64.0Q708.0999999999999 61.3 704.9499999999999 59.849999999999994Q701.8 58.4 697.9 58.4Q693.4 58.4 691.05 60.15Q688.6999999999999 61.9 688.6999999999999 64.69999999999999Q688.6999999999999 67.4 690.5999999999999 68.95Q692.5 70.5 695.45 71.45Q698.4 72.4 701.7 73.35Q705.0 74.3 708.0 75.85Q711.0 77.4 712.8499999999999 80.05000000000001Q714.6999999999999 82.7 714.6999999999999 87.2Q714.6999999999999 93.5 710.1499999999999 97.25Q705.5999999999999 101.0 697.8 101.0Z"/></symbol></svg>
+<header class="top"><div class="wrap">
+  <span class="wm" aria-label="arden architects"><svg viewBox="0 0 712.30 73.70" aria-hidden="true"><use href="#wmk"/></svg></span>
+  <span class="sym" aria-hidden="true">
+    <span><svg viewBox="0 0 18 18"><path d="M3 15.5V14a6 6 0 0 1 12 0v1.5"/><circle cx="9" cy="6" r="3"/></svg></span>
+  </span>
+</div></header>
+<main class="wrap">
+  <div class="proj t0"><div class="k"><h1>Arden House</h1><span class="lab">Client project</span></div><span class="lab">Palm Beach, Florida</span></div>
+  <div class="desk">
+    <div class="fr t0" style="--d:.15s">
+<div class="pv m on" data-k="m" data-drag><video src="img/arden-house-model.mp4" poster="img/arden-house-model-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="The Arden House 3D model, turning slowly"></video><canvas class="spin" aria-hidden="true"></canvas><div class="ctl"><span class="chip sq" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 9c0-2 2.9-3.6 6.5-3.6s6.5 1.6 6.5 3.6-2.9 3.6-6.5 3.6"/><path d="M10.6 10.9L8.8 12.6l1.8 1.7"/></svg></span></div><div class="cap"><div><h2>Model</h2><span class="lab">Walk the house in 3D</span></div><a class="go lab" href="https://claude.ai/artifact/6X5EiRoshAznB22NLLxuZF" target="_blank" rel="noopener">Open<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div></div>
+<div class="pv p" data-k="p"><div class="pz" data-drag><div class="pzi"><img class="on" draggable="false" oncontextmenu="return false" src="img/plan-floor-1.webp" alt="The ground floor plan" loading="lazy"><img draggable="false" oncontextmenu="return false" src="img/plan-floor-2.webp" alt="The second floor plan" loading="lazy"></div></div><div class="ctl"><button type="button" class="chip" data-f="0" aria-pressed="true">Ground</button><button type="button" class="chip" data-f="1" aria-pressed="false">Second</button><button type="button" class="chip sq" data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 18 18"><path d="M4 9h10"/></svg></button><button type="button" class="chip sq" data-z="1" aria-label="Zoom in"><svg viewBox="0 0 18 18"><path d="M4 9h10M9 4v10"/></svg></button></div><div class="cap"><div><h2>Plans</h2><span class="lab">The drawn set, to scale</span></div><a class="go lab" href="https://claude.ai/artifact/FF2qmsQxkfxZgyXFtGGHK5" target="_blank" rel="noopener">Open<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div></div>
+<div class="pv l" data-k="l"><div class="belt" data-drag><img src="img/library-shelf.webp" alt="Stone, tile, wood and fabric samples on the Library shelf" draggable="false" loading="lazy"></div><button type="button" class="chip nav pr" aria-label="Back along the shelf"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><button type="button" class="chip nav nx" aria-label="Along the shelf"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button><div class="cap"><div><h2>Library</h2><span class="lab">Every product and material</span></div><a class="go lab" href="https://claude.ai/artifact/8hWQkK3VzBfeGvQ9uMyZFT" target="_blank" rel="noopener">Open<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div></div>
+<div class="pv r" data-k="r"><div class="rbw"><img class="render on" src="img/room-board-render.jpg" alt="A room laid out at true size" loading="lazy"><img class="bd" src="img/room-board.webp" alt="The room board, one wall at true size" loading="lazy"></div><div class="ctl"><button type="button" class="chip" data-v="1" aria-pressed="false">Board</button><button type="button" class="chip" data-v="0" aria-pressed="true">Render</button></div><div class="cap"><div><h2>Room board</h2><span class="lab">One room at true size</span></div><a class="go lab" href="https://claude.ai/artifact/CQmDwrERXwg8Z4yFWyaCwF" target="_blank" rel="noopener">Open<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div></div>
+<div class="pv b" data-k="b"><img src="img/budget-ledger.webp" alt="The Budget ledger" loading="lazy"><div class="cap"><div><h2>Budget</h2><span class="lab">Every cost, in one place</span></div><a class="go lab" href="https://claude.ai/artifact/2guBvahaTACoexNsRYRUwf" target="_blank" rel="noopener">Open<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div></div>
+<div class="pv v" data-k="v"><div class="rs" data-drag><img class="render on" src="img/r/hero-desktop-rear-dusk.jpg" alt="The house from the water at dusk" draggable="false"><img class="render" src="img/r/pool-to-water.jpg" alt="From the pool to the water" draggable="false" loading="lazy"><img class="render" src="img/r/front-door.jpg" alt="The front door" draggable="false" loading="lazy"><img class="render" src="img/r/foyer-a.jpg" alt="The foyer" draggable="false" loading="lazy"><img class="render" src="img/r/kitchen.jpg" alt="The kitchen" draggable="false" loading="lazy"><img class="render" src="img/r/dining.jpg" alt="The dining room" draggable="false" loading="lazy"><img class="render" src="img/r/inquire-stair-intracoastal.jpg" alt="The stair, looking to the Intracoastal" draggable="false" loading="lazy"></div><button type="button" class="chip nav pr" aria-label="Previous render"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><button type="button" class="chip nav nx" aria-label="Next render"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button><div class="ctl"><span class="chip ct" aria-live="polite"><span class="ci">01</span><i>/</i>07</span></div><div class="cap"><div><h2>Renders</h2><span class="lab">Pick your view. We&rsquo;ll render it.</span></div></div></div>
+<div class="pv co" data-k="co"><div class="cap"><div><h2>Change orders</h2><span class="lab">Every change, approved in one place</span></div></div><ul><li>Primary bath stone<em class="ok">Approved</em></li><li>Kitchen pocket door<em>In review</em></li><li>Terrace soffit depth<em>Open</em></li></ul></div>
+    </div>
+    <ul class="tl t0" style="--d:.3s" aria-label="Tools"><li><button type="button" data-k="m" class="on"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.8l6.5 3.6v7.2L9 16.2 2.5 12.6V5.4z"/><path d="M2.5 5.4L9 9l6.5-3.6M9 9v7.2"/></svg><b>Model</b><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li><li><button type="button" data-k="p"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="13" height="13"/><path d="M2.5 9h6.5V2.5M9 12v3.5M12 9h3.5"/></svg><b>Plans</b><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li><li><button type="button" data-k="l"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5"/><rect x="10" y="2.5" width="5.5" height="5.5"/><rect x="2.5" y="10" width="5.5" height="5.5"/><rect x="10" y="10" width="5.5" height="5.5"/></svg><b>Library</b><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li><li><button type="button" data-k="r"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 14.5v-4.5h13v4.5M2.5 12.5h13M4 10V7.5h10V10"/><path d="M5.5 5h7"/></svg><b>Room board</b><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li><li><button type="button" data-k="b"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h10v13H4z"/><path d="M6.5 6h5M6.5 9h5M6.5 12h3"/></svg><b>Budget</b><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li><li><button type="button" data-k="v"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.5" width="14" height="11"/><circle cx="6.5" cy="7.5" r="1.3"/><path d="M2 12.5l4-3.5 3.5 3 2.5-2 4 3"/></svg><b>Renders</b><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li><li><button type="button" data-k="co"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h11l-3-3M15 12H4l3 3"/></svg><b>Change orders</b><span class="n">2 open</span><svg class="ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4"/></svg></button></li></ul>
+  </div>
+</main>
+<footer class="foot"><span class="lab">Meezon Plas by Abrams Design Studio</span></footer>
+<script>
+(() => {
+  const root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('done')));
+  const ev = (n, d) => { try { window.ArdenTrack && window.ArdenTrack.ev(n, d); } catch (e) {} };
+  const fr = document.querySelector('.fr');
+  // the list drives the frame: point at a tool and the frame turns to it
+  const pvs = {}; document.querySelectorAll('.fr .pv').forEach(p => pvs[p.dataset.k] = p);
+  const rows = [...document.querySelectorAll('.tl [data-k]')];
+  const hooks = {};
+  let cur = 'm';
+  const show = (k, how) => {
+    if (!pvs[k] || k === cur) return;
+    cur = k;
+    Object.values(pvs).forEach(p => p.classList.toggle('on', p === pvs[k]));
+    rows.forEach(r => r.classList.toggle('on', r.dataset.k === k));
+    hooks[k] && hooks[k]();
+    if (how !== 'auto') ev('tool_view', { k, how });
+  };
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  // on its own, the frame turns through the tools; once someone uses one, it stays put
+  const order = rows.map(r => r.dataset.k), HOLD = 5200;
+  let auto = null, held = false, engaged = false;
+  const next = () => show(order[(order.indexOf(cur) + 1) % order.length], 'auto');
+  const run = () => { clearInterval(auto); if (!RM && !held && !engaged) auto = setInterval(next, HOLD); };
+  const engage = why => { if (engaged) return; engaged = true; clearInterval(auto); ev('engage', { k: cur, why }); };
+  const list = document.querySelector('.tl');
+  list.addEventListener('mouseenter', () => { if (fine.matches) { held = true; clearInterval(auto); } });
+  list.addEventListener('mouseleave', () => { held = false; run(); });
+  setTimeout(run, 1200);
+  rows.forEach(r => {
+    r.addEventListener('mouseenter', () => fine.matches && show(r.dataset.k, 'hover'));
+    r.addEventListener('focus', () => show(r.dataset.k, 'focus'));
+    r.addEventListener('click', () => { engage('list'); show(r.dataset.k, 'tap'); if (!fine.matches) fr.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); });
+  });
+  fr.addEventListener('pointerdown', () => engage('frame'));
+  fr.addEventListener('click', e => { const a = e.target.closest('.go'); if (a) ev('open_tool', { k: cur }); });
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  // a drag helper: horizontal moves only, so the page still scrolls on a phone
+  const drag = (el, h) => {
+    let p = null;
+    el.addEventListener('pointerdown', e => {
+      if (e.button > 0 || e.target.closest('button,a')) return;
+      p = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), on: false, type: e.pointerType };
+      h.down && h.down(e);
+    });
+    el.addEventListener('pointermove', e => {
+      if (!p || e.pointerId !== p.id) return;
+      if (!p.on) {
+        const dx = e.clientX - p.x, dy = e.clientY - p.y;
+        if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+        if (p.type !== 'mouse' && Math.abs(dy) > Math.abs(dx) && !(h.free && h.free())) { p = null; return; }
+        p.on = true; el.classList.add('grab'); try { el.setPointerCapture(p.id); } catch (x) {}
+      }
+      const now = performance.now();
+      h.move(e.clientX - p.lx, e.clientY - p.ly, now - p.t, e);
+      p.lx = e.clientX; p.ly = e.clientY; p.t = now;
+    });
+    const up = e => { if (!p || e.pointerId !== p.id) return; const was = p.on, dx = e.clientX - p.x; p = null; el.classList.remove('grab'); h.up && h.up(was, dx); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  };
+
+  // Model: drag to turn the house; it plays on again after a pause
+  (() => {
+    const M = pvs.m, vid = M.querySelector('video'), cv = M.querySelector('.spin'), cx = cv.getContext('2d');
+    const NF = 83, STEP = 4 / 30, fr_ = new Array(NF);
+    let f = 0, scrub = false, vel = 0, idle = 0, raf = 0, total = 0, asked = false;
+    const load = () => {
+      if (asked) return; asked = true;
+      for (let i = 0; i < NF; i++) { const im = new Image(); im.decoding = 'async'; im.onload = () => { fr_[i] = im; scrub && draw(); }; im.src = 'img/spin/' + String(i).padStart(3, '0') + '.webp'; }
+    };
+    const size = () => { const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(M.clientWidth * d); cv.height = Math.round(M.clientHeight * d); };
+    const draw = () => {
+      const i = mod(Math.round(f), NF); let im = fr_[i];
+      if (!im) { for (let k = 1; k < NF && !im; k++) im = fr_[mod(i - k, NF)] || fr_[mod(i + k, NF)]; }
+      if (!im) return;
+      // match the film exactly: the film is drawn at 918/880 of the frame height, from the top
+      const W = cv.width, H = cv.height, Hv = H * 918 / 880, s = Math.max(W / 1910, Hv / 918), dw = 1910 * s;
+      cx.drawImage(im, (W - dw) / 2, 0, dw, 880 * s);
+    };
+    const start = () => {
+      if (scrub) return; scrub = true; load(); size();
+      f = mod(Math.floor(vid.currentTime / STEP), NF); vid.pause(); draw(); cv.classList.add('on');
+    };
+    const resume = () => {
+      if (!scrub) return;
+      vid.currentTime = mod(Math.round(f), NF) * STEP;
+      const go = () => { vid.play().catch(() => {}); cv.classList.remove('on'); scrub = false; };
+      vid.addEventListener('seeked', go, { once: true }); setTimeout(() => scrub && go(), 600);
+    };
+    const coast = () => {
+      cancelAnimationFrame(raf);
+      const step = () => { vel *= .93; f += vel; draw(); if (Math.abs(vel) > .02) raf = requestAnimationFrame(step); else { clearTimeout(idle); idle = setTimeout(resume, 2600); } };
+      raf = requestAnimationFrame(step);
+    };
+    drag(M, {
+      down: () => { load(); clearTimeout(idle); cancelAnimationFrame(raf); },
+      move: (dx, dy, dt) => {
+        start(); M.classList.add('used');
+        const px = Math.max(4, M.clientWidth / 70), d = -dx / px;
+        f += d; total += Math.abs(d); vel = dt > 0 ? d / dt * 16 : 0; draw();
+      },
+      up: was => { if (!was) return; coast(); ev('model_turn', { frames: Math.round(total) }); total = 0; }
+    });
+    addEventListener('resize', () => { if (scrub) { size(); draw(); } });
+    // fetch the turn quietly once the page has settled
+    setTimeout(() => 'requestIdleCallback' in window ? requestIdleCallback(load) : load(), 4000);
+  })();
+
+  // Plans: Ground or Second, zoom and pan; nothing to download
+  (() => {
+    const P = pvs.p, pz = P.querySelector('.pz'), pzi = P.querySelector('.pzi'), fl = [...pzi.querySelectorAll('img')];
+    const fb = [...P.querySelectorAll('[data-f]')];
+    let z = 1, tx = 0, ty = 0;
+    const pts = new Map(); let pinch = null;
+    const clamp = () => { const mx = (z - 1) * pz.clientWidth / 2, my = (z - 1) * pz.clientHeight / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+    const apply = anim => { clamp(); pzi.classList.toggle('anim', !!anim); pzi.style.transform = `translate(${tx}px,${ty}px) scale(${z})`; pz.style.touchAction = z > 1.01 ? 'none' : 'pan-y'; pz.style.cursor = z > 1.01 ? '' : 'zoom-in'; };
+    apply();
+    const zoomAt = (nz, px, py, anim) => { nz = Math.max(1, Math.min(4, nz)); tx = px - (px - tx) * nz / z; ty = py - (py - ty) * nz / z; z = nz; apply(anim); };
+    const rel = e => { const r = pz.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+    fb.forEach(b => b.addEventListener('click', () => { const i = +b.dataset.f; fl.forEach((im, k) => im.classList.toggle('on', k === i)); fb.forEach(x => x.setAttribute('aria-pressed', x === b)); engage('plans'); ev('plan_floor', { f: b.textContent }); }));
+    P.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => { engage('plans'); zoomAt(+b.dataset.z > 0 ? z * 1.6 : z / 1.6, 0, 0, true); ev('plan_zoom', { z: +z.toFixed(2) }); }));
+    pz.addEventListener('dblclick', e => { const [x, y] = rel(e); zoomAt(z > 1.5 ? 1 : 2.5, x, y, true); ev('plan_zoom', { z: +z.toFixed(2), how: 'double' }); });
+    pz.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); const [x, y] = rel(e); zoomAt(z * Math.exp(-e.deltaY / 200), x, y); }, { passive: false });
+    pz.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; } });
+    pz.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); const r = pz.getBoundingClientRect(); zoomAt(pinch.z * d / pinch.d, (a[0] + b[0]) / 2 - r.left - r.width / 2, (a[1] + b[1]) / 2 - r.top - r.height / 2); return; }
+      if (z > 1.01) { tx += e.clientX - prev[0]; ty += e.clientY - prev[1]; apply(); pz.classList.add('grab'); try { pz.setPointerCapture(e.pointerId); } catch (x) {} }
+    });
+    const end = e => { pts.delete(e.pointerId); if (pts.size < 2) { if (pinch) ev('plan_zoom', { z: +z.toFixed(2), how: 'pinch' }); pinch = null; } pz.classList.remove('grab'); };
+    pz.addEventListener('pointerup', end); pz.addEventListener('pointercancel', end);
+    addEventListener('resize', () => apply());
+  })();
+
+  // Library: the shelf slides by on its own until someone takes it
+  (() => {
+    const Lp = pvs.l, belt = Lp.querySelector('.belt');
+    let pos = 0, touched = 0, raf = 0, last = 0, moved = 0;
+    const tick = t => {
+      raf = 0; if (cur !== 'l') return;
+      const dt = last ? Math.min(64, t - last) : 16; last = t;
+      if (!RM && performance.now() - touched > 3500 && belt.scrollLeft < belt.scrollWidth - belt.clientWidth - 1) { pos += dt * .028; belt.scrollLeft = Math.round(pos); }
+      raf = requestAnimationFrame(tick);
+    };
+    hooks.l = () => { last = 0; pos = belt.scrollLeft; if (!raf) raf = requestAnimationFrame(tick); };
+    const take = () => { touched = performance.now(); };
+    belt.addEventListener('scroll', () => { pos = belt.scrollLeft; });
+    ['wheel', 'touchstart', 'pointerdown'].forEach(t => belt.addEventListener(t, () => { take(); engage('library'); }, { passive: true }));
+    drag(belt, {
+      free: () => true,
+      move: (dx, dy, dt, e) => { if (e.pointerType !== 'mouse') return; take(); belt.scrollLeft -= dx; pos = belt.scrollLeft; moved += Math.abs(dx); },
+      up: () => { if (moved) ev('library_move', { px: Math.round(moved) }); moved = 0; }
+    });
+    let navd = 0, navT = 0;
+    Lp.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => {
+      take(); engage('library');
+      belt.scrollBy({ left: (b.classList.contains('nx') ? 1 : -1) * belt.clientWidth * .6, behavior: RM ? 'auto' : 'smooth' });
+      navd++; clearTimeout(navT); navT = setTimeout(() => { ev('library_move', { steps: navd }); navd = 0; }, 1500);
+    }));
+  })();
+
+  // Room board: the board itself, or the room rendered
+  (() => {
+    const Rp = pvs.r, ims = Rp.querySelectorAll('.rbw img'), bs = [...Rp.querySelectorAll('[data-v]')];
+    bs.forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.v; ims.forEach((im, k) => im.classList.toggle('on', k === i)); bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+      engage('room'); ev('room_view', { v: b.textContent });
+    }));
+  })();
+
+  // Renders: flip through them, by arrow, swipe or key
+  (() => {
+    const V = pvs.v, rs = V.querySelector('.rs'), ims = [...rs.querySelectorAll('img')], ci = V.querySelector('.ci');
+    let i = 0;
+    const go = (d, how) => {
+      i = mod(i + d, ims.length);
+      ims.forEach((im, k) => im.classList.toggle('on', k === i));
+      const nx = ims[mod(i + d, ims.length)]; nx.loading = 'eager';
+      ci.textContent = String(i + 1).padStart(2, '0');
+      engage('renders'); ev('render_flip', { i: i + 1, how });
+    };
+    V.querySelector('.pr').addEventListener('click', () => go(-1, 'arrow'));
+    V.querySelector('.nx').addEventListener('click', () => go(1, 'arrow'));
+    drag(rs, { move: () => {}, up: (was, dx) => { if (was && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1, 'swipe'); } });
+    let over = false; fr.addEventListener('pointerenter', () => over = true); fr.addEventListener('pointerleave', () => over = false);
+    addEventListener('keydown', e => { if (cur !== 'v' || !(over || fr.contains(document.activeElement))) return; if (e.key === 'ArrowRight') go(1, 'key'); else if (e.key === 'ArrowLeft') go(-1, 'key'); });
+    hooks.v = () => { ims[1].loading = 'eager'; ims[ims.length - 1].loading = 'eager'; };
+  })();
+})();
+</script>
+</body></html>

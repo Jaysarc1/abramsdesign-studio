@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head>
+<meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Abrams Places</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Beautiful, attainable homes on church land in Palm Beach County">
@@ -449,6 +450,7 @@ footer .tag{font:500 13px/1.4 var(--text);letter-spacing:.22em;text-transform:up
   .hero .copy{text-align:center}
   .hero .copy{padding-bottom:104px}
   .hero .lede{font-size:16px;white-space:normal}
+  .hero h1 span{white-space:normal}
   .top nav{position:static;transform:none}
   .how .intro,.homes .head,.together .head,.renew .intro,.wrap > h2,.wrap > .lede{text-align:center;margin-inline:auto}
   .lede{margin-inline:auto}
@@ -466,10 +468,11 @@ footer .tag{font:500 13px/1.4 var(--text);letter-spacing:.22em;text-transform:up
   .unit .rent small{display:block;margin:6px 0 0}
   .unit .sf{font-size:12px;margin-left:2px}
   .limnote{text-align:center;margin-inline:auto}
-  .tags .tap{left:87.1% !important;top:42.3% !important}
+  .tags .tap{left:83.5% !important;top:42.3% !important}
+  .tags span:nth-child(2){top:22% !important}
   .scene .ap-d{display:none}.scene .ap-m{display:inline}
   .tags .t6{left:44% !important;top:72% !important}
-  .tags .tch{left:0 !important;top:20% !important}
+  .tags .tch{left:16px !important;top:20% !important}
   .tags span{font-size:12px}
   .fork{width:100% !important}
   .split2{justify-content:center}
@@ -559,6 +562,80 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
   footer .wrap{gap:18px}
 }
 @media (prefers-reduced-motion:reduce){.stick{position:static}}
+
+/* round 6: hero film with sound on first tap; tighter story beats; pinned scenes become a plain list on phone */
+.snd{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(24px,3vw,44px);width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(237,240,232,.32);border-radius:12px;background:rgba(24,30,26,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--on-dark);cursor:pointer;transition:background .4s var(--ease),opacity 1.2s var(--ease)}
+.snd:hover{background:rgba(24,30,26,.5)}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .spk{fill:currentColor;stroke:none}
+.snd[aria-pressed="true"] .off,.snd[aria-pressed="false"] .on{display:none}
+html.intro:not(.s-cue) .snd{opacity:0}
+.beat{min-height:min(44vh,440px)}
+.beat:first-child{min-height:min(36vh,360px)}
+.beat:last-child{min-height:min(40vh,400px)}
+.opts .stack{height:300vh}
+@media (max-width:760px){
+  .hero video{object-position:50% 50%}
+  .snd{right:16px;bottom:24px}
+  .beat,.beat:first-child,.beat:last-child{min-height:36vh}
+  .stack,.opts .stack{height:auto}
+  .stick{position:static;display:flex;flex-direction:column;gap:0}
+  .frames,.sl{display:contents}
+  .frames .ph{position:relative;inset:auto;visibility:visible;width:100%;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;clip-path:none !important}
+  .sl li,.sl li.on{position:static;opacity:1;padding:20px 0 44px}
+  .sl li:last-child{padding-bottom:0}
+  .opts .sl{min-height:0}
+  .frames .ph:nth-child(1){order:1}.sl li:nth-child(1){order:2}
+  .frames .ph:nth-child(2){order:3}.sl li:nth-child(2){order:4}
+  .frames .ph:nth-child(3){order:5}.sl li:nth-child(3){order:6}
+}
+
+/* round 7: limits are not our rents; the old church earns too */
+.mk{font-weight:600;color:var(--on-dark)}
+.homes .lnote{margin-top:14px;max-width:62ch;font-size:15px;line-height:1.6;color:var(--on-dark-2)}
+.beat p.also{margin-top:14px}
+@media (max-width:760px){.homes .lnote{margin-inline:auto}}
+/* round 8: on phone, How it works pins as one screen: heading, drawing, one step at a time */
+@media (max-width:760px){
+  .how{height:400vh;height:400svh;padding-block:0}
+  .how > .wrap{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .story{margin-top:28px}
+  .story .stage{position:relative;top:auto}
+  .story .beats{display:grid}
+  .story .beat,.story .beat:first-child,.story .beat:last-child{grid-area:1/1;min-height:0;padding-top:28px;justify-content:flex-start;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s linear .7s}
+  .story .beat.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease) .15s,visibility 0s}
+}
+/* round 9: on phone, sky above the drawing for the profit labels; profits to the church sits below the ground */
+@media (max-width:760px){
+  .story .stage{--g:max(16px, min(48px, 4vw));--k:calc((100vw - 2 * var(--g)) / 1400);padding-top:64px;padding-bottom:40px}
+  .tags .t1{top:calc(64px + var(--k) * 195) !important}
+  .tags .tch{top:calc(64px + var(--k) * 59) !important}
+  .tags .t5{top:calc(64px + var(--k) * 215) !important}
+  .tags span:nth-child(2){left:calc(var(--g) + var(--k) * 1102) !important;top:66px !important}
+  .tags .tap{left:auto !important;right:var(--g);top:34px !important;transform:translateY(-50%)}
+  .tags .t6{left:44% !important;top:calc(64px + var(--k) * 480 + 20px) !important}
+}
+/* round 10: church designs turn every 3 seconds; full-screen hero on desktop; plan note; renewal heading pinned on desktop */
+.views .prog{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:6px;z-index:1}
+.views .prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.views .prog i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(var(--f,0));transform-origin:left;transition:transform var(--t,0s) linear}
+.pc-note{display:flex;align-items:center;gap:10px;margin-top:12px;font:400 13px/1.4 var(--text);color:var(--ink-2)}
+.pc-note svg{flex:none;width:20px;height:6px;overflow:visible}
+.pc-note path{stroke:var(--sage-deep);stroke-width:1.2;stroke-dasharray:3 4}
+@media (min-width:761px){
+  .hero{height:100vh;height:100svh;min-height:640px}
+  .renew .intro{position:sticky;top:0;z-index:3;max-width:none;background:var(--moss);padding:32px 0 20px;margin-top:-32px}
+  .renew .intro > h2{max-width:760px}
+  .renew .flow{margin-top:calc(clamp(40px,5vw,64px) - 20px)}
+  .rstage{top:calc(var(--rih,200px) + 16px)}
+  .renew .rpin{display:flow-root}
+  .renew .flow{margin-bottom:calc(-1 * var(--rx,0px))}
+  .renew .costs{margin-top:calc(clamp(48px,6vw,80px) + var(--rx,0px))}
+}
+@media (max-width:760px){
+  .pc-note{justify-content:center}
+  .tags .t6{left:var(--g) !important;transform:translateY(-50%)}
+}
 </style>
 
 <header class="top">
@@ -570,11 +647,13 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
-  <img src="img/porch.jpg" alt="A long, low church with a timber porch under live oaks at golden hour" fetchpriority="high">
+  <video id="heroFilm" poster="img/hero-wide-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Container homes under live oaks, then families walking up to a new church"><source src="media/hero-tall.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/hero-wide.mp4" type="video/mp4"></video>
+  <script>try{if(matchMedia("(max-width:760px)").matches)document.getElementById("heroFilm").poster="img/hero-tall-poster.jpg"}catch(e){}</script>
+  <button class="snd" type="button" aria-label="Unmute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 
   <div class="copy">
     <div class="wrap">
-      <h1><span>Your land can be home</span> <span>to your <em>neighbors.</em></span></h1>
+      <h1><span>Your <em>new church,</em> paid for</span> <span>by homes on land you already own.</span></h1>
       <p class="lede">New homes, new income, a church renewed.</p>
     </div>
   </div>
@@ -672,10 +751,10 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
           <path class="flow" d="M1290 402C1290 300 1144 220 1108 152"/>
           <path class="flow thin f-hall" d="M1082 120C900 96 680 150 603 296"/>
           <path class="flow thin f-own" d="M1082 120C800 92 370 110 276 300"/>
-          <path class="flow thin ap-d" d="M1124 114C1240 88 1290 120 1290 194"/><path class="flow thin ap-m" d="M1124 114C1196 92 1220 128 1220 168"/>
+          <path class="flow thin ap-d" d="M1124 114C1240 88 1290 120 1290 194"/><path class="flow thin ap-m" d="M1124 120C1300 124 1361 80 1361 -70"/>
           <path class="flow f-hall" d="M1082 120C900 96 680 150 603 296"/>
           <path class="flow f-own" d="M1082 120C800 92 370 110 276 300"/>
-          <path class="flow ap-d" d="M1124 114C1240 88 1290 120 1290 194"/><path class="flow ap-m" d="M1124 114C1196 92 1220 128 1220 168"/>
+          <path class="flow ap-d" d="M1124 114C1240 88 1290 120 1290 194"/><path class="flow ap-m" d="M1124 120C1300 124 1361 80 1361 -70"/>
           <circle class="node" cx="1102" cy="126" r="26"/>
         </svg>
         <div class="tags"><span class="t1" style="left:78.4%;top:40%">Open land</span><span class="t4" style="left:78.7%;top:8.5%">Shared profit</span><span class="t4 tch" style="left:0;top:66%;transform:translateY(-50%)">The church</span><span class="t4 tap" style="left:92.1%;top:42.3%"><i class="nm">Abrams Places</i></span><span class="t5" style="left:43.1%;top:43%">New church</span><span class="t6" style="left:34%;top:66%">Profits to the church</span></div>
@@ -711,10 +790,11 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
   <div class="wrap">
     <div class="head">
       <h2 data-rv>Four homes, one module.</h2>
-      <p class="lede" data-rv style="--d:.15s">Below are Palm Beach County's 2026 rent limits. Ours will be below them.</p>
+      <p class="lede" data-rv style="--d:.15s">Below are Palm Beach County's 2026 <strong class="mk">rent limits</strong>. Ours will be <strong class="mk">below</strong> them.</p>
+      <p class="lnote" data-rv style="--d:.25s">A limit is the most an affordable home may rent for, set from the county's median income. Renters must earn under a set share of it to qualify.</p>
     </div>
     <div class="units" id="units"></div>
-    <p class="limnote" data-rv>Florida's Live Local Act requires at least 40% of homes at or under these limits.<br>Limits at 120% of area median income, Florida Housing Finance Corporation, 2026.</p>
+    <p class="limnote" data-rv>Florida's Live Local Act requires at least 40% of homes at or under these limits. Market-rate rentals have no cap, since Florida bars rent control.<br>Limits at 120% of area median income, Florida Housing Finance Corporation, 2026.</p>
     <div class="made">
       <h3 data-rv>How a home comes together.</h3>
       <div class="panel" data-rv>
@@ -748,16 +828,12 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
           <div class="frames">
             <figure class="ph on"><img src="img/opt-onestory.jpg" alt="A one-story steel duplex with a shared timber porch under live oaks" loading="lazy" decoding="async"></figure>
             <figure class="ph"><img src="img/opt-staircourt.jpg" alt="Two-story steel homes sharing an open stair and balconies" loading="lazy" decoding="async"></figure>
-            <figure class="ph"><img src="img/opt-flats.jpg" alt="Small flats with a long balcony above ground-floor family homes" loading="lazy" decoding="async"></figure>
-            <figure class="ph"><img src="img/opt-townhomes.jpg" alt="Two-story townhomes beside single-story garden flats around a fire pit" loading="lazy" decoding="async"></figure>
             <figure class="ph"><img src="img/opt-courtyard.jpg" alt="Two-story homes around a shared lawn where children play" loading="lazy" decoding="async"></figure>
           </div>
           <ol class="sl">
             <li class="on"><span class="n">01</span><div><h4>One-story duplex</h4><div class="more"><div><p class="mix">Two homes under one porch</p><p>The simplest build, and the quickest to finish.</p><div class="meter"><span class="c" style="--v:1"></span><span class="r" style="--v:1"></span></div></div></div></div></li>
             <li><span class="n">02</span><div><h4>Stair court</h4><div class="more"><div><p class="mix">Four homes, two up and two down</p><p>One shared stair. The leanest way to go two stories.</p><div class="meter"><span class="c" style="--v:2"></span><span class="r" style="--v:2"></span></div></div></div></div></li>
-            <li><span class="n">03</span><div><h4>Flats above family homes</h4><div class="more"><div><p class="mix">1 bed above 3 bed, 2 bath</p><p>Two homes on one footprint. More rent from the same land.</p><div class="meter"><span class="c" style="--v:2"></span><span class="r" style="--v:3"></span></div></div></div></div></li>
-            <li><span class="n">04</span><div><h4>Townhomes and garden flats</h4><div class="more"><div><p class="mix">3 bed townhomes, 1 bed flats</p><p>Families and singles side by side. The biggest build, the highest rents.</p><div class="meter"><span class="c" style="--v:3"></span><span class="r" style="--v:3"></span></div></div></div></div></li>
-            <li><span class="n">05</span><div><h4>Shared courtyard</h4><div class="more"><div><p class="mix">1 and 3 bed homes around a green</p><p>Fewer homes, the most desirable place to live.</p><div class="meter"><span class="c" style="--v:2"></span><span class="r" style="--v:2"></span></div></div></div></div></li>
+            <li><span class="n">03</span><div><h4>Shared courtyard</h4><div class="more"><div><p class="mix">1 and 3 bed homes around a green</p><p>Fewer homes, the most desirable place to live.</p><div class="meter"><span class="c" style="--v:2"></span><span class="r" style="--v:2"></span></div></div></div></div></li>
           </ol>
         </div>
       </div>
@@ -766,7 +842,7 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
       <h3 data-rv>Floor plans.</h3>
       <div class="pgrid">
         <article class="pcard" data-rv>
-          <div class="pc-head"><span class="lbl">One-story duplex</span><b class="num">2 bed, 1 bath</b></div>
+          <div class="pc-head"><span class="lbl">One-story duplex</span><b class="num">2 bed, 1 bath</b><span class="pc-note"><svg viewBox="0 0 20 6" aria-hidden="true"><path d="M0 3h20"/></svg>Dashed lines mark where the containers are welded together.</span></div>
           <svg class="fp" viewBox="0 0 360 444" role="img" aria-label="Plan of two mirrored two-bedroom homes">
           <path class="dim" d="M52 30h256M52 25v10M180 25v10M308 25v10"/><text class="dt" x="180" y="18">32'</text>
           <path class="dim" d="M40 40v320M35 40h10M35 360h10"/><text class="dt" x="28" y="205" transform="rotate(-90 28 200)">40'</text>
@@ -787,6 +863,7 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
           <path class="pl" d="M52 288H108"/>
           <path class="iw" d="M152 128H124M152 224H124M108 282H134"/>
           <path class="dr" d="M124 128A28 28 0 0 1 152 100M124 224A28 28 0 0 1 152 196M134 282A26 26 0 0 0 108 256"/></g>
+          <path class="mod" d="M116 40v320M244 40v320"/>
           <rect class="sh" x="52" y="40" width="256" height="320"/>
           <path class="pw2" d="M180 40v320"/>
           <rect class="pw" x="49" y="70" width="6" height="36"/><rect class="pw" x="49" y="166" width="6" height="36"/><rect class="pw" x="62" y="357" width="44" height="6"/>
@@ -803,7 +880,7 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
           <ul class="pc-list"><li>640 sf a home, in a 32' x 40' shell</li><li>Kitchen and living at the front</li><li>Baths in the middle</li><li>Two mirrored homes</li><li>Porches face a shared court</li></ul>
         </article>
         <article class="pcard" data-rv style="--d:.15s">
-          <div class="pc-head"><span class="lbl">Flats above family homes · Concept</span><b class="num">3 bed below, 1 bed above</b></div>
+          <div class="pc-head"><span class="lbl">Flats above family homes · Concept</span><b class="num">3 bed below, 1 bed above</b><span class="pc-note"><svg viewBox="0 0 20 6" aria-hidden="true"><path d="M0 3h20"/></svg>Dashed lines mark where the containers are welded together.</span></div>
           <svg class="fp" viewBox="0 0 360 444" role="img" aria-label="Concept plan of a three-bedroom home with a one-bedroom flat above">
           <path class="dim" d="M10 30h192M10 25v10M202 25v10"/><text class="dt" x="106" y="18">24'</text>
           <path class="dim" d="M238 30h64M238 25v10M302 25v10"/><text class="dt" x="270" y="18">8'</text>
@@ -910,6 +987,7 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
         <img class="on" src="img/porch.jpg" alt="The Long Porch: a long, low church with a timber porch" loading="lazy" decoding="async">
         <img src="img/gable.jpg" alt="The Gable Hall: an olive gable church with a covered entry" loading="lazy" decoding="async">
         <img src="img/tower.jpg" alt="The Tower Church: a two-story church with a lantern tower" loading="lazy" decoding="async">
+        <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
       <div class="pinfo" aria-live="polite"><h3 id="pName">The Long Porch</h3></div>
     </div>
@@ -964,6 +1042,7 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
 
 <section class="renew dark" id="renew">
   <div class="wrap">
+    <div class="rpin">
     <div class="intro">
       <h2 data-rv>Already have a church? Renew it.</h2>
       <p class="lede" data-rv style="--d:.15s">Worship never stops. The new hall opens first, then the sanctuary is restored.</p>
@@ -978,8 +1057,9 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
       <ol class="rbeats">
         <li class="beat on"><figure class="ph"><img src="img/reno-before.jpg" alt="A weathered white church with a steeple, before renovation" loading="lazy" decoding="async"></figure><span class="n">01</span><h3>Before</h3><p>A well-loved sanctuary that needs a new roof, new systems and room for its youth.</p></li>
         <li class="beat"><figure class="ph"><img src="img/reno-during.jpg" alt="The old church under scaffolding beside the new hall" loading="lazy" decoding="async"></figure><span class="n">02</span><h3>During</h3><p>Services move into the new hall next door.</p></li>
-        <li class="beat"><figure class="ph"><img src="img/reno-after.jpg" alt="The restored church and the new hall together on one campus" loading="lazy" decoding="async"></figure><span class="n">03</span><h3>After</h3><p>One campus, ready for the next generation.</p></li>
+        <li class="beat"><figure class="ph"><img src="img/reno-after.jpg" alt="The restored church and the new hall together on one campus" loading="lazy" decoding="async"></figure><span class="n">03</span><h3>After</h3><p>One campus, ready for the next generation.</p><p class="also">The old church can take on more: a gym, leasing office or meditation room for residents, or weddings and corporate events. Each one adds income.</p></li>
       </ol>
+    </div>
     </div>
     <div class="costs">
       <div data-rv><h3>Renewing costs far less than starting over.</h3></div>
@@ -1013,7 +1093,7 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
     <h2 data-rv>Let's walk your land.</h2>
     <p class="lede" data-rv>Worship goes on as it always has, and the church keeps a share of everything we build.</p>
     <p class="also" data-rv>Bring your board and your questions. We'll bring the drawings.</p>
-    <a class="btn walk" data-rv style="--d:.15s" href="mailto:Jabrams@carbn.net?subject=Walk%20our%20land">Walk your land with us</a>
+    <a class="btn walk" data-rv style="--d:.15s" href="mailto:info@abramsplaces.com?subject=Walk%20our%20land">Walk your land with us</a>
   </div>
 </section>
 </main>
@@ -1046,7 +1126,8 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
   // the step whose middle is nearest the middle of the screen leads
   const nearest = list => { const mid = innerHeight / 2; let k = 0, best = 1e9; list.forEach((b, i) => { const r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < best) { best = d; k = i; } }); return k; };
   const steppers = [];
-  steppers.push(() => { const k = nearest(beats); beats.forEach((b, i) => b.classList.toggle('on', i === k)); stage.dataset.s = k + 1; });
+  const howSec = $('#how'), howPin = $('#how > .wrap');
+  steppers.push(() => { let k; if (getComputedStyle(howPin).position === 'sticky') { const r = howSec.getBoundingClientRect(), span = r.height - innerHeight, pr = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0; k = Math.min(beats.length - 1, Math.floor(pr * beats.length)); } else k = nearest(beats); beats.forEach((b, i) => b.classList.toggle('on', i === k)); stage.dataset.s = k + 1; });
 
   // ---------------- four homes from one module
   const SIZES = [
@@ -1112,8 +1193,13 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
     ['The Tower Church', ['About 300 seats', '10,200 sf', 'Two stories', 'Youth floor']],
   ];
   const views = [...document.querySelectorAll('.views img')];
+  const vbars = [...document.querySelectorAll('.views .prog i')], PDUR = 4000; let pt = 0;
   const pick = k => {
     views.forEach((v, i) => v.classList.toggle('on', i === k));
+    vbars.forEach((b, i) => { b.style.setProperty('--t', '0s'); b.style.setProperty('--f', i < k ? 1 : 0); });
+    void views[0].offsetWidth;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { vbars[k].style.setProperty('--t', PDUR / 1000 + 's'); vbars[k].style.setProperty('--f', 1); }
+    clearTimeout(pt); pt = setTimeout(() => pick((k + 1) % views.length), PDUR);
     document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k));
     $('#pName').textContent = P[k][0];
   };
@@ -1123,6 +1209,9 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
   // ---------------- renewal follows the step being read
   const rb = [...document.querySelectorAll('.rbeats .beat')], ri = [...document.querySelectorAll('.rstage img')], rp = [...document.querySelectorAll('.rstage .prog i')];
   steppers.push(() => { if (getComputedStyle($('.rstage')).display === 'none') return; const k = nearest(rb); rb.forEach((b, i) => b.classList.toggle('on', i === k)); ri.forEach((m, i) => m.classList.toggle('on', i === k)); rp.forEach((b, i) => b.classList.toggle('on', i <= k)); });
+  const rIntro = $('.renew .intro'), rStage = $('.rstage'), setRih = () => { const r = $('#renew').style; r.setProperty('--rih', rIntro.offsetHeight + 'px'); r.setProperty('--rx', rStage.offsetHeight + 16 + 'px'); };
+  if (window.ResizeObserver) new ResizeObserver(setRih).observe(rIntro), new ResizeObserver(setRih).observe(rStage);
+  addEventListener('resize', setRih); addEventListener('load', setRih); setRih();
   let sq = 0; const step = () => { sq = 0; steppers.forEach(f => f()); };
   addEventListener('scroll', () => { if (!sq) sq = requestAnimationFrame(step); }, { passive: true });
   addEventListener('resize', step); step();
@@ -1139,14 +1228,34 @@ footer{padding-block:clamp(40px,4.5vw,56px) calc(28px + env(safe-area-inset-bott
   const cv = $('#churchFilm');
   if (cv && matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.removeAttribute('autoplay'); cv.pause(); }
 
+
+  // ---------------- hero film: plays muted, sound comes on with the first tap, the button mutes
+  const hv = $('#heroFilm'), sb = $('.snd');
+  if (hv) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) { hv.removeAttribute('autoplay'); hv.pause(); }
+    let inView = true, armed = true;
+    const show = m => { hv.muted = m; sb.setAttribute('aria-pressed', String(!m)); sb.setAttribute('aria-label', m ? 'Unmute' : 'Mute'); };
+    const first = e => {
+      if (!armed) return; armed = false;
+      ['pointerdown', 'keydown'].forEach(t => removeEventListener(t, first, true));
+      if (e && sb.contains(e.target)) return;
+      show(false); if (inView && !calm) hv.play().catch(() => show(true));
+    };
+    ['pointerdown', 'keydown'].forEach(t => addEventListener(t, first, true));
+    sb.addEventListener('click', () => { armed = false; show(!hv.muted); if (!hv.muted && hv.paused && inView) hv.play().catch(() => show(true)); });
+    new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (calm) return; inView ? hv.play().catch(() => {}) : hv.pause(); }), { threshold: .15 }).observe(hv);
+  }
+
   // ---------------- stacked scenes: each new image is drawn in from the right by a thin line
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = matchMedia('(max-width:760px)');
   document.querySelectorAll('.stack').forEach(st => {
     const F = [...st.querySelectorAll('.frames .ph')], L = [...st.querySelectorAll('.sl li')], fr = st.querySelector('.frames');
     F.forEach((f, i) => f.style.zIndex = i + 1);
     let cur = 0, q = 0, run = [];
     const set = () => {
-      q = 0; const r = st.getBoundingClientRect(), span = r.height - innerHeight;
+      q = 0; if (phone.matches) return; const r = st.getBoundingClientRect(), span = r.height - innerHeight;
       const p = span > 0 ? Math.min(.999, Math.max(0, -r.top / span)) : 0, k = Math.floor(p * F.length);
       if (k === cur) return; const fwd = k > cur, cur0 = cur; cur = k;
       const from = fwd ? null : F[cur0];
