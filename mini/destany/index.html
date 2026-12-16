@@ -1421,8 +1421,8 @@ const CLASSES=[
   {id:'salsa24',kind:'salsa',name:'La Salsa',num:24,dow:'Tuesday',date:'Tue, Nov 24',time:'7:45 PM',aviso:'Dos martes',what:'Beginner salsa partnerwork',venue:'ILA Dance Academy',city:'Laguna Hills',iso:'2026-11-24T19:45:00-08:00',links:2},
   {id:'banda7d',kind:'banda',name:'La Banda',num:7,dow:'Monday',date:'Mon, Dec 7',time:'6:30 PM',what:'Beginner banda',venue:'The Dance Room',city:'Buena Park',iso:'2026-12-07T18:30:00-08:00',links:2},
 ];
-/* public schedule shows only the current month; the books keep every class */
-const SHOWN=CLASSES.filter(c=>c.iso.startsWith('2026-12'));
+/* public schedule always shows her last four classes (Jason, Dec 15); the books keep every class */
+const SHOWN=[...CLASSES].sort((a,b)=>a.iso<b.iso?-1:1).slice(-4);
 const now=Date.now(); let nextSet=false;
 CLASSES.forEach(c=>{c.past=now>Date.parse(c.iso)+90*60000; if(!c.past&&!nextSet){c.next=true;nextSet=true;}});
 $('#cards').classList.toggle('solo',SHOWN.length===1);$('#cards').innerHTML=SHOWN.map((c,i)=>`
